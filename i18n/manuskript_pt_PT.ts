@@ -6,37 +6,37 @@
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="69"/>
         <source>Form</source>
-        <translation type="unfinished">Formulário</translation>
+        <translation>Formulário</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="70"/>
         <source>Affected Characters:</source>
-        <translation type="unfinished"></translation>
+        <translation>Personagens afectados:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="71"/>
         <source>NONE</source>
-        <translation type="unfinished"></translation>
+        <translation>NENHUM</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="72"/>
         <source>Add entry to the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar entrada à lista.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="73"/>
         <source>Remove entry from the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Remover entrada da lista.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="74"/>
         <source>Adds all items to the selected characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Adiciona todos os itens aos personagens seleccionados.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="75"/>
         <source>Apply Changes</source>
-        <translation type="unfinished"></translation>
+        <translation>Aplicar alterações</translation>
     </message>
 </context>
 <context>
@@ -1874,12 +1874,12 @@ junto a palavras</translation>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2095"/>
         <source>Tooltips</source>
-        <translation type="unfinished"></translation>
+        <translation>Dicas</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2096"/>
         <source>Use system defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Usar predefinições do sistema</translation>
     </message>
 </context>
 <context>
@@ -2027,17 +2027,17 @@ junto a palavras</translation>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="94"/>
         <source>Add Character Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar informação dos personagens</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="95"/>
         <source>Value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Valor:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="96"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome:</translation>
     </message>
 </context>
 <context>
@@ -2399,7 +2399,7 @@ junto a palavras</translation>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="545"/>
         <source>Replace single quotes (&apos;) with:</source>
-        <translation>Substituir aspas simples (') por:</translation>
+        <translation>Substituir aspas simples (&apos;) por:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="546"/>
@@ -3431,7 +3431,7 @@ junto a palavras</translation>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="548"/>
         <source>Image files</source>
-        <translation type="unfinished">Ficheiros de imagem</translation>
+        <translation>Ficheiros de imagem</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="564"/>
