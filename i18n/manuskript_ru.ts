@@ -1874,12 +1874,12 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2095"/>
         <source>Tooltips</source>
-        <translation type="unfinished"></translation>
+        <translation>Подсказки</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2096"/>
         <source>Use system defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Использовать системные настройки</translation>
     </message>
 </context>
 <context>
@@ -2027,17 +2027,17 @@
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="94"/>
         <source>Add Character Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Добавить данные персонажа</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="95"/>
         <source>Value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Значение:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="96"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Имя:</translation>
     </message>
 </context>
 <context>
@@ -3443,7 +3443,7 @@
     <message>
         <location filename="../manuskript/settingsWindow.py" line="548"/>
         <source>Image files</source>
-        <translation type="unfinished"></translation>
+        <translation>Файлы изображений</translation>
     </message>
 </context>
 <context>
