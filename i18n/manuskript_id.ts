@@ -6,37 +6,37 @@
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="69"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="70"/>
         <source>Affected Characters:</source>
-        <translation type="unfinished"></translation>
+        <translation>Karakter Terdampak:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="71"/>
         <source>NONE</source>
-        <translation type="unfinished"></translation>
+        <translation>TIDAK ADA</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="72"/>
         <source>Add entry to the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tambahkan entri ke daftar.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="73"/>
         <source>Remove entry from the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hapus entri dari daftar.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="74"/>
         <source>Adds all items to the selected characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Menambahkan semua item ke karakter yang dipilih.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="75"/>
         <source>Apply Changes</source>
-        <translation type="unfinished"></translation>
+        <translation>Terapkan Perubahan</translation>
     </message>
 </context>
 <context>
@@ -653,8 +653,8 @@
         <location filename="../manuskript/mainWindow.py" line="1704"/>
         <source>The basic situation, in the form of a &apos;What if...?&apos; question. Ex: &apos;What if the most dangerous
                      evil wizard wasn&apos;t able to kill a baby?&apos; (Harry Potter)</source>
-        <translation>Situasi dasar, dalam bentuk pertanyaan 'Bagaiaman jika...?'. Cth: 'Bagaimana jika 
-                     penyihir jahat paling berbahaya tidak mampu membunuh seorang bayi?' (Harry Potter)</translation>
+        <translation>Situasi dasar, dalam bentuk pertanyaan &apos;Bagaiaman jika...?&apos;. Cth: &apos;Bagaimana jika 
+                     penyihir jahat paling berbahaya tidak mampu membunuh seorang bayi?&apos; (Harry Potter)</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1709"/>
@@ -906,22 +906,22 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1625"/>
         <source>&amp;Verbatim</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Verbatim</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1626"/>
         <source>Su&amp;perscript</source>
-        <translation type="unfinished"></translation>
+        <translation>Superskrip</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1627"/>
         <source>Subsc&amp;ript</source>
-        <translation type="unfinished"></translation>
+        <translation>Subskrip</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1628"/>
         <source>Co&amp;mment block</source>
-        <translation type="unfinished"></translation>
+        <translation>Blok &amp;komentar</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1629"/>
@@ -931,22 +931,22 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1630"/>
         <source>&amp;Comment line(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Baris komentar</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1631"/>
         <source>&amp;Ordered list</source>
-        <translation type="unfinished"></translation>
+        <translation>Daftar &amp;berurutan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1632"/>
         <source>&amp;Unordered list</source>
-        <translation type="unfinished"></translation>
+        <translation>Daftar &amp;tidak berurutan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1633"/>
         <source>B&amp;lockquote</source>
-        <translation type="unfinished"></translation>
+        <translation>Kutipan &amp;blok</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="923"/>
@@ -996,17 +996,17 @@
     <message>
         <location filename="../manuskript/mainWindow.py" line="2025"/>
         <source>Proceed with import at your own risk</source>
-        <translation type="unfinished"></translation>
+        <translation>Lanjutkan impor dengan risiko Anda sendiri</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1518"/>
         <source>Allow POV</source>
-        <translation type="unfinished"></translation>
+        <translation>Izinkan POV</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1636"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Cari</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1637"/>
@@ -1026,7 +1026,7 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1640"/>
         <source>Locate log file</source>
-        <translation type="unfinished"></translation>
+        <translation>Temukan berkas log</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1641"/>
@@ -1036,17 +1036,17 @@
     <message>
         <location filename="../manuskript/mainWindow.py" line="1557"/>
         <source>Sorry!</source>
-        <translation type="unfinished"></translation>
+        <translation>Maaf!</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1557"/>
         <source>This session is not being logged.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sesi ini tidak dicatat dalam log.</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1566"/>
         <source>A log file is a Work in Progress!</source>
-        <translation type="unfinished"></translation>
+        <translation>Berkas log masih dalam proses pengembangan!</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1566"/>
@@ -1061,7 +1061,7 @@
     <message>
         <location filename="../manuskript/mainWindow.py" line="1582"/>
         <source>Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Kesalahan!</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1582"/>
@@ -1076,12 +1076,12 @@
     <message>
         <location filename="../manuskript/ui/search.py" line="52"/>
         <source>Shift+F3</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+F3</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/search.py" line="56"/>
         <source>Situation</source>
-        <translation type="unfinished"></translation>
+        <translation>Situasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/search.py" line="57"/>
@@ -1091,72 +1091,72 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1634"/>
         <source>&amp;Targets</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Target</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1635"/>
         <source>Draft and session word count targets</source>
-        <translation type="unfinished"></translation>
+        <translation>Target jumlah kata draf dan sesi</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="385"/>
         <source>Value</source>
-        <translation type="unfinished"></translation>
+        <translation>Nilai</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="393"/>
         <source>Bulk Info Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Manajer Informasi Massal</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="438"/>
         <source>No Entries!</source>
-        <translation type="unfinished"></translation>
+        <translation>Tidak Ada Entri!</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="438"/>
         <source>Please add entries to apply to the selected characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Harap tambahkan entri untuk diterapkan pada karakter yang dipilih.</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="449"/>
         <source>Bulk Info Applied</source>
-        <translation type="unfinished"></translation>
+        <translation>Informasi Massal Diterapkan</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="449"/>
         <source>The bulk info has been applied to the selected characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Informasi massal telah diterapkan pada karakter yang dipilih.</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="521"/>
         <source>Un-applied data!</source>
-        <translation type="unfinished"></translation>
+        <translation>Data belum diterapkan!</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="521"/>
         <source>There are un-applied entries in this tab. Discard them?</source>
-        <translation type="unfinished"></translation>
+        <translation>Terdapat entri yang belum diterapkan pada tab ini. Buang entri tersebut?</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1577"/>
         <source>&amp;Navigate</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Navigasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1611"/>
         <source>Go &amp;back</source>
-        <translation type="unfinished"></translation>
+        <translation>Kembali</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1612"/>
         <source>Go &amp;forward</source>
-        <translation type="unfinished"></translation>
+        <translation>Maju</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1251"/>
         <source>Loading project {} failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Gagal memuat proyek {}.</translation>
     </message>
 </context>
 <context>
@@ -1164,7 +1164,7 @@
     <message>
         <location filename="../manuskript/ui/search.py" line="46"/>
         <source>No results found</source>
-        <translation type="unfinished"></translation>
+        <translation>Tidak ada hasil ditemukan</translation>
     </message>
 </context>
 <context>
@@ -1212,12 +1212,12 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1856"/>
         <source>Application settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Pengaturan aplikasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1863"/>
         <source>Loading</source>
-        <translation type="unfinished"></translation>
+        <translation>Memuat</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1864"/>
@@ -1252,7 +1252,7 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1870"/>
         <source>Save on project close</source>
-        <translation type="unfinished"></translation>
+        <translation>Simpan saat proyek ditutup</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1871"/>
@@ -1312,32 +1312,32 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1883"/>
         <source>revisions per week till the end of time</source>
-        <translation type="unfinished"></translation>
+        <translation>revisi per minggu hingga akhir waktu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1885"/>
         <source>Views settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Pengaturan tampilan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1922"/>
         <source>Tree</source>
-        <translation type="unfinished">Pohon</translation>
+        <translation>Pohon</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1990"/>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1959"/>
         <source>Icon color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna ikon:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1984"/>
         <source>Nothing</source>
-        <translation type="unfinished">Tidak ada</translation>
+        <translation>Tidak ada</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1985"/>
@@ -1357,37 +1357,37 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1988"/>
         <source>Compile</source>
-        <translation type="unfinished">Menyusun</translation>
+        <translation>Kompilasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2097"/>
         <source>Text color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna teks:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2098"/>
         <source>Background color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna latar belakang:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1909"/>
         <source>Folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Folder</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1910"/>
         <source>Show ite&amp;m count</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan jumlah ite&amp;m</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1920"/>
         <source>Show summary</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan ringkasan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1915"/>
         <source>&amp;Nothing</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tidak ada</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1916"/>
@@ -1402,7 +1402,7 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1942"/>
         <source>Visible columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Kolom yang terlihat</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1943"/>
@@ -1412,12 +1412,12 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1944"/>
         <source>Word count</source>
-        <translation type="unfinished"></translation>
+        <translation>Jumlah kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1945"/>
         <source>Percentage</source>
-        <translation type="unfinished"></translation>
+        <translation>Persentase</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1950"/>
@@ -1432,17 +1432,17 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1958"/>
         <source>Item colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna item</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2099"/>
         <source>Border color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna batas:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1983"/>
         <source>Corner color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna sudut:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1952"/>
@@ -1452,47 +1452,47 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2073"/>
         <source>Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Warna:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2049"/>
         <source>Image:</source>
-        <translation type="unfinished"></translation>
+        <translation>Gambar:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2034"/>
         <source>Text editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Editor teks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1995"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Font</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1996"/>
         <source>Family:</source>
-        <translation type="unfinished"></translation>
+        <translation>Keluarga:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2075"/>
         <source>Size:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukuran:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2076"/>
         <source>Misspelled:</source>
-        <translation type="unfinished"></translation>
+        <translation>Salah eja:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1991"/>
         <source>Background:</source>
-        <translation type="unfinished"></translation>
+        <translation>Latar belakang:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2006"/>
         <source>Paragraphs</source>
-        <translation type="unfinished"></translation>
+        <translation>Paragraf</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2077"/>
@@ -1502,287 +1502,287 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2078"/>
         <source>Single</source>
-        <translation type="unfinished"></translation>
+        <translation>Tunggal</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2079"/>
         <source>1.5 lines</source>
-        <translation type="unfinished"></translation>
+        <translation>1,5 baris</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2080"/>
         <source>Double</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganda</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2081"/>
         <source>Proportional</source>
-        <translation type="unfinished"></translation>
+        <translation>Proporsional</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2082"/>
         <source>%</source>
-        <translation type="unfinished"></translation>
+        <translation>%</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2083"/>
         <source>Tab width:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lebar tab:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2087"/>
         <source> px</source>
-        <translation type="unfinished"></translation>
+        <translation> px</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2088"/>
         <source>Indent 1st line</source>
-        <translation type="unfinished"></translation>
+        <translation>Inden baris pertama</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2085"/>
         <source>Spacing:</source>
-        <translation type="unfinished"></translation>
+        <translation>Spasi:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2038"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>Baru</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2039"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Sunting</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2040"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Hapus</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2041"/>
         <source>Theme name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nama tema:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2042"/>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Terapkan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2043"/>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Batal</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2044"/>
         <source>Window Background</source>
-        <translation type="unfinished"></translation>
+        <translation>Latar Belakang Jendela</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2045"/>
         <source>Text Background</source>
-        <translation type="unfinished"></translation>
+        <translation>Latar Belakang Teks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2046"/>
         <source>Text Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsi Teks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2047"/>
         <source>Paragraph Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsi Paragraf</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2050"/>
         <source>Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipe:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2051"/>
         <source>No Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Tanpa Gambar</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2052"/>
         <source>Tiled</source>
-        <translation type="unfinished"></translation>
+        <translation>Berubin</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2053"/>
         <source>Centered</source>
-        <translation type="unfinished"></translation>
+        <translation>Tengah</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2064"/>
         <source>Stretched</source>
-        <translation type="unfinished"></translation>
+        <translation>Diregangkan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2055"/>
         <source>Scaled</source>
-        <translation type="unfinished"></translation>
+        <translation>Diskalakan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2056"/>
         <source>Zoomed</source>
-        <translation type="unfinished"></translation>
+        <translation>Diperbesar</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2058"/>
         <source>Opacity:</source>
-        <translation type="unfinished"></translation>
+        <translation>Opasitas:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2060"/>
         <source>Position:</source>
-        <translation type="unfinished"></translation>
+        <translation>Posisi:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2089"/>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Kiri</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2090"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Tengah</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2091"/>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2065"/>
         <source>Width:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lebar:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2068"/>
         <source>Corner radius:</source>
-        <translation type="unfinished"></translation>
+        <translation>Radius sudut:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2069"/>
         <source>Margins:</source>
-        <translation type="unfinished"></translation>
+        <translation>Margin:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2071"/>
         <source>Padding:</source>
-        <translation type="unfinished"></translation>
+        <translation>Padding:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2074"/>
         <source>Font:</source>
-        <translation type="unfinished"></translation>
+        <translation>Font:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2094"/>
         <source>Style</source>
-        <translation type="unfinished"></translation>
+        <translation>Gaya</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2024"/>
         <source>Cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>Kursor</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2025"/>
         <source>Use block insertion of</source>
-        <translation type="unfinished"></translation>
+        <translation>Gunakan penyisipan blok sebesar</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2007"/>
         <source>Alignment:</source>
-        <translation type="unfinished"></translation>
+        <translation>Perataan:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2092"/>
         <source>Justify</source>
-        <translation type="unfinished"></translation>
+        <translation>Rata kiri-kanan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2093"/>
         <source>Alignment</source>
-        <translation type="unfinished"></translation>
+        <translation>Perataan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1905"/>
         <source>Icon Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukuran Ikon</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1906"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Teks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2027"/>
         <source>Disable blinking</source>
-        <translation type="unfinished"></translation>
+        <translation>Nonaktifkan kedipan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1999"/>
         <source>Text area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area teks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2000"/>
         <source>Max width</source>
-        <translation type="unfinished"></translation>
+        <translation>Lebar maksimum</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2002"/>
         <source>Left/Right margins:</source>
-        <translation type="unfinished"></translation>
+        <translation>Margin kiri/kanan:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2004"/>
         <source>Top/Bottom margins:</source>
-        <translation type="unfinished"></translation>
+        <translation>Margin atas/bawah:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1913"/>
         <source>S&amp;how progress</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan kemajuan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1914"/>
         <source>Show summar&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan ringkasan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1919"/>
         <source>Show p&amp;rogress</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan kemajuan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1956"/>
         <source>Old st&amp;yle</source>
-        <translation type="unfinished"></translation>
+        <translation>Gaya lama</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1992"/>
         <source>Transparent</source>
-        <translation type="unfinished"></translation>
+        <translation>Transparan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1994"/>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Pulihkan pengaturan bawaan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1858"/>
         <source>Style:</source>
-        <translation type="unfinished"></translation>
+        <translation>Gaya:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1859"/>
         <source>Language:</source>
-        <translation type="unfinished"></translation>
+        <translation>Bahasa:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1860"/>
@@ -1792,52 +1792,52 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1857"/>
         <source>Restarting Manuskript ensures all settings take effect.</source>
-        <translation type="unfinished"></translation>
+        <translation>Memulai ulang Manuskript memastikan semua pengaturan diterapkan.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1911"/>
         <source>Show &amp;word count</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan jumlah kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1917"/>
         <source>&amp;Show word count</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan jumlah kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1957"/>
         <source>&amp;New style</source>
-        <translation type="unfinished"></translation>
+        <translation>Gaya baru</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2028"/>
         <source>Typewriter mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mode mesin tik</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2029"/>
         <source>Focus mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mode fokus</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2030"/>
         <source>None</source>
-        <translation type="unfinished">Kosong</translation>
+        <translation>Tidak ada</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2031"/>
         <source>Sentence</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalimat</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2032"/>
         <source>Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Baris</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2033"/>
         <source>Paragraph</source>
-        <translation type="unfinished"></translation>
+        <translation>Paragraf</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1884"/>
@@ -1848,37 +1848,38 @@
         <location filename="../manuskript/ui/settings_ui.py" line="1861"/>
         <source>Show progress in chars next
  to words</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan kemajuan dalam karakter di samping
+ jumlah kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1907"/>
         <source>Char/Word Counter</source>
-        <translation type="unfinished"></translation>
+        <translation>Penghitung Karakter/Kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1908"/>
         <source>Count spaces as chars</source>
-        <translation type="unfinished"></translation>
+        <translation>Hitung spasi sebagai karakter</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1912"/>
         <source>Show char c&amp;ount</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan jumlah karakter</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="1918"/>
         <source>Sho&amp;w char count</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan jumlah karakter</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2095"/>
         <source>Tooltips</source>
-        <translation type="unfinished"></translation>
+        <translation>Keterangan alat</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2096"/>
         <source>Use system defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Gunakan pengaturan bawaan sistem</translation>
     </message>
 </context>
 <context>
@@ -1886,42 +1887,42 @@
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="622"/>
         <source>Spelling Suggestions</source>
-        <translation type="unfinished"></translation>
+        <translation>Saran Ejaan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="641"/>
         <source>&amp;Add to dictionary</source>
-        <translation type="unfinished"></translation>
+        <translation>Tambahkan ke kamus</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="694"/>
         <source>&amp;Remove from custom dictionary</source>
-        <translation type="unfinished"></translation>
+        <translation>Hapus dari kamus kustom</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="549"/>
         <source>&amp;New Character</source>
-        <translation type="unfinished"></translation>
+        <translation>Karakter Baru</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="556"/>
         <source>&amp;New Plot Item</source>
-        <translation type="unfinished"></translation>
+        <translation>Item Alur Baru</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="563"/>
         <source>&amp;New World Item</source>
-        <translation type="unfinished"></translation>
+        <translation>Item Dunia Baru</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="665"/>
         <source>&amp;Correction Suggestions</source>
-        <translation type="unfinished"></translation>
+        <translation>Saran Koreksi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="674"/>
         <source>&amp;Correction Suggestion</source>
-        <translation type="unfinished"></translation>
+        <translation>Saran Koreksi</translation>
     </message>
 </context>
 <context>
@@ -1942,12 +1943,12 @@
     <message>
         <location filename="../manuskript/ui/about.py" line="31"/>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>Versi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/about.py" line="44"/>
         <source>Software Versions in Use:</source>
-        <translation type="unfinished"></translation>
+        <translation>Versi Perangkat Lunak yang Digunakan:</translation>
     </message>
 </context>
 <context>
@@ -1975,12 +1976,12 @@
     <message>
         <location filename="../manuskript/models/abstractModel.py" line="223"/>
         <source>Compile</source>
-        <translation type="unfinished">Menyusun</translation>
+        <translation>Kompilasi</translation>
     </message>
     <message>
         <location filename="../manuskript/models/abstractModel.py" line="225"/>
         <source>Word count</source>
-        <translation type="unfinished"></translation>
+        <translation>Jumlah kata</translation>
     </message>
     <message>
         <location filename="../manuskript/models/abstractModel.py" line="227"/>
@@ -1993,32 +1994,32 @@
     <message>
         <location filename="../manuskript/ui/views/basicItemView_ui.py" line="65"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/basicItemView_ui.py" line="66"/>
         <source>POV:</source>
-        <translation type="unfinished"></translation>
+        <translation>POV:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/basicItemView_ui.py" line="67"/>
         <source>Goal:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tujuan:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/basicItemView_ui.py" line="68"/>
         <source>Word count</source>
-        <translation type="unfinished"></translation>
+        <translation>Jumlah kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/basicItemView_ui.py" line="69"/>
         <source>One line summary</source>
-        <translation type="unfinished">Ringkasan satu baris</translation>
+        <translation>Ringkasan satu baris</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/basicItemView_ui.py" line="70"/>
         <source>Few sentences summary:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ringkasan beberapa kalimat:</translation>
     </message>
 </context>
 <context>
@@ -2026,17 +2027,17 @@
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="94"/>
         <source>Add Character Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Tambahkan Informasi Karakter</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="95"/>
         <source>Value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nilai:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="96"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nama:</translation>
     </message>
 </context>
 <context>
@@ -2049,12 +2050,12 @@
     <message>
         <location filename="../manuskript/models/characterModel.py" line="215"/>
         <source>Value</source>
-        <translation type="unfinished"></translation>
+        <translation>Nilai</translation>
     </message>
     <message>
         <location filename="../manuskript/models/characterModel.py" line="179"/>
         <source>New character</source>
-        <translation type="unfinished"></translation>
+        <translation>Karakter baru</translation>
     </message>
     <message>
         <location filename="../manuskript/models/characterModel.py" line="215"/>
@@ -2067,17 +2068,17 @@
     <message>
         <location filename="../manuskript/ui/views/characterTreeView.py" line="33"/>
         <source>Main</source>
-        <translation type="unfinished">Utama</translation>
+        <translation>Utama</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/characterTreeView.py" line="33"/>
         <source>Secondary</source>
-        <translation type="unfinished">Menengah</translation>
+        <translation>Sekunder</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/characterTreeView.py" line="33"/>
         <source>Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
 </context>
 <context>
@@ -2085,27 +2086,27 @@
     <message>
         <location filename="../manuskript/ui/cheatSheet_ui.py" line="89"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/cheatSheet_ui.py" line="90"/>
         <source>Filter (type the name of anything in your project)</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter (ketik nama apa pun dalam proyek Anda)</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/cheatSheet.py" line="113"/>
         <source>Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/cheatSheet.py" line="113"/>
         <source>Secondary</source>
-        <translation type="unfinished">Menengah</translation>
+        <translation>Sekunder</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/cheatSheet.py" line="113"/>
         <source>Main</source>
-        <translation type="unfinished">Utama</translation>
+        <translation>Utama</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/cheatSheet.py" line="91"/>
@@ -2115,7 +2116,7 @@
     <message>
         <location filename="../manuskript/ui/cheatSheet.py" line="104"/>
         <source>Texts</source>
-        <translation type="unfinished"></translation>
+        <translation>Teks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/cheatSheet.py" line="116"/>
@@ -2133,27 +2134,27 @@
     <message>
         <location filename="../manuskript/ui/views/cmbOutlineCharacterChoser.py" line="34"/>
         <source>None</source>
-        <translation type="unfinished">Kosong</translation>
+        <translation>Tidak ada</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/cmbOutlineCharacterChoser.py" line="36"/>
         <source>Main</source>
-        <translation type="unfinished">Utama</translation>
+        <translation>Utama</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/cmbOutlineCharacterChoser.py" line="36"/>
         <source>Secondary</source>
-        <translation type="unfinished">Menengah</translation>
+        <translation>Sekunder</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/cmbOutlineCharacterChoser.py" line="36"/>
         <source>Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/cmbOutlineCharacterChoser.py" line="136"/>
         <source>Various</source>
-        <translation type="unfinished"></translation>
+        <translation>Beragam</translation>
     </message>
 </context>
 <context>
@@ -2161,7 +2162,7 @@
     <message>
         <location filename="../manuskript/ui/views/cmbOutlineLabelChoser.py" line="113"/>
         <source>Various</source>
-        <translation type="unfinished"></translation>
+        <translation>Beragam</translation>
     </message>
 </context>
 <context>
@@ -2169,7 +2170,7 @@
     <message>
         <location filename="../manuskript/ui/views/cmbOutlineStatusChoser.py" line="112"/>
         <source>Various</source>
-        <translation type="unfinished"></translation>
+        <translation>Beragam</translation>
     </message>
 </context>
 <context>
@@ -2177,7 +2178,7 @@
     <message>
         <location filename="../manuskript/ui/collapsibleDockWidgets.py" line="26"/>
         <source>Dock Widgets Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Bilah Alat Widget Dock</translation>
     </message>
 </context>
 <context>
@@ -2185,7 +2186,7 @@
     <message>
         <location filename="../manuskript/ui/editors/completer_ui.py" line="34"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
 </context>
 <context>
@@ -2193,7 +2194,7 @@
     <message>
         <location filename="../manuskript/ui/views/corkDelegate.py" line="70"/>
         <source>One line summary</source>
-        <translation type="unfinished">Ringkasan satu baris</translation>
+        <translation>Ringkasan satu baris</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/corkDelegate.py" line="100"/>
@@ -2206,22 +2207,22 @@
     <message>
         <location filename="../manuskript/load_save/version_1.py" line="436"/>
         <source>Files not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Berkas belum disimpan</translation>
     </message>
     <message>
         <location filename="../manuskript/load_save/version_1.py" line="437"/>
         <source>The following files were not saved and appear to be open in another program</source>
-        <translation type="unfinished"></translation>
+        <translation>Berkas berikut belum disimpan dan tampaknya sedang dibuka di program lain</translation>
     </message>
     <message>
         <location filename="../manuskript/load_save/version_1.py" line="933"/>
         <source>Files not loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>Berkas belum dimuat</translation>
     </message>
     <message>
         <location filename="../manuskript/load_save/version_1.py" line="934"/>
         <source>The following files were not loaded and appear to be open in another program</source>
-        <translation type="unfinished"></translation>
+        <translation>Berkas berikut belum dimuat dan tampaknya sedang dibuka di program lain</translation>
     </message>
 </context>
 <context>
@@ -2229,7 +2230,7 @@
     <message>
         <location filename="../manuskript/ui/editors/editorWidget_ui.py" line="75"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
 </context>
 <context>
@@ -2237,22 +2238,22 @@
     <message>
         <location filename="../manuskript/ui/exporters/exporter_ui.py" line="70"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekspor</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exporter_ui.py" line="67"/>
         <source>Export to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekspor ke:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exporter_ui.py" line="68"/>
         <source>Manage exporters</source>
-        <translation type="unfinished"></translation>
+        <translation>Kelola eksportir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exporter_ui.py" line="72"/>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Pratinjau</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exporter_ui.py" line="71"/>
@@ -2265,7 +2266,7 @@
     <message>
         <location filename="../manuskript/ui/exporters/exporter.py" line="64"/>
         <source>{} (not implemented yet)</source>
-        <translation type="unfinished"></translation>
+        <translation>{} (belum diimplementasikan)</translation>
     </message>
 </context>
 <context>
@@ -2273,22 +2274,22 @@
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="512"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="527"/>
         <source>Content</source>
-        <translation type="unfinished"></translation>
+        <translation>Konten</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="513"/>
         <source>Decide here what will be included in the final export.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tentukan di sini apa yang akan disertakan dalam hasil ekspor akhir.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="515"/>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipe</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="517"/>
@@ -2303,27 +2304,27 @@
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="520"/>
         <source>I need more granularity</source>
-        <translation type="unfinished"></translation>
+        <translation>Saya memerlukan pengaturan yang lebih terperinci</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="521"/>
         <source>Fi&amp;lters</source>
-        <translation type="unfinished"></translation>
+        <translation>Fi&amp;lter</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="522"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Filters what items will be included in the final export.&lt;br/&gt;&lt;span style=&quot; color:#773333;&quot;&gt;(Not fully implemented yet.)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Memfilter item yang akan disertakan dalam hasil ekspor akhir.&lt;br/&gt;&lt;span style=&quot; color:#773333;&quot;&gt;(Belum sepenuhnya diimplementasikan.)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="523"/>
         <source>Ignore compile status (include all items)</source>
-        <translation type="unfinished"></translation>
+        <translation>Abaikan status kompilasi (sertakan semua item)</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="524"/>
         <source>Subitems of:</source>
-        <translation type="unfinished"></translation>
+        <translation>Subitem dari:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="525"/>
@@ -2338,107 +2339,107 @@
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="540"/>
         <source>Separations</source>
-        <translation type="unfinished"></translation>
+        <translation>Pemisahan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="528"/>
         <source>Between folders:</source>
-        <translation type="unfinished"></translation>
+        <translation>Antarfolder:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="538"/>
         <source>Empty line</source>
-        <translation type="unfinished"></translation>
+        <translation>Baris kosong</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="539"/>
         <source>Custom</source>
-        <translation type="unfinished"></translation>
+        <translation>Kustom</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="531"/>
         <source>Between texts:</source>
-        <translation type="unfinished"></translation>
+        <translation>Antarteks:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="534"/>
         <source>Between folder and text:</source>
-        <translation type="unfinished"></translation>
+        <translation>Antara folder dan teks:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="537"/>
         <source>Between text and folder:</source>
-        <translation type="unfinished"></translation>
+        <translation>Antara teks dan folder:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="557"/>
         <source>Transformations</source>
-        <translation type="unfinished"></translation>
+        <translation>Transformasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="541"/>
         <source>Typographic replacements:</source>
-        <translation type="unfinished"></translation>
+        <translation>Penggantian tipografis:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="544"/>
         <source>Replace double quotes (&quot;) with:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganti tanda kutip ganda (&quot;) dengan:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="545"/>
         <source>Replace single quotes (&apos;) with:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganti tanda kutip tunggal (&apos;) dengan:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="546"/>
         <source>Remove multiple spaces</source>
-        <translation type="unfinished"></translation>
+        <translation>Hapus spasi berulang</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="547"/>
         <source>Custom replacements:</source>
-        <translation type="unfinished"></translation>
+        <translation>Penggantian kustom:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="549"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Diaktifkan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="551"/>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganti</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="553"/>
         <source>With</source>
-        <translation type="unfinished"></translation>
+        <translation>Dengan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="555"/>
         <source>RegExp</source>
-        <translation type="unfinished"></translation>
+        <translation>RegExp</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="556"/>
         <source>If checked, uses regular expression for replacement. If unchecked, replaced as plain text.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jika dicentang, gunakan regular expression untuk penggantian. Jika tidak dicentang, penggantian dilakukan sebagai teks biasa.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="561"/>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Pratinjau</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="558"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Font</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="559"/>
         <source>Font:</source>
-        <translation type="unfinished"></translation>
+        <translation>Font:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="560"/>
@@ -2448,27 +2449,27 @@
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings.py" line="320"/>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Folder</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings.py" line="343"/>
         <source>{}Level {} folder</source>
-        <translation type="unfinished"></translation>
+        <translation>{}Folder tingkat {}</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings.py" line="346"/>
         <source>{}Level {} text</source>
-        <translation type="unfinished"></translation>
+        <translation>{}Teks tingkat {}</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="542"/>
         <source>Replace ... with …</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganti ... dengan …</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="543"/>
         <source>Replace --- with —</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganti --- dengan —</translation>
     </message>
 </context>
 <context>
@@ -2476,37 +2477,37 @@
     <message>
         <location filename="../manuskript/ui/exporters/exportersManager.py" line="81"/>
         <source>Installed</source>
-        <translation type="unfinished"></translation>
+        <translation>Terpasang</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exportersManager.py" line="87"/>
         <source>Custom</source>
-        <translation type="unfinished"></translation>
+        <translation>Kustom</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exportersManager.py" line="93"/>
         <source>Not found</source>
-        <translation type="unfinished"></translation>
+        <translation>Tidak ditemukan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exportersManager.py" line="96"/>
         <source>{} not found. Install it, or set path manually.</source>
-        <translation type="unfinished"></translation>
+        <translation>{} tidak ditemukan. Instal, atau atur jalurnya secara manual.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exportersManager.py" line="124"/>
         <source>&lt;b&gt;Status:&lt;/b&gt; uninstalled.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Status:&lt;/b&gt; belum terpasang.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exportersManager.py" line="126"/>
         <source>&lt;b&gt;Requires:&lt;/b&gt; </source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Memerlukan:&lt;/b&gt; </translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/exportersManager.py" line="133"/>
         <source>Set {} executable path.</source>
-        <translation type="unfinished"></translation>
+        <translation>Atur jalur executable {}.</translation>
     </message>
 </context>
 <context>
@@ -2514,17 +2515,17 @@
     <message>
         <location filename="../manuskript/ui/tools/frequencyAnalyzer.py" line="70"/>
         <source>Phrases</source>
-        <translation type="unfinished"></translation>
+        <translation>Frasa</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/frequencyAnalyzer.py" line="108"/>
         <source>Frequency</source>
-        <translation type="unfinished"></translation>
+        <translation>Frekuensi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/frequencyAnalyzer.py" line="108"/>
         <source>Word</source>
-        <translation type="unfinished"></translation>
+        <translation>Kata</translation>
     </message>
 </context>
 <context>
@@ -2532,32 +2533,32 @@
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="133"/>
         <source>Theme:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="364"/>
         <source>{} words / {}</source>
-        <translation type="unfinished"></translation>
+        <translation>{} kata / {}</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="368"/>
         <source>{} words</source>
-        <translation type="unfinished"></translation>
+        <translation>{} kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="153"/>
         <source>Spellcheck</source>
-        <translation type="unfinished"></translation>
+        <translation>Pemeriksaan ejaan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="154"/>
         <source>Navigation</source>
-        <translation type="unfinished"></translation>
+        <translation>Navigasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="155"/>
         <source>New Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Teks Baru</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="156"/>
@@ -2567,17 +2568,17 @@
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="157"/>
         <source>Title: Show Full Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Judul: Tampilkan Jalur Lengkap</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="159"/>
         <source>Theme selector</source>
-        <translation type="unfinished"></translation>
+        <translation>Pemilih tema</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="160"/>
         <source>Word count</source>
-        <translation type="unfinished"></translation>
+        <translation>Jumlah kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="161"/>
@@ -2587,17 +2588,17 @@
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="162"/>
         <source>Progress: Auto Show/Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>Kemajuan: Tampilkan/Sembunyikan Otomatis</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="163"/>
         <source>Clock</source>
-        <translation type="unfinished"></translation>
+        <translation>Jam</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="164"/>
         <source>Clock: Show Seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>Jam: Tampilkan Detik</translation>
     </message>
 </context>
 <context>
@@ -2610,27 +2611,27 @@
     <message>
         <location filename="../manuskript/ui/importers/generalSettings_ui.py" line="62"/>
         <source>Split scenes at:</source>
-        <translation type="unfinished"></translation>
+        <translation>Pisahkan adegan pada:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/generalSettings_ui.py" line="63"/>
         <source>\n---\n</source>
-        <translation type="unfinished"></translation>
+        <translation>\n---\n</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/generalSettings_ui.py" line="64"/>
         <source>Trim long titles (&gt; 32 chars)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pangkas judul panjang (&gt; 32 karakter)</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/generalSettings_ui.py" line="65"/>
         <source>Import under:</source>
-        <translation type="unfinished"></translation>
+        <translation>Impor di bawah:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/generalSettings_ui.py" line="66"/>
         <source>Import in a top-level folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Impor dalam folder tingkat atas</translation>
     </message>
 </context>
 <context>
@@ -2638,7 +2639,7 @@
     <message>
         <location filename="../manuskript/ui/helpLabel.py" line="12"/>
         <source>If you don&apos;t wanna see me, you can hide me in Help menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jika Anda tidak ingin melihat saya, Anda dapat menyembunyikan saya di menu Bantuan.</translation>
     </message>
 </context>
 <context>
@@ -2646,27 +2647,27 @@
     <message>
         <location filename="../manuskript/ui/importers/importer_ui.py" line="103"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Impor</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/importer_ui.py" line="99"/>
         <source>Format:</source>
-        <translation type="unfinished"></translation>
+        <translation>Format:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/importer_ui.py" line="100"/>
         <source>Choose file</source>
-        <translation type="unfinished"></translation>
+        <translation>Pilih berkas</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/importer_ui.py" line="101"/>
         <source>Clear file</source>
-        <translation type="unfinished"></translation>
+        <translation>Hapus berkas</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/importer_ui.py" line="105"/>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Pratinjau</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/importers/importer_ui.py" line="104"/>
@@ -2679,7 +2680,7 @@
     <message>
         <location filename="../manuskript/ui/views/lineEditView.py" line="114"/>
         <source>Various</source>
-        <translation type="unfinished"></translation>
+        <translation>Beragam</translation>
     </message>
 </context>
 <context>
@@ -2687,67 +2688,67 @@
     <message>
         <location filename="../manuskript/ui/editors/locker_ui.py" line="52"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker_ui.py" line="53"/>
         <source>Lock screen:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunci layar:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker_ui.py" line="54"/>
         <source>Word target</source>
-        <translation type="unfinished"></translation>
+        <translation>Target kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker_ui.py" line="55"/>
         <source>Time target</source>
-        <translation type="unfinished"></translation>
+        <translation>Target waktu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker_ui.py" line="56"/>
         <source> words</source>
-        <translation type="unfinished"></translation>
+        <translation> kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker_ui.py" line="57"/>
         <source> minutes</source>
-        <translation type="unfinished"></translation>
+        <translation> menit</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker_ui.py" line="58"/>
         <source>Lock !</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunci!</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker.py" line="94"/>
         <source>~{} h.</source>
-        <translation type="unfinished"></translation>
+        <translation>~{} jam</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker.py" line="96"/>
         <source>~{} mn.</source>
-        <translation type="unfinished"></translation>
+        <translation>~{} menit</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker.py" line="100"/>
         <source>{}:{}</source>
-        <translation type="unfinished"></translation>
+        <translation>{}:{}</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker.py" line="102"/>
         <source>{} s.</source>
-        <translation type="unfinished"></translation>
+        <translation>{} detik</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker.py" line="104"/>
         <source>{} remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>{} tersisa</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/locker.py" line="109"/>
         <source>{} words remaining</source>
-        <translation type="unfinished"></translation>
+        <translation>{} kata tersisa</translation>
     </message>
 </context>
 <context>
@@ -2755,7 +2756,7 @@
     <message>
         <location filename="../manuskript/ui/editors/mainEditor_ui.py" line="93"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor_ui.py" line="96"/>
@@ -2765,57 +2766,57 @@
     <message>
         <location filename="../manuskript/ui/editors/mainEditor_ui.py" line="97"/>
         <source>Index cards</source>
-        <translation type="unfinished">Kartu indeks</translation>
+        <translation>Kartu indeks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor_ui.py" line="98"/>
         <source>Outline</source>
-        <translation type="unfinished">Garis besar</translation>
+        <translation>Kerangka</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor_ui.ui" line="198"/>
         <source>F11</source>
-        <translation type="unfinished"></translation>
+        <translation>F11</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor_ui.py" line="94"/>
         <source>Go to parent item</source>
-        <translation type="unfinished"></translation>
+        <translation>Ke item induk</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor_ui.ui" line="57"/>
         <source>Alt+Up</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Atas</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor.py" line="258"/>
         <source>Root</source>
-        <translation type="unfinished"></translation>
+        <translation>Akar</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor.py" line="397"/>
         <source>{} words </source>
-        <translation type="unfinished"></translation>
+        <translation>{} kata </translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor.py" line="378"/>
         <source>({} chars) {}  words / {} </source>
-        <translation type="unfinished"></translation>
+        <translation>({} karakter) {}  kata / {} </translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor.py" line="384"/>
         <source>{}  words / {} </source>
-        <translation type="unfinished"></translation>
+        <translation>{}  kata / {} </translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor.py" line="399"/>
         <source>{} chars</source>
-        <translation type="unfinished"></translation>
+        <translation>{} karakter</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/mainEditor.py" line="393"/>
         <source>{} chars </source>
-        <translation type="unfinished"></translation>
+        <translation>{} karakter </translation>
     </message>
 </context>
 <context>
@@ -2823,7 +2824,7 @@
     <message>
         <location filename="../manuskript/exporter/manuskript/markdown.py" line="58"/>
         <source>Markdown</source>
-        <translation type="unfinished"></translation>
+        <translation>Markdown</translation>
     </message>
 </context>
 <context>
@@ -2831,17 +2832,17 @@
     <message>
         <location filename="../manuskript/ui/views/metadataView_ui.py" line="94"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/metadataView_ui.py" line="95"/>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Properti</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/metadataView_ui.py" line="96"/>
         <source>Summary</source>
-        <translation type="unfinished">Ringkasan</translation>
+        <translation>Ringkasan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/metadataView_ui.py" line="97"/>
@@ -2869,7 +2870,7 @@
     <message>
         <location filename="../manuskript/ui/editors/fullScreenEditor.py" line="599"/>
         <source>Auto-hide</source>
-        <translation type="unfinished"></translation>
+        <translation>Sembunyikan otomatis</translation>
     </message>
 </context>
 <context>
@@ -2892,7 +2893,7 @@
     <message>
         <location filename="../manuskript/ui/views/outlineDelegates.py" line="143"/>
         <source>Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
 </context>
 <context>
@@ -2900,17 +2901,17 @@
     <message>
         <location filename="../manuskript/exporter/pandoc/abstractPlainText.py" line="254"/>
         <source>General</source>
-        <translation type="unfinished">Umum</translation>
+        <translation>Umum</translation>
     </message>
     <message>
         <location filename="../manuskript/exporter/pandoc/abstractPlainText.py" line="256"/>
         <source>Table of Content</source>
-        <translation type="unfinished"></translation>
+        <translation>Daftar Isi</translation>
     </message>
     <message>
         <location filename="../manuskript/exporter/pandoc/abstractPlainText.py" line="255"/>
         <source>Custom settings for {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Pengaturan kustom untuk {}</translation>
     </message>
 </context>
 <context>
@@ -2928,7 +2929,7 @@
     <message>
         <location filename="../manuskript/models/persosProxyModel.py" line="18"/>
         <source>Minors</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
 </context>
 <context>
@@ -2936,47 +2937,47 @@
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>General</source>
-        <translation type="unfinished">Umum</translation>
+        <translation>Umum</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Promise</source>
-        <translation type="unfinished"></translation>
+        <translation>Janji</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Problem</source>
-        <translation type="unfinished"></translation>
+        <translation>Masalah</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Progress</source>
-        <translation type="unfinished">Kemajuan</translation>
+        <translation>Perkembangan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Resolution</source>
-        <translation type="unfinished"></translation>
+        <translation>Penyelesaian</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Try / Fail</source>
-        <translation type="unfinished"></translation>
+        <translation>Coba / Gagal</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>No and</source>
-        <translation type="unfinished"></translation>
+        <translation>Tidak dan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Yes but</source>
-        <translation type="unfinished"></translation>
+        <translation>Ya, tetapi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Freytag&apos;s pyramid</source>
-        <translation type="unfinished"></translation>
+        <translation>Piramida Freytag</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
@@ -3006,7 +3007,7 @@
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>1. Setup</source>
-        <translation type="unfinished"></translation>
+        <translation>1. Pengenalan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
@@ -3051,97 +3052,97 @@
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Hero&apos;s journey</source>
-        <translation type="unfinished"></translation>
+        <translation>Perjalanan pahlawan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Ordinary world</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunia biasa</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Call to adventure</source>
-        <translation type="unfinished"></translation>
+        <translation>Panggilan untuk berpetualang</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Refusal of the call</source>
-        <translation type="unfinished"></translation>
+        <translation>Penolakan terhadap panggilan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Meeting with mentor</source>
-        <translation type="unfinished"></translation>
+        <translation>Pertemuan dengan mentor</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Tests</source>
-        <translation type="unfinished"></translation>
+        <translation>Ujian</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Approach</source>
-        <translation type="unfinished"></translation>
+        <translation>Pendekatan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Abyss</source>
-        <translation type="unfinished"></translation>
+        <translation>Jurang</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Reward / Revelation</source>
-        <translation type="unfinished"></translation>
+        <translation>Hadiah / Pencerahan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Transformation</source>
-        <translation type="unfinished"></translation>
+        <translation>Transformasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Atonement</source>
-        <translation type="unfinished"></translation>
+        <translation>Penebusan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Return</source>
-        <translation type="unfinished"></translation>
+        <translation>Kepulangan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Hook</source>
-        <translation type="unfinished"></translation>
+        <translation>Pengait</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Plot Turn 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Titik Balik Alur 1</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Pinch 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekanan 1</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Midpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>Titik tengah</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Pinch 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekanan 2</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Plot Turn 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Titik Balik Alur 2</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotDelegate.py" line="33"/>
         <source>Dan Wells 7-point plot format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format alur 7 titik Dan Wells</translation>
     </message>
 </context>
 <context>
@@ -3149,37 +3150,37 @@
     <message>
         <location filename="../manuskript/models/plotModel.py" line="145"/>
         <source>Name</source>
-        <translation type="unfinished">Nama</translation>
+        <translation>Nama</translation>
     </message>
     <message>
         <location filename="../manuskript/models/plotModel.py" line="147"/>
         <source>Meta</source>
-        <translation type="unfinished"></translation>
+        <translation>Meta</translation>
     </message>
     <message>
         <location filename="../manuskript/models/plotModel.py" line="180"/>
         <source>New step</source>
-        <translation type="unfinished"></translation>
+        <translation>Langkah baru</translation>
     </message>
     <message>
         <location filename="../manuskript/models/plotModel.py" line="250"/>
         <source>Main</source>
-        <translation type="unfinished">Utama</translation>
+        <translation>Utama</translation>
     </message>
     <message>
         <location filename="../manuskript/models/plotModel.py" line="250"/>
         <source>Secondary</source>
-        <translation type="unfinished">Menengah</translation>
+        <translation>Sekunder</translation>
     </message>
     <message>
         <location filename="../manuskript/models/plotModel.py" line="250"/>
         <source>Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
     <message>
         <location filename="../manuskript/models/plotModel.py" line="110"/>
         <source>New plot</source>
-        <translation type="unfinished"></translation>
+        <translation>Alur baru</translation>
     </message>
 </context>
 <context>
@@ -3187,22 +3188,22 @@
     <message>
         <location filename="../manuskript/ui/views/plotTreeView.py" line="131"/>
         <source>Main</source>
-        <translation type="unfinished">Utama</translation>
+        <translation>Utama</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotTreeView.py" line="131"/>
         <source>Secondary</source>
-        <translation type="unfinished">Menengah</translation>
+        <translation>Sekunder</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotTreeView.py" line="131"/>
         <source>Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/plotTreeView.py" line="191"/>
         <source>**Plot:** {}</source>
-        <translation type="unfinished"></translation>
+        <translation>**Alur:** {}</translation>
     </message>
 </context>
 <context>
@@ -3210,17 +3211,17 @@
     <message>
         <location filename="../manuskript/models/plotsProxyModel.py" line="22"/>
         <source>Main</source>
-        <translation type="unfinished">Utama</translation>
+        <translation>Utama</translation>
     </message>
     <message>
         <location filename="../manuskript/models/plotsProxyModel.py" line="23"/>
         <source>Secondary</source>
-        <translation type="unfinished">Menengah</translation>
+        <translation>Sekunder</translation>
     </message>
     <message>
         <location filename="../manuskript/models/plotsProxyModel.py" line="24"/>
         <source>Minors</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
 </context>
 <context>
@@ -3228,37 +3229,37 @@
     <message>
         <location filename="../manuskript/ui/views/propertiesView_ui.py" line="173"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/propertiesView_ui.py" line="180"/>
         <source>POV</source>
-        <translation type="unfinished">Sudut Pandang</translation>
+        <translation>POV</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/propertiesView_ui.py" line="181"/>
         <source>Status</source>
-        <translation type="unfinished">Status</translation>
+        <translation>Status</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/propertiesView_ui.py" line="182"/>
         <source>Label</source>
-        <translation type="unfinished">Label</translation>
+        <translation>Label</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/propertiesView_ui.py" line="183"/>
         <source>Compile</source>
-        <translation type="unfinished">Menyusun</translation>
+        <translation>Kompilasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/propertiesView_ui.py" line="184"/>
         <source>Goal</source>
-        <translation type="unfinished">Tujuan</translation>
+        <translation>Tujuan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/propertiesView_ui.py" line="185"/>
         <source>Word count</source>
-        <translation type="unfinished"></translation>
+        <translation>Jumlah kata</translation>
     </message>
 </context>
 <context>
@@ -3266,87 +3267,87 @@
     <message>
         <location filename="../manuskript/ui/revisions_ui.py" line="86"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions_ui.py" line="87"/>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="257"/>
         <source>Restore</source>
-        <translation type="unfinished"></translation>
+        <translation>Pulihkan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="258"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Hapus</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="45"/>
         <source>Show modifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan perubahan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="52"/>
         <source>Show ancient version</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan versi lama</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="60"/>
         <source>Show spaces</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan spasi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="66"/>
         <source>Show modifications only</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan perubahan saja</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="110"/>
         <source>{} years ago</source>
-        <translation type="unfinished"></translation>
+        <translation>{} tahun lalu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="112"/>
         <source>{} months ago</source>
-        <translation type="unfinished"></translation>
+        <translation>{} bulan lalu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="114"/>
         <source>{} days ago</source>
-        <translation type="unfinished"></translation>
+        <translation>{} hari lalu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="116"/>
         <source>1 day ago</source>
-        <translation type="unfinished"></translation>
+        <translation>1 hari lalu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="118"/>
         <source>{} hours ago</source>
-        <translation type="unfinished"></translation>
+        <translation>{} jam lalu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="120"/>
         <source>{} minutes ago</source>
-        <translation type="unfinished"></translation>
+        <translation>{} menit lalu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="122"/>
         <source>{} seconds ago</source>
-        <translation type="unfinished"></translation>
+        <translation>{} detik lalu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="182"/>
         <source>Line {}:</source>
-        <translation type="unfinished"></translation>
+        <translation>Baris {}:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/revisions.py" line="261"/>
         <source>Clear all</source>
-        <translation type="unfinished"></translation>
+        <translation>Hapus semua</translation>
     </message>
 </context>
 <context>
@@ -3354,12 +3355,12 @@
     <message>
         <location filename="../manuskript/ui/search_ui.py" line="47"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/search_ui.py" line="48"/>
         <source>Search for...</source>
-        <translation type="unfinished"></translation>
+        <translation>Cari...</translation>
     </message>
 </context>
 <context>
@@ -3367,27 +3368,27 @@
     <message>
         <location filename="../manuskript/ui/searchMenu.py" line="31"/>
         <source>Case sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>Peka huruf besar/kecil</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/searchMenu.py" line="32"/>
         <source>Match words</source>
-        <translation type="unfinished"></translation>
+        <translation>Cocokkan kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/searchMenu.py" line="33"/>
         <source>Regex</source>
-        <translation type="unfinished"></translation>
+        <translation>Regex</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/searchMenu.py" line="39"/>
         <source>Search in:</source>
-        <translation type="unfinished"></translation>
+        <translation>Cari di:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/searchMenu.py" line="51"/>
         <source>Options:</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsi:</translation>
     </message>
 </context>
 <context>
@@ -3395,37 +3396,37 @@
     <message>
         <location filename="../manuskript/settingsWindow.py" line="688"/>
         <source>New status</source>
-        <translation type="unfinished"></translation>
+        <translation>Status baru</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="709"/>
         <source>New label</source>
-        <translation type="unfinished"></translation>
+        <translation>Label baru</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="745"/>
         <source>newtheme</source>
-        <translation type="unfinished"></translation>
+        <translation>tema baru</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="755"/>
         <source>New theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema baru</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="787"/>
         <source> (read-only)</source>
-        <translation type="unfinished"></translation>
+        <translation> (hanya-baca)</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="548"/>
         <source>Open Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Buka Gambar</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="548"/>
         <source>Image files</source>
-        <translation type="unfinished"></translation>
+        <translation>Berkas gambar</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="564"/>
@@ -3435,13 +3436,14 @@
     <message>
         <location filename="../manuskript/settingsWindow.py" line="561"/>
         <source>Unable to load selected file</source>
-        <translation type="unfinished"></translation>
+        <translation>Tidak dapat memuat berkas yang dipilih</translation>
     </message>
     <message>
         <location filename="../manuskript/settingsWindow.py" line="564"/>
         <source>Unable to add selected image:
 {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Tidak dapat menambahkan gambar yang dipilih:
+{}</translation>
     </message>
 </context>
 <context>
@@ -3449,27 +3451,27 @@
     <message>
         <location filename="../manuskript/ui/views/sldImportance_ui.py" line="37"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/sldImportance_ui.py" line="38"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Teks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/sldImportance.py" line="29"/>
         <source>Minor</source>
-        <translation type="unfinished"></translation>
+        <translation>Minor</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/sldImportance.py" line="30"/>
         <source>Secondary</source>
-        <translation type="unfinished">Menengah</translation>
+        <translation>Sekunder</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/sldImportance.py" line="31"/>
         <source>Main</source>
-        <translation type="unfinished">Utama</translation>
+        <translation>Utama</translation>
     </message>
 </context>
 <context>
@@ -3491,17 +3493,32 @@
 
             &lt;p&gt;&lt;b&gt;Mark:&lt;/b&gt;&lt;/p&gt;
             </source>
-        <translation type="unfinished"></translation>
+        <translation>
+            &lt;p&gt;Pisahkan item yang dipilih pada penanda yang diberikan.&lt;/p&gt;
+
+   &lt;p&gt;Jika salah satu item yang dipilih adalah folder, tindakan ini akan diterapkan
+            secara rekursif pada &lt;i&gt;semua&lt;/i&gt; item turunannya.&lt;/p&gt;
+
+            &lt;p&gt;Penanda pemisah dapat memuat urutan escape berikut:
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;b&gt;&lt;code&gt;
+&lt;/code&gt;&lt;/b&gt;: baris baru&lt;/li&gt;
+                    &lt;li&gt;&lt;b&gt;&lt;code&gt;	&lt;/code&gt;&lt;/b&gt;: tab&lt;/li&gt;
+                &lt;/ul&gt;
+          &lt;/p&gt;
+
+            &lt;p&gt;&lt;b&gt;Penanda:&lt;/b&gt;&lt;/p&gt;
+            </translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/splitDialog.py" line="47"/>
         <source>Split &apos;{}&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Pisahkan &apos;{}&apos;</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/splitDialog.py" line="51"/>
         <source>Split items</source>
-        <translation type="unfinished"></translation>
+        <translation>Pisahkan item</translation>
     </message>
 </context>
 <context>
@@ -3509,17 +3526,17 @@
     <message>
         <location filename="../manuskript/ui/views/storylineView_ui.py" line="58"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/storylineView.py" line="36"/>
         <source>Show Plots</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan Alur</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/storylineView.py" line="43"/>
         <source>Show Characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Tampilkan Karakter</translation>
     </message>
 </context>
 <context>
@@ -3527,22 +3544,22 @@
     <message>
         <location filename="../manuskript/ui/editors/tabSplitter.py" line="68"/>
         <source>Open selected items in that view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Buka item yang dipilih dalam tampilan tersebut.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/tabSplitter.py" line="172"/>
         <source>Split horizontally</source>
-        <translation type="unfinished"></translation>
+        <translation>Pisahkan secara horizontal</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/tabSplitter.py" line="182"/>
         <source>Close split</source>
-        <translation type="unfinished"></translation>
+        <translation>Tutup pemisahan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/tabSplitter.py" line="218"/>
         <source>Split vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>Pisahkan secara vertikal</translation>
     </message>
 </context>
 <context>
@@ -3550,47 +3567,47 @@
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="131"/>
         <source>Project Targets</source>
-        <translation type="unfinished"></translation>
+        <translation>Target Proyek</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="132"/>
         <source>Draft Target</source>
-        <translation type="unfinished"></translation>
+        <translation>Target Draf</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="139"/>
         <source>0</source>
-        <translation type="unfinished"></translation>
+        <translation>0</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="140"/>
         <source>of</source>
-        <translation type="unfinished"></translation>
+        <translation>dari</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="135"/>
         <source>10,000</source>
-        <translation type="unfinished"></translation>
+        <translation>10.000</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="136"/>
         <source>Words</source>
-        <translation type="unfinished"></translation>
+        <translation>Kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="137"/>
         <source>Session Target</source>
-        <translation type="unfinished"></translation>
+        <translation>Target Sesi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="138"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Atur Ulang</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="141"/>
         <source>words</source>
-        <translation type="unfinished"></translation>
+        <translation>kata</translation>
     </message>
 </context>
 <context>
@@ -3598,7 +3615,7 @@
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="334"/>
         <source>Various</source>
-        <translation type="unfinished"></translation>
+        <translation>Beragam</translation>
     </message>
 </context>
 <context>
@@ -3606,47 +3623,47 @@
     <message>
         <location filename="../manuskript/ui/editors/textFormat_ui.py" line="90"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/textFormat.py" line="18"/>
         <source>CTRL+B</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL+B</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/textFormat.py" line="19"/>
         <source>CTRL+I</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL+I</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/textFormat.py" line="20"/>
         <source>CTRL+U</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL+U</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/textFormat.py" line="21"/>
         <source>CTRL+P</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL+P</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/textFormat.py" line="22"/>
         <source>CTRL+L</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL+L</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/textFormat.py" line="23"/>
         <source>CTRL+E</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL+E</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/textFormat.py" line="24"/>
         <source>CTRL+R</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL+R</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/editors/textFormat.py" line="25"/>
         <source>CTRL+J</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL+J</translation>
     </message>
 </context>
 <context>
@@ -3654,22 +3671,22 @@
     <message>
         <location filename="../manuskript/ui/views/treeView.py" line="48"/>
         <source>Expand {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Perluas {}</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/treeView.py" line="52"/>
         <source>Collapse {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ciutkan {}</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/treeView.py" line="59"/>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation>Perluas Semua</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/views/treeView.py" line="63"/>
         <source>Collapse All</source>
-        <translation type="unfinished"></translation>
+        <translation>Ciutkan Semua</translation>
     </message>
 </context>
 <context>
@@ -3677,222 +3694,222 @@
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="126"/>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulir</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="127"/>
         <source>1</source>
-        <translation type="unfinished"></translation>
+        <translation>1</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="130"/>
         <source>Templates</source>
-        <translation type="unfinished"></translation>
+        <translation>Templat</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="131"/>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Kosong</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="225"/>
         <source>Novel</source>
-        <translation type="unfinished"></translation>
+        <translation>Novel</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="230"/>
         <source>Novella</source>
-        <translation type="unfinished"></translation>
+        <translation>Novela</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="235"/>
         <source>Short Story</source>
-        <translation type="unfinished"></translation>
+        <translation>Cerita Pendek</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="247"/>
         <source>Research paper</source>
-        <translation type="unfinished"></translation>
+        <translation>Makalah penelitian</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="429"/>
         <source>Demo projects</source>
-        <translation type="unfinished"></translation>
+        <translation>Proyek demo</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="138"/>
         <source>Add level</source>
-        <translation type="unfinished"></translation>
+        <translation>Tambahkan tingkat</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="139"/>
         <source>Add word count</source>
-        <translation type="unfinished"></translation>
+        <translation>Tambahkan jumlah kata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="140"/>
         <source>Next time, automatically open last project</source>
-        <translation type="unfinished"></translation>
+        <translation>Lain kali, buka proyek terakhir secara otomatis</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="141"/>
         <source>Open...</source>
-        <translation type="unfinished"></translation>
+        <translation>Buka...</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="142"/>
         <source>Recent</source>
-        <translation type="unfinished"></translation>
+        <translation>Terkini</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome_ui.py" line="143"/>
         <source>Create</source>
-        <translation type="unfinished"></translation>
+        <translation>Buat</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="158"/>
         <source>Open project</source>
-        <translation type="unfinished"></translation>
+        <translation>Buka proyek</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="158"/>
         <source>Manuskript project (*.msk);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Proyek Manuskript (*.msk);;Semua berkas (*)</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="172"/>
         <source>Save project as...</source>
-        <translation type="unfinished"></translation>
+        <translation>Simpan proyek sebagai...</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="196"/>
         <source>Manuskript project (*.msk)</source>
-        <translation type="unfinished"></translation>
+        <translation>Proyek Manuskript (*.msk)</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="188"/>
         <source>Manuskript</source>
-        <translation type="unfinished">Manuskript</translation>
+        <translation>Manuskript</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="196"/>
         <source>Create New Project</source>
-        <translation type="unfinished"></translation>
+        <translation>Buat Proyek Baru</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="208"/>
         <source>Warning</source>
-        <translation type="unfinished"></translation>
+        <translation>Peringatan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="208"/>
         <source>Overwrite existing project {} ?</source>
-        <translation type="unfinished"></translation>
+        <translation>Timpa proyek yang sudah ada {}?</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="224"/>
         <source>Empty fiction</source>
-        <translation type="unfinished"></translation>
+        <translation>Fiksi kosong</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="459"/>
         <source>Chapter</source>
-        <translation type="unfinished"></translation>
+        <translation>Bab</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="460"/>
         <source>Scene</source>
-        <translation type="unfinished"></translation>
+        <translation>Adegan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="239"/>
         <source>Trilogy</source>
-        <translation type="unfinished"></translation>
+        <translation>Trilogi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="239"/>
         <source>Book</source>
-        <translation type="unfinished"></translation>
+        <translation>Buku</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="247"/>
         <source>Section</source>
-        <translation type="unfinished"></translation>
+        <translation>Bagian</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="246"/>
         <source>Empty non-fiction</source>
-        <translation type="unfinished"></translation>
+        <translation>Nonfiksi kosong</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="309"/>
         <source>words each.</source>
-        <translation type="unfinished"></translation>
+        <translation>kata masing-masing.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="312"/>
         <source>of</source>
-        <translation type="unfinished"></translation>
+        <translation>dari</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="336"/>
         <source>Text</source>
-        <translation type="unfinished">Teks</translation>
+        <translation>Teks</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="339"/>
         <source>Something</source>
-        <translation type="unfinished"></translation>
+        <translation>Sesuatu</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="395"/>
         <source>&lt;b&gt;Total:&lt;/b&gt; {} words (~ {} pages)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Total:&lt;/b&gt; {} kata (~ {} halaman)</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="416"/>
         <source>Fiction</source>
-        <translation type="unfinished"></translation>
+        <translation>Fiksi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="422"/>
         <source>Non-fiction</source>
-        <translation type="unfinished"></translation>
+        <translation>Nonfiksi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="457"/>
         <source>Idea</source>
-        <translation type="unfinished"></translation>
+        <translation>Ide</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="458"/>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>Catatan</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="461"/>
         <source>Research</source>
-        <translation type="unfinished"></translation>
+        <translation>Penelitian</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="468"/>
         <source>TODO</source>
-        <translation type="unfinished"></translation>
+        <translation>TUGAS</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="469"/>
         <source>First draft</source>
-        <translation type="unfinished"></translation>
+        <translation>Draf pertama</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="470"/>
         <source>Second draft</source>
-        <translation type="unfinished"></translation>
+        <translation>Draf kedua</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/welcome.py" line="471"/>
         <source>Final</source>
-        <translation type="unfinished"></translation>
+        <translation>Final</translation>
     </message>
 </context>
 <context>
@@ -3900,212 +3917,212 @@
     <message>
         <location filename="../manuskript/models/worldModel.py" line="136"/>
         <source>New item</source>
-        <translation type="unfinished"></translation>
+        <translation>Item baru</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Fantasy world building</source>
-        <translation type="unfinished"></translation>
+        <translation>Pembangunan dunia fantasi</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Physical</source>
-        <translation type="unfinished"></translation>
+        <translation>Fisik</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Climate</source>
-        <translation type="unfinished"></translation>
+        <translation>Iklim</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Topography</source>
-        <translation type="unfinished"></translation>
+        <translation>Topografi</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Astronomy</source>
-        <translation type="unfinished"></translation>
+        <translation>Astronomi</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Wild life</source>
-        <translation type="unfinished"></translation>
+        <translation>Satwa liar</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Flora</source>
-        <translation type="unfinished"></translation>
+        <translation>Flora</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>History</source>
-        <translation type="unfinished"></translation>
+        <translation>Sejarah</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Races</source>
-        <translation type="unfinished"></translation>
+        <translation>Ras</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Diseases</source>
-        <translation type="unfinished"></translation>
+        <translation>Penyakit</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Cultural</source>
-        <translation type="unfinished"></translation>
+        <translation>Budaya</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Customs</source>
-        <translation type="unfinished"></translation>
+        <translation>Adat istiadat</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Food</source>
-        <translation type="unfinished"></translation>
+        <translation>Makanan</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Languages</source>
-        <translation type="unfinished"></translation>
+        <translation>Bahasa</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Education</source>
-        <translation type="unfinished"></translation>
+        <translation>Pendidikan</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Dresses</source>
-        <translation type="unfinished"></translation>
+        <translation>Pakaian</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Science</source>
-        <translation type="unfinished"></translation>
+        <translation>Sains</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Calendar</source>
-        <translation type="unfinished"></translation>
+        <translation>Kalender</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Bodily language</source>
-        <translation type="unfinished"></translation>
+        <translation>Bahasa tubuh</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Ethics</source>
-        <translation type="unfinished"></translation>
+        <translation>Etika</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Religion</source>
-        <translation type="unfinished"></translation>
+        <translation>Agama</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Government</source>
-        <translation type="unfinished"></translation>
+        <translation>Pemerintahan</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Politics</source>
-        <translation type="unfinished"></translation>
+        <translation>Politik</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Gender roles</source>
-        <translation type="unfinished"></translation>
+        <translation>Peran gender</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Music and arts</source>
-        <translation type="unfinished"></translation>
+        <translation>Musik dan seni</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Architecture</source>
-        <translation type="unfinished"></translation>
+        <translation>Arsitektur</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Military</source>
-        <translation type="unfinished"></translation>
+        <translation>Militer</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Technology</source>
-        <translation type="unfinished"></translation>
+        <translation>Teknologi</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Courtship</source>
-        <translation type="unfinished"></translation>
+        <translation>Peminangan</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Demography</source>
-        <translation type="unfinished"></translation>
+        <translation>Demografi</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Transportation</source>
-        <translation type="unfinished"></translation>
+        <translation>Transportasi</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="262"/>
         <source>Medicine</source>
-        <translation type="unfinished"></translation>
+        <translation>Kedokteran</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="285"/>
         <source>Magic system</source>
-        <translation type="unfinished"></translation>
+        <translation>Sistem sihir</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="285"/>
         <source>Rules</source>
-        <translation type="unfinished"></translation>
+        <translation>Aturan</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="285"/>
         <source>Organization</source>
-        <translation type="unfinished"></translation>
+        <translation>Organisasi</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="285"/>
         <source>Magical objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Objek magis</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="285"/>
         <source>Magical places</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempat magis</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="285"/>
         <source>Magical races</source>
-        <translation type="unfinished"></translation>
+        <translation>Ras magis</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="292"/>
         <source>Important places</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempat penting</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="293"/>
         <source>Important objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Objek penting</translation>
     </message>
     <message>
         <location filename="../manuskript/models/worldModel.py" line="251"/>
         <source>Natural resources</source>
-        <translation type="unfinished"></translation>
+        <translation>Sumber daya alam</translation>
     </message>
 </context>
 </TS>
