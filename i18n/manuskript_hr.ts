@@ -452,7 +452,7 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1567"/>
         <source>&amp;File</source>
-        <translation>&amp;Dokument</translation>
+        <translation>&amp;Datoteka</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1568"/>
@@ -1031,7 +1031,7 @@
     <message>
         <location filename="../manuskript/mainWindow.py" line="1566"/>
         <source>A log file is a Work in Progress!</source>
-        <translation>Log datoteka se koristi!</translation>
+        <translation>Log datoteka je rad u tijeku!</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1566"/>
