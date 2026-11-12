@@ -11,32 +11,32 @@
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="70"/>
         <source>Affected Characters:</source>
-        <translation type="unfinished"></translation>
+        <translation>Betroffene Charaktere:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="71"/>
         <source>NONE</source>
-        <translation type="unfinished"></translation>
+        <translation>HICHTS</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="72"/>
         <source>Add entry to the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eintrag zur Liste hinzufügen.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="73"/>
         <source>Remove entry from the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eintrag aus der Liste entfernen.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="74"/>
         <source>Adds all items to the selected characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fügt alle Elemente den ausgewählten Charakteren hinzu.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="75"/>
         <source>Apply Changes</source>
-        <translation type="unfinished"></translation>
+        <translation>Änderungen anwenden</translation>
     </message>
 </context>
 <context>
@@ -1874,12 +1874,12 @@ Wörtern an</translation>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2095"/>
         <source>Tooltips</source>
-        <translation type="unfinished"></translation>
+        <translation>Tooltips</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2096"/>
         <source>Use system defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Systemvorgaben verwenden</translation>
     </message>
 </context>
 <context>
@@ -2027,17 +2027,17 @@ Wörtern an</translation>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="94"/>
         <source>Add Character Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Charakterinformationen hinzufügen</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="95"/>
         <source>Value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Wert:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="96"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
