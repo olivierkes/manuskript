@@ -3571,7 +3571,7 @@ pored broja riječi</translation>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="132"/>
         <source>Draft Target</source>
-        <translation>Ciljevi skice</translation>
+        <translation>Cilj skice</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="139"/>
