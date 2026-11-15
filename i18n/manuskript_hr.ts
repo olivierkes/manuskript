@@ -297,7 +297,7 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1500"/>
         <source>What if...?</source>
-        <translation>Što bi bilo, ako …?</translation>
+        <translation>Što ako …?</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/searchMenu.py" line="24"/>
