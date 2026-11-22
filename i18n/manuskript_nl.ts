@@ -590,176 +590,176 @@
         <translation>Over Manuskript</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1085"/>
+        <location filename="../manuskript/mainWindow.py" line="1091"/>
         <source>Manuskript</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1217"/>
+        <location filename="../manuskript/mainWindow.py" line="1223"/>
         <source>Project {} saved.</source>
         <translation>Project {} opgeslagen.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1221"/>
+        <location filename="../manuskript/mainWindow.py" line="1227"/>
         <source>WARNING: Project {} not saved.</source>
         <translation>LET OP: Project {} niet opgeslagen.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1240"/>
+        <location filename="../manuskript/mainWindow.py" line="1246"/>
         <source>Project {} loaded.</source>
         <translation>Project {} geladen.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1246"/>
+        <location filename="../manuskript/mainWindow.py" line="1252"/>
         <source>Project {} loaded with some errors.</source>
         <translation>Project {} geladen met enkele fouten.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1622"/>
+        <location filename="../manuskript/mainWindow.py" line="1628"/>
         <source> (~{} pages)</source>
         <translation> (~{} pagina's)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1625"/>
+        <location filename="../manuskript/mainWindow.py" line="1631"/>
         <source>Words: {}{}</source>
         <translation>Woorden: {}{}</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1633"/>
+        <location filename="../manuskript/mainWindow.py" line="1639"/>
         <source>Book summary</source>
         <translation>Boeksamenvatting</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1634"/>
+        <location filename="../manuskript/mainWindow.py" line="1640"/>
         <source>Project tree</source>
         <translation>Projectboom</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1635"/>
+        <location filename="../manuskript/mainWindow.py" line="1641"/>
         <source>Metadata</source>
         <translation>Metagegevens</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1636"/>
+        <location filename="../manuskript/mainWindow.py" line="1642"/>
         <source>Story line</source>
         <translation>Verhaallijn</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1701"/>
+        <location filename="../manuskript/mainWindow.py" line="1707"/>
         <source>Enter information about your book, and yourself.</source>
         <translation>Voer informatie in over het boek en jezelf.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1704"/>
+        <location filename="../manuskript/mainWindow.py" line="1710"/>
         <source>The basic situation, in the form of a &apos;What if...?&apos; question. Ex: &apos;What if the most dangerous
                      evil wizard wasn&apos;t able to kill a baby?&apos; (Harry Potter)</source>
         <translation>De basissituatie, in de vorm van een 'Wat als...?' vraag. B.v.: 'Wat als de gevaarlijkste, slechtste tovenaar
                      niet in staat zou zijn een baby te doden?' (Harry Potter)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1709"/>
+        <location filename="../manuskript/mainWindow.py" line="1715"/>
         <source>Take time to think about a one sentence (~50 words) summary of your book. Then expand it to
                      a paragraph, then to a page, then to a full summary.</source>
         <translation>Neem de tijd om over een korte zin (~50 woorden) na te denken die je boek samenvat. Breid die daarna uit naar
                       een alinea, dan een bladzijde, dan naar een volledige samenvatting.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1714"/>
+        <location filename="../manuskript/mainWindow.py" line="1720"/>
         <source>Create your characters.</source>
         <translation>Creëer je personages.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1717"/>
+        <location filename="../manuskript/mainWindow.py" line="1723"/>
         <source>Develop plots.</source>
         <translation>Ontwikkel verhaallijnen.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1720"/>
+        <location filename="../manuskript/mainWindow.py" line="1726"/>
         <source>Build worlds.  Create hierarchy of broad categories down to specific details.</source>
         <translation>Bouw werelden.  Maak hiërarchie van brede categoriën tot specifieke details.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1723"/>
+        <location filename="../manuskript/mainWindow.py" line="1729"/>
         <source>Create the outline of your masterpiece.</source>
         <translation>Creëer de structuur van je meesterwerk.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1726"/>
+        <location filename="../manuskript/mainWindow.py" line="1732"/>
         <source>Write.</source>
         <translation>Schrijf.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1729"/>
+        <location filename="../manuskript/mainWindow.py" line="1735"/>
         <source>Debug info. Sometimes useful.</source>
         <translation>Debug-informatie. Some nuttig.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1743"/>
+        <location filename="../manuskript/mainWindow.py" line="1749"/>
         <source>Dictionary</source>
         <translation>Woordenboek</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1891"/>
+        <location filename="../manuskript/mainWindow.py" line="1897"/>
         <source>Nothing</source>
         <translation>Niets</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1892"/>
+        <location filename="../manuskript/mainWindow.py" line="1898"/>
         <source>POV</source>
         <translation>Perspectief</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1893"/>
+        <location filename="../manuskript/mainWindow.py" line="1899"/>
         <source>Label</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1894"/>
+        <location filename="../manuskript/mainWindow.py" line="1900"/>
         <source>Progress</source>
         <translation>Voortgang</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1895"/>
+        <location filename="../manuskript/mainWindow.py" line="1901"/>
         <source>Compile</source>
         <translation>Compileer</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1918"/>
+        <location filename="../manuskript/mainWindow.py" line="1924"/>
         <source>Icon color</source>
         <translation>Icoonkleur</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1919"/>
+        <location filename="../manuskript/mainWindow.py" line="1925"/>
         <source>Text color</source>
         <translation>Tekstkleur</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1920"/>
+        <location filename="../manuskript/mainWindow.py" line="1926"/>
         <source>Background color</source>
         <translation>Achtergrondkleur</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1911"/>
+        <location filename="../manuskript/mainWindow.py" line="1917"/>
         <source>Icon</source>
         <translation>Icoon</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1912"/>
+        <location filename="../manuskript/mainWindow.py" line="1918"/>
         <source>Text</source>
         <translation>Tekst</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1913"/>
+        <location filename="../manuskript/mainWindow.py" line="1919"/>
         <source>Background</source>
         <translation>Achtergrond</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1914"/>
+        <location filename="../manuskript/mainWindow.py" line="1920"/>
         <source>Border</source>
         <translation>Rand</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1915"/>
+        <location filename="../manuskript/mainWindow.py" line="1921"/>
         <source>Corner</source>
         <translation>Hoek</translation>
     </message>
@@ -949,52 +949,52 @@
         <translation>Verwijder geselecteerde structuurstap(pen)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="923"/>
+        <location filename="../manuskript/mainWindow.py" line="929"/>
         <source>The file {} does not exist. Has it been moved or deleted?</source>
         <translation>Het bestand{} bestaat niet. Is het verplaatst of verwijderd?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1757"/>
+        <location filename="../manuskript/mainWindow.py" line="1763"/>
         <source>Install {}{} to use spellcheck</source>
         <translation>Installeer {}{} om spellingscontrole te gebruiken</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1799"/>
+        <location filename="../manuskript/mainWindow.py" line="1805"/>
         <source>{} has no installed dictionaries</source>
         <translation>{} heeft geen geïnstalleerde woordenboeken</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1820"/>
+        <location filename="../manuskript/mainWindow.py" line="1826"/>
         <source>{}{} is not installed</source>
         <translation>{}{} is niet geïnstalleerd</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Save project?</source>
         <translation>Project opslaan?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Save changes to project &quot;{}&quot; before closing?</source>
         <translation>Wijzigingen aan project &quot;{}&quot; opslaan voor afsluiten?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Your changes will be lost if you don&apos;t save them.</source>
         <translation>Wijzigingen gaan verloren als je ze niet opslaat.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2018"/>
+        <location filename="../manuskript/mainWindow.py" line="2024"/>
         <source>PyQt / Qt versions 5.11 and 5.12 are known to cause a crash which might result in a loss of data.</source>
         <translation>PyQt / Qt versies 5.11 en 5.12 kunnen een crash veroorzaken, waardoor gegevens verloren kunnen gaan.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2019"/>
+        <location filename="../manuskript/mainWindow.py" line="2025"/>
         <source>PyQt {} and Qt {} are in use.</source>
         <translation>Je gebruikt PyQt {} en Qt {}.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2025"/>
+        <location filename="../manuskript/mainWindow.py" line="2031"/>
         <source>Proceed with import at your own risk</source>
         <translation>Doorgaan met importeren op eigen risico</translation>
     </message>
@@ -1034,37 +1034,37 @@
         <translation>Zoek het diagnosebestand voor deze sessie.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1557"/>
+        <location filename="../manuskript/mainWindow.py" line="1563"/>
         <source>Sorry!</source>
         <translation>Sorry!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1557"/>
+        <location filename="../manuskript/mainWindow.py" line="1563"/>
         <source>This session is not being logged.</source>
         <translation>Deze sessie wordt niet vastgelegd.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>A log file is a Work in Progress!</source>
         <translation>Een logbestand is in gebruik!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>The log file &quot;{}&quot; will continue to be written to until Manuskript is closed.</source>
         <translation>Logbestand &quot;{}&quot; wordt aangevuld tot Manuskript wordt afgesloten.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>It will now be displayed in your file manager, but is of limited use until you close Manuskript.</source>
         <translation>Het wordt nu getoond in de bestandsverkenner, maar is van weinig nut totdat Manuskript wordt afgesloten.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1582"/>
+        <location filename="../manuskript/mainWindow.py" line="1588"/>
         <source>Error!</source>
         <translation>Fout!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1582"/>
+        <location filename="../manuskript/mainWindow.py" line="1588"/>
         <source>An error was encountered while trying to show the log file below in your file manager.</source>
         <translation>Er trad een fout op bij het tonen van het ondergenoemde logbestand in de bestandsverkenner.</translation>
     </message>
@@ -1099,42 +1099,42 @@
         <translation>Concept- en sessie woordentellingsdoelen</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="385"/>
+        <location filename="../manuskript/mainWindow.py" line="391"/>
         <source>Value</source>
         <translation>Waarde</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="393"/>
+        <location filename="../manuskript/mainWindow.py" line="399"/>
         <source>Bulk Info Manager</source>
         <translation>Bulkinformatiebeheerder</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="438"/>
+        <location filename="../manuskript/mainWindow.py" line="444"/>
         <source>No Entries!</source>
         <translation>Geen vermeldingen!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="438"/>
+        <location filename="../manuskript/mainWindow.py" line="444"/>
         <source>Please add entries to apply to the selected characters.</source>
         <translation>Voeg vermeldingen toe om toe te passen op de geselecteerde tekens.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="449"/>
+        <location filename="../manuskript/mainWindow.py" line="455"/>
         <source>Bulk Info Applied</source>
         <translation>Bulk Info Toegepast</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="449"/>
+        <location filename="../manuskript/mainWindow.py" line="455"/>
         <source>The bulk info has been applied to the selected characters.</source>
         <translation>De bulkinfo is toegepast op de geselecteerde tekens.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="521"/>
+        <location filename="../manuskript/mainWindow.py" line="527"/>
         <source>Un-applied data!</source>
         <translation>Niet toegepaste gegevens!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="521"/>
+        <location filename="../manuskript/mainWindow.py" line="527"/>
         <source>There are un-applied entries in this tab. Discard them?</source>
         <translation>Er zijn niet-toegepaste vermeldingen in dit tabblad. Hen negeren?</translation>
     </message>
@@ -1154,7 +1154,7 @@
         <translation>Ga &amp;verder</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1251"/>
+        <location filename="../manuskript/mainWindow.py" line="1257"/>
         <source>Loading project {} failed.</source>
         <translation>Laden van project {} mislukt.</translation>
     </message>

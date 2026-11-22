@@ -585,176 +585,176 @@
         <translation>Pri Manuskript</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1085"/>
+        <location filename="../manuskript/mainWindow.py" line="1091"/>
         <source>Manuskript</source>
         <translation>Manuskript</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1217"/>
+        <location filename="../manuskript/mainWindow.py" line="1223"/>
         <source>Project {} saved.</source>
         <translation>Projekto {} konserviĝis.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1221"/>
+        <location filename="../manuskript/mainWindow.py" line="1227"/>
         <source>WARNING: Project {} not saved.</source>
         <translation>AVERTO: Projekto {} ne konservita.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1240"/>
+        <location filename="../manuskript/mainWindow.py" line="1246"/>
         <source>Project {} loaded.</source>
         <translation>Projekto {} ŝargiĝis.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1246"/>
+        <location filename="../manuskript/mainWindow.py" line="1252"/>
         <source>Project {} loaded with some errors.</source>
         <translation>Ŝargiĝis projekto {} malgraŭ eraroj.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1622"/>
+        <location filename="../manuskript/mainWindow.py" line="1628"/>
         <source> (~{} pages)</source>
         <translation> (~{} paĝoj)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1625"/>
+        <location filename="../manuskript/mainWindow.py" line="1631"/>
         <source>Words: {}{}</source>
         <translation>Vortoj: {}{}</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1633"/>
+        <location filename="../manuskript/mainWindow.py" line="1639"/>
         <source>Book summary</source>
         <translation>Resumo de libro</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1634"/>
+        <location filename="../manuskript/mainWindow.py" line="1640"/>
         <source>Project tree</source>
         <translation>Projektarbo</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1635"/>
+        <location filename="../manuskript/mainWindow.py" line="1641"/>
         <source>Metadata</source>
         <translation>Metadatenoj</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1636"/>
+        <location filename="../manuskript/mainWindow.py" line="1642"/>
         <source>Story line</source>
         <translation>Intrigo</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1701"/>
+        <location filename="../manuskript/mainWindow.py" line="1707"/>
         <source>Enter information about your book, and yourself.</source>
         <translation>Tajpu informojn pri via libro kaj vi mem.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1704"/>
+        <location filename="../manuskript/mainWindow.py" line="1710"/>
         <source>The basic situation, in the form of a &apos;What if...?&apos; question. Ex: &apos;What if the most dangerous
                      evil wizard wasn&apos;t able to kill a baby?&apos; (Harry Potter)</source>
         <translation>La baza situacio, en la formo de demando «Kio se…?». Ekz.: «Kio se la plej danĝera
                      malbona sorĉisto ne povis mortigi bebon?» (Harry Potter)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1709"/>
+        <location filename="../manuskript/mainWindow.py" line="1715"/>
         <source>Take time to think about a one sentence (~50 words) summary of your book. Then expand it to
                      a paragraph, then to a page, then to a full summary.</source>
         <translation>Pripensu unufrazan (proksimume 50-vortan) resumon de via libro. Poste plilongigu ĝin al
                      alineo, poste al paĝo, poste al plena resumo.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1714"/>
+        <location filename="../manuskript/mainWindow.py" line="1720"/>
         <source>Create your characters.</source>
         <translation>Kreu viajn rolulojn.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1717"/>
+        <location filename="../manuskript/mainWindow.py" line="1723"/>
         <source>Develop plots.</source>
         <translation>Disvolvu intrigojn.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1720"/>
+        <location filename="../manuskript/mainWindow.py" line="1726"/>
         <source>Build worlds.  Create hierarchy of broad categories down to specific details.</source>
         <translation>Konstruu mondojn.  Kreu hierarkion de larĝaj kategorioj ĝis specifaj detaloj.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1723"/>
+        <location filename="../manuskript/mainWindow.py" line="1729"/>
         <source>Create the outline of your masterpiece.</source>
         <translation>Kreu la skizon de via ĉefverko.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1726"/>
+        <location filename="../manuskript/mainWindow.py" line="1732"/>
         <source>Write.</source>
         <translation>Verku.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1729"/>
+        <location filename="../manuskript/mainWindow.py" line="1735"/>
         <source>Debug info. Sometimes useful.</source>
         <translation>Informoj por cimtrovado. Kelkfoje utilaj.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1743"/>
+        <location filename="../manuskript/mainWindow.py" line="1749"/>
         <source>Dictionary</source>
         <translation>Vortaro</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1891"/>
+        <location filename="../manuskript/mainWindow.py" line="1897"/>
         <source>Nothing</source>
         <translation>Nenio</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1892"/>
+        <location filename="../manuskript/mainWindow.py" line="1898"/>
         <source>POV</source>
         <translation>Perspektivo</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1893"/>
+        <location filename="../manuskript/mainWindow.py" line="1899"/>
         <source>Label</source>
         <translation>Etikedo</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1894"/>
+        <location filename="../manuskript/mainWindow.py" line="1900"/>
         <source>Progress</source>
         <translation>Progreso</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1895"/>
+        <location filename="../manuskript/mainWindow.py" line="1901"/>
         <source>Compile</source>
         <translation>Elporti</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1918"/>
+        <location filename="../manuskript/mainWindow.py" line="1924"/>
         <source>Icon color</source>
         <translation>Koloro de piktogramo</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1919"/>
+        <location filename="../manuskript/mainWindow.py" line="1925"/>
         <source>Text color</source>
         <translation>Koloro de teksto</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1920"/>
+        <location filename="../manuskript/mainWindow.py" line="1926"/>
         <source>Background color</source>
         <translation>Fonkoloro</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1911"/>
+        <location filename="../manuskript/mainWindow.py" line="1917"/>
         <source>Icon</source>
         <translation>Piktogramo</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1912"/>
+        <location filename="../manuskript/mainWindow.py" line="1918"/>
         <source>Text</source>
         <translation>Teksto</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1913"/>
+        <location filename="../manuskript/mainWindow.py" line="1919"/>
         <source>Background</source>
         <translation>Fono</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1914"/>
+        <location filename="../manuskript/mainWindow.py" line="1920"/>
         <source>Border</source>
         <translation>Rando</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1915"/>
+        <location filename="../manuskript/mainWindow.py" line="1921"/>
         <source>Corner</source>
         <translation>Angulo</translation>
     </message>
@@ -934,52 +934,52 @@
         <translation>Forigi elektita(j)n paŝo(j)n de intrigo</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="923"/>
+        <location filename="../manuskript/mainWindow.py" line="929"/>
         <source>The file {} does not exist. Has it been moved or deleted?</source>
         <translation>La dosiero {} ne ekzistas. Ĉu ĝi estas movita aŭ forigita?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1757"/>
+        <location filename="../manuskript/mainWindow.py" line="1763"/>
         <source>Install {}{} to use spellcheck</source>
         <translation>Instalu {}{} por literumilo</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1799"/>
+        <location filename="../manuskript/mainWindow.py" line="1805"/>
         <source>{} has no installed dictionaries</source>
         <translation>Instalitaj vortaroj mankas al {}</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1820"/>
+        <location filename="../manuskript/mainWindow.py" line="1826"/>
         <source>{}{} is not installed</source>
         <translation>{}{} ne estas instalita</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Save project?</source>
         <translation>Ĉu konservi projekton?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Save changes to project &quot;{}&quot; before closing?</source>
         <translation>Ĉu konservi ŝanĝojn al projekto «{}» antaŭ ol fermi?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Your changes will be lost if you don&apos;t save them.</source>
         <translation>Viaj ŝanĝoj perdiĝos se vi ne konservos ilin.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2018"/>
+        <location filename="../manuskript/mainWindow.py" line="2024"/>
         <source>PyQt / Qt versions 5.11 and 5.12 are known to cause a crash which might result in a loss of data.</source>
         <translation>Versioj 5.11 kaj 5.22 de PyQt / Qt kaŭzas kolapson kaj eblan perdon de datenoj.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2019"/>
+        <location filename="../manuskript/mainWindow.py" line="2025"/>
         <source>PyQt {} and Qt {} are in use.</source>
         <translation>PyQt {} kaj Qt {} estas uzataj.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2025"/>
+        <location filename="../manuskript/mainWindow.py" line="2031"/>
         <source>Proceed with import at your own risk</source>
         <translation>Enportu je via propra risko</translation>
     </message>
@@ -1044,37 +1044,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1557"/>
+        <location filename="../manuskript/mainWindow.py" line="1563"/>
         <source>Sorry!</source>
         <translation>Pardonon!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1557"/>
+        <location filename="../manuskript/mainWindow.py" line="1563"/>
         <source>This session is not being logged.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>A log file is a Work in Progress!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>The log file &quot;{}&quot; will continue to be written to until Manuskript is closed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>It will now be displayed in your file manager, but is of limited use until you close Manuskript.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1582"/>
+        <location filename="../manuskript/mainWindow.py" line="1588"/>
         <source>Error!</source>
         <translation>Eraro!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1582"/>
+        <location filename="../manuskript/mainWindow.py" line="1588"/>
         <source>An error was encountered while trying to show the log file below in your file manager.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1099,42 +1099,42 @@
         <translation>Stato</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="385"/>
+        <location filename="../manuskript/mainWindow.py" line="391"/>
         <source>Value</source>
         <translation>Valoro</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="393"/>
+        <location filename="../manuskript/mainWindow.py" line="399"/>
         <source>Bulk Info Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="438"/>
+        <location filename="../manuskript/mainWindow.py" line="444"/>
         <source>No Entries!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="438"/>
+        <location filename="../manuskript/mainWindow.py" line="444"/>
         <source>Please add entries to apply to the selected characters.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="449"/>
+        <location filename="../manuskript/mainWindow.py" line="455"/>
         <source>Bulk Info Applied</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="449"/>
+        <location filename="../manuskript/mainWindow.py" line="455"/>
         <source>The bulk info has been applied to the selected characters.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="521"/>
+        <location filename="../manuskript/mainWindow.py" line="527"/>
         <source>Un-applied data!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="521"/>
+        <location filename="../manuskript/mainWindow.py" line="527"/>
         <source>There are un-applied entries in this tab. Discard them?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1154,7 +1154,7 @@
         <translation>Iri &amp;antaŭen</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1251"/>
+        <location filename="../manuskript/mainWindow.py" line="1257"/>
         <source>Loading project {} failed.</source>
         <translation type="unfinished"></translation>
     </message>

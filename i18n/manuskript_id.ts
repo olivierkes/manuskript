@@ -590,176 +590,176 @@
         <translation>Tentang Manuskript</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1085"/>
+        <location filename="../manuskript/mainWindow.py" line="1091"/>
         <source>Manuskript</source>
         <translation>Manuskript</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1217"/>
+        <location filename="../manuskript/mainWindow.py" line="1223"/>
         <source>Project {} saved.</source>
         <translation>Pekerjaan {} disimpan.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1221"/>
+        <location filename="../manuskript/mainWindow.py" line="1227"/>
         <source>WARNING: Project {} not saved.</source>
         <translation>PERHATIAN: Pekerjaan {} belum tersimpan.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1240"/>
+        <location filename="../manuskript/mainWindow.py" line="1246"/>
         <source>Project {} loaded.</source>
         <translation>Pekerjaan {} diproses.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1246"/>
+        <location filename="../manuskript/mainWindow.py" line="1252"/>
         <source>Project {} loaded with some errors.</source>
         <translation>Proyek {} dimuat dengan beberapa kesalahan.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1622"/>
+        <location filename="../manuskript/mainWindow.py" line="1628"/>
         <source> (~{} pages)</source>
         <translation> (~{} halaman)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1625"/>
+        <location filename="../manuskript/mainWindow.py" line="1631"/>
         <source>Words: {}{}</source>
         <translation>Kata: {}{}</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1633"/>
+        <location filename="../manuskript/mainWindow.py" line="1639"/>
         <source>Book summary</source>
         <translation>Ringkasan buku</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1634"/>
+        <location filename="../manuskript/mainWindow.py" line="1640"/>
         <source>Project tree</source>
         <translation>Pohon proyek</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1635"/>
+        <location filename="../manuskript/mainWindow.py" line="1641"/>
         <source>Metadata</source>
         <translation>Metadata</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1636"/>
+        <location filename="../manuskript/mainWindow.py" line="1642"/>
         <source>Story line</source>
         <translation>Jalan cerita</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1701"/>
+        <location filename="../manuskript/mainWindow.py" line="1707"/>
         <source>Enter information about your book, and yourself.</source>
         <translation>Masukan informasi tentang buku anda, dan tentang diri anda.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1704"/>
+        <location filename="../manuskript/mainWindow.py" line="1710"/>
         <source>The basic situation, in the form of a &apos;What if...?&apos; question. Ex: &apos;What if the most dangerous
                      evil wizard wasn&apos;t able to kill a baby?&apos; (Harry Potter)</source>
-        <translation>Situasi dasar, dalam bentuk pertanyaan &apos;Bagaiaman jika...?&apos;. Cth: &apos;Bagaimana jika 
-                     penyihir jahat paling berbahaya tidak mampu membunuh seorang bayi?&apos; (Harry Potter)</translation>
+        <translation>Situasi dasar, dalam bentuk pertanyaan 'Bagaiaman jika...?'. Cth: 'Bagaimana jika 
+                     penyihir jahat paling berbahaya tidak mampu membunuh seorang bayi?' (Harry Potter)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1709"/>
+        <location filename="../manuskript/mainWindow.py" line="1715"/>
         <source>Take time to think about a one sentence (~50 words) summary of your book. Then expand it to
                      a paragraph, then to a page, then to a full summary.</source>
         <translation>Ambil waktu untuk memikirkan sebuah kalimat (~50 kata) ringkasan untuk buku anda. Kemudian kembangkan
                      menjadi sebuah paragraf, kemudian menjadi halaman, kemudian menjadi ringkasan penuh.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1714"/>
+        <location filename="../manuskript/mainWindow.py" line="1720"/>
         <source>Create your characters.</source>
         <translation>Buat karakter anda.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1717"/>
+        <location filename="../manuskript/mainWindow.py" line="1723"/>
         <source>Develop plots.</source>
         <translation>Kembangkan alur.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1720"/>
+        <location filename="../manuskript/mainWindow.py" line="1726"/>
         <source>Build worlds.  Create hierarchy of broad categories down to specific details.</source>
         <translation>Bangun dunia.  Buat hirarki dari kategori yang luas menjadi detail spesifik.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1723"/>
+        <location filename="../manuskript/mainWindow.py" line="1729"/>
         <source>Create the outline of your masterpiece.</source>
         <translation>Buat garis besar karya besar anda.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1726"/>
+        <location filename="../manuskript/mainWindow.py" line="1732"/>
         <source>Write.</source>
         <translation>Tulis.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1729"/>
+        <location filename="../manuskript/mainWindow.py" line="1735"/>
         <source>Debug info. Sometimes useful.</source>
         <translation>Info debug. Sesuatu yang berguna.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1743"/>
+        <location filename="../manuskript/mainWindow.py" line="1749"/>
         <source>Dictionary</source>
         <translation>Diksi</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1891"/>
+        <location filename="../manuskript/mainWindow.py" line="1897"/>
         <source>Nothing</source>
         <translation>Tidak ada</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1892"/>
+        <location filename="../manuskript/mainWindow.py" line="1898"/>
         <source>POV</source>
         <translation>Sudut Pandang</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1893"/>
+        <location filename="../manuskript/mainWindow.py" line="1899"/>
         <source>Label</source>
         <translation>Label</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1894"/>
+        <location filename="../manuskript/mainWindow.py" line="1900"/>
         <source>Progress</source>
         <translation>Kemajuan</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1895"/>
+        <location filename="../manuskript/mainWindow.py" line="1901"/>
         <source>Compile</source>
         <translation>Menyusun</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1918"/>
+        <location filename="../manuskript/mainWindow.py" line="1924"/>
         <source>Icon color</source>
         <translation>Warna ikon</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1919"/>
+        <location filename="../manuskript/mainWindow.py" line="1925"/>
         <source>Text color</source>
         <translation>Warna teks</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1920"/>
+        <location filename="../manuskript/mainWindow.py" line="1926"/>
         <source>Background color</source>
         <translation>Warna latar belakang</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1911"/>
+        <location filename="../manuskript/mainWindow.py" line="1917"/>
         <source>Icon</source>
         <translation>Ikon</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1912"/>
+        <location filename="../manuskript/mainWindow.py" line="1918"/>
         <source>Text</source>
         <translation>Teks</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1913"/>
+        <location filename="../manuskript/mainWindow.py" line="1919"/>
         <source>Background</source>
         <translation>Latar belakang</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1914"/>
+        <location filename="../manuskript/mainWindow.py" line="1920"/>
         <source>Border</source>
         <translation>Garis tepi</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1915"/>
+        <location filename="../manuskript/mainWindow.py" line="1921"/>
         <source>Corner</source>
         <translation>Ujung</translation>
     </message>
@@ -949,52 +949,52 @@
         <translation>Kutipan &amp;blok</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="923"/>
+        <location filename="../manuskript/mainWindow.py" line="929"/>
         <source>The file {} does not exist. Has it been moved or deleted?</source>
         <translation>File {} tidak ada. Apakah sudah dipindahkan atau dihapus?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1757"/>
+        <location filename="../manuskript/mainWindow.py" line="1763"/>
         <source>Install {}{} to use spellcheck</source>
         <translation>Install {}{} untuk menggunakan pemeriksa ejaan</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1799"/>
+        <location filename="../manuskript/mainWindow.py" line="1805"/>
         <source>{} has no installed dictionaries</source>
         <translation>{} tidak terpasang dikamus</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1820"/>
+        <location filename="../manuskript/mainWindow.py" line="1826"/>
         <source>{}{} is not installed</source>
         <translation>{}{} tidak diinstal</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Save project?</source>
         <translation>Simpan proyek?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Save changes to project &quot;{}&quot; before closing?</source>
         <translation>Simpan perubahan ke proyek &quot;{}&quot; sebelum ditutup?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Your changes will be lost if you don&apos;t save them.</source>
         <translation>Perubahan akan hilang jika Anda tidak menyimpannya.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2018"/>
+        <location filename="../manuskript/mainWindow.py" line="2024"/>
         <source>PyQt / Qt versions 5.11 and 5.12 are known to cause a crash which might result in a loss of data.</source>
         <translation>PyQt / Qt versi 5.11 dan 5.12 diketahui menyebabkan masalah yang dapat mengakibatkan hilangnya data.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2019"/>
+        <location filename="../manuskript/mainWindow.py" line="2025"/>
         <source>PyQt {} and Qt {} are in use.</source>
         <translation>PyQt {} dan Qt {} sedang digunakan.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2025"/>
+        <location filename="../manuskript/mainWindow.py" line="2031"/>
         <source>Proceed with import at your own risk</source>
         <translation>Lanjutkan impor dengan risiko Anda sendiri</translation>
     </message>
@@ -1034,37 +1034,37 @@
         <translation>Temukan file log diagnostik yang digunakan untuk sesi ini.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1557"/>
+        <location filename="../manuskript/mainWindow.py" line="1563"/>
         <source>Sorry!</source>
         <translation>Maaf!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1557"/>
+        <location filename="../manuskript/mainWindow.py" line="1563"/>
         <source>This session is not being logged.</source>
         <translation>Sesi ini tidak dicatat dalam log.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>A log file is a Work in Progress!</source>
         <translation>Berkas log masih dalam proses pengembangan!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>The log file &quot;{}&quot; will continue to be written to until Manuskript is closed.</source>
         <translation>File log &quot;{}&quot; akan terus ditulis hingga Manuskrip ditutup.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>It will now be displayed in your file manager, but is of limited use until you close Manuskript.</source>
         <translation>Sekarang akan ditampilkan di pengelola file Anda, namun penggunaannya terbatas sampai Anda menutup Manuskrip.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1582"/>
+        <location filename="../manuskript/mainWindow.py" line="1588"/>
         <source>Error!</source>
         <translation>Kesalahan!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1582"/>
+        <location filename="../manuskript/mainWindow.py" line="1588"/>
         <source>An error was encountered while trying to show the log file below in your file manager.</source>
         <translation>Terjadi kesalahan saat mencoba menampilkan file log di bawah ini di pengelola Anda.</translation>
     </message>
@@ -1099,42 +1099,42 @@
         <translation>Target jumlah kata draf dan sesi</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="385"/>
+        <location filename="../manuskript/mainWindow.py" line="391"/>
         <source>Value</source>
         <translation>Nilai</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="393"/>
+        <location filename="../manuskript/mainWindow.py" line="399"/>
         <source>Bulk Info Manager</source>
         <translation>Manajer Informasi Massal</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="438"/>
+        <location filename="../manuskript/mainWindow.py" line="444"/>
         <source>No Entries!</source>
         <translation>Tidak Ada Entri!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="438"/>
+        <location filename="../manuskript/mainWindow.py" line="444"/>
         <source>Please add entries to apply to the selected characters.</source>
         <translation>Harap tambahkan entri untuk diterapkan pada karakter yang dipilih.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="449"/>
+        <location filename="../manuskript/mainWindow.py" line="455"/>
         <source>Bulk Info Applied</source>
         <translation>Informasi Massal Diterapkan</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="449"/>
+        <location filename="../manuskript/mainWindow.py" line="455"/>
         <source>The bulk info has been applied to the selected characters.</source>
         <translation>Informasi massal telah diterapkan pada karakter yang dipilih.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="521"/>
+        <location filename="../manuskript/mainWindow.py" line="527"/>
         <source>Un-applied data!</source>
         <translation>Data belum diterapkan!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="521"/>
+        <location filename="../manuskript/mainWindow.py" line="527"/>
         <source>There are un-applied entries in this tab. Discard them?</source>
         <translation>Terdapat entri yang belum diterapkan pada tab ini. Buang entri tersebut?</translation>
     </message>
@@ -1154,7 +1154,7 @@
         <translation>Maju</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1251"/>
+        <location filename="../manuskript/mainWindow.py" line="1257"/>
         <source>Loading project {} failed.</source>
         <translation>Gagal memuat proyek {}.</translation>
     </message>
@@ -2389,7 +2389,7 @@
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="545"/>
         <source>Replace single quotes (&apos;) with:</source>
-        <translation>Ganti tanda kutip tunggal (&apos;) dengan:</translation>
+        <translation>Ganti tanda kutip tunggal (') dengan:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="546"/>
@@ -3513,7 +3513,7 @@
     <message>
         <location filename="../manuskript/ui/tools/splitDialog.py" line="47"/>
         <source>Split &apos;{}&apos;</source>
-        <translation>Pisahkan &apos;{}&apos;</translation>
+        <translation>Pisahkan '{}'</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/splitDialog.py" line="51"/>

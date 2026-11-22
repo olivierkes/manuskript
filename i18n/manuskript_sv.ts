@@ -590,176 +590,176 @@
         <translation>Om Manuskript</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1085"/>
+        <location filename="../manuskript/mainWindow.py" line="1091"/>
         <source>Manuskript</source>
         <translation>Manuskript</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1217"/>
+        <location filename="../manuskript/mainWindow.py" line="1223"/>
         <source>Project {} saved.</source>
         <translation>Projektet {} sparades.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1221"/>
+        <location filename="../manuskript/mainWindow.py" line="1227"/>
         <source>WARNING: Project {} not saved.</source>
         <translation>VARNING: Projekt {} sparades ej.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1240"/>
+        <location filename="../manuskript/mainWindow.py" line="1246"/>
         <source>Project {} loaded.</source>
         <translation>Projekt {} laddades.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1246"/>
+        <location filename="../manuskript/mainWindow.py" line="1252"/>
         <source>Project {} loaded with some errors.</source>
         <translation>Projekt {} laddades med vissa fel.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1622"/>
+        <location filename="../manuskript/mainWindow.py" line="1628"/>
         <source> (~{} pages)</source>
         <translation> (~{} sidor)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1625"/>
+        <location filename="../manuskript/mainWindow.py" line="1631"/>
         <source>Words: {}{}</source>
         <translation>Ord: {}{}</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1633"/>
+        <location filename="../manuskript/mainWindow.py" line="1639"/>
         <source>Book summary</source>
         <translation>Sammanfattning av boken</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1634"/>
+        <location filename="../manuskript/mainWindow.py" line="1640"/>
         <source>Project tree</source>
         <translation>Projektträd</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1635"/>
+        <location filename="../manuskript/mainWindow.py" line="1641"/>
         <source>Metadata</source>
         <translation>Metadata</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1636"/>
+        <location filename="../manuskript/mainWindow.py" line="1642"/>
         <source>Story line</source>
         <translation>Handling</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1701"/>
+        <location filename="../manuskript/mainWindow.py" line="1707"/>
         <source>Enter information about your book, and yourself.</source>
         <translation>Skriv information om din bok och dig själv.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1704"/>
+        <location filename="../manuskript/mainWindow.py" line="1710"/>
         <source>The basic situation, in the form of a &apos;What if...?&apos; question. Ex: &apos;What if the most dangerous
                      evil wizard wasn&apos;t able to kill a baby?&apos; (Harry Potter)</source>
-        <translation>Den grundläggande situationen i form av en &quot;Tänk om...?&quot;-mening. Exempel: &apos;Tänk om världens farligaste
-                     onda trollkarl misslyckades med att döda en baby?&apos; (Harry Potter)</translation>
+        <translation>Den grundläggande situationen i form av en &quot;Tänk om...?&quot;-mening. Exempel: 'Tänk om världens farligaste
+                     onda trollkarl misslyckades med att döda en baby?' (Harry Potter)</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1709"/>
+        <location filename="../manuskript/mainWindow.py" line="1715"/>
         <source>Take time to think about a one sentence (~50 words) summary of your book. Then expand it to
                      a paragraph, then to a page, then to a full summary.</source>
         <translation>Tänk ut en kort (ca. 50 ord) mening som sammanfattar din bok. Utveckla den sedan till
                      ett stycke, till en sida och sist till en full sammanfattning.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1714"/>
+        <location filename="../manuskript/mainWindow.py" line="1720"/>
         <source>Create your characters.</source>
         <translation>Skapa dina karaktärer.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1717"/>
+        <location filename="../manuskript/mainWindow.py" line="1723"/>
         <source>Develop plots.</source>
         <translation>Utveckla handlingen.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1720"/>
+        <location filename="../manuskript/mainWindow.py" line="1726"/>
         <source>Build worlds.  Create hierarchy of broad categories down to specific details.</source>
         <translation>Utforma världar.  Skapa en hierarki av generella kategorier ned till minsta detalj.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1723"/>
+        <location filename="../manuskript/mainWindow.py" line="1729"/>
         <source>Create the outline of your masterpiece.</source>
         <translation>Skapa ett utkast för ditt mästerverk.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1726"/>
+        <location filename="../manuskript/mainWindow.py" line="1732"/>
         <source>Write.</source>
         <translation>Skriv.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1729"/>
+        <location filename="../manuskript/mainWindow.py" line="1735"/>
         <source>Debug info. Sometimes useful.</source>
         <translation>Debug-information. Kan vara användbar.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1743"/>
+        <location filename="../manuskript/mainWindow.py" line="1749"/>
         <source>Dictionary</source>
         <translation>Ordbok</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1891"/>
+        <location filename="../manuskript/mainWindow.py" line="1897"/>
         <source>Nothing</source>
         <translation>Ingenting</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1892"/>
+        <location filename="../manuskript/mainWindow.py" line="1898"/>
         <source>POV</source>
         <translation>Synvinkel</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1893"/>
+        <location filename="../manuskript/mainWindow.py" line="1899"/>
         <source>Label</source>
         <translation>Etikett</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1894"/>
+        <location filename="../manuskript/mainWindow.py" line="1900"/>
         <source>Progress</source>
         <translation>Framsteg</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1895"/>
+        <location filename="../manuskript/mainWindow.py" line="1901"/>
         <source>Compile</source>
         <translation>Kompilera</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1918"/>
+        <location filename="../manuskript/mainWindow.py" line="1924"/>
         <source>Icon color</source>
         <translation>Ikonfärg</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1919"/>
+        <location filename="../manuskript/mainWindow.py" line="1925"/>
         <source>Text color</source>
         <translation>Textfärg</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1920"/>
+        <location filename="../manuskript/mainWindow.py" line="1926"/>
         <source>Background color</source>
         <translation>Bakgrundsfärg</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1911"/>
+        <location filename="../manuskript/mainWindow.py" line="1917"/>
         <source>Icon</source>
         <translation>Ikon</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1912"/>
+        <location filename="../manuskript/mainWindow.py" line="1918"/>
         <source>Text</source>
         <translation>Text</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1913"/>
+        <location filename="../manuskript/mainWindow.py" line="1919"/>
         <source>Background</source>
         <translation>Bakgrund</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1914"/>
+        <location filename="../manuskript/mainWindow.py" line="1920"/>
         <source>Border</source>
         <translation>Kant</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1915"/>
+        <location filename="../manuskript/mainWindow.py" line="1921"/>
         <source>Corner</source>
         <translation>Hörn</translation>
     </message>
@@ -949,52 +949,52 @@
         <translation>Ta bort de valda stegen från handlingen</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="923"/>
+        <location filename="../manuskript/mainWindow.py" line="929"/>
         <source>The file {} does not exist. Has it been moved or deleted?</source>
         <translation>Filen {} finns inte. Har den flyttats eller raderats?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1757"/>
+        <location filename="../manuskript/mainWindow.py" line="1763"/>
         <source>Install {}{} to use spellcheck</source>
         <translation>Installera {}{} för att använda stavningskontroll</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1799"/>
+        <location filename="../manuskript/mainWindow.py" line="1805"/>
         <source>{} has no installed dictionaries</source>
         <translation>{} har inga installerade ordböcker</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1820"/>
+        <location filename="../manuskript/mainWindow.py" line="1826"/>
         <source>{}{} is not installed</source>
         <translation>{}{} är inte installerad</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Save project?</source>
         <translation>Spara projekt?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Save changes to project &quot;{}&quot; before closing?</source>
         <translation>Spara ändringar i projektet &quot;{}&quot; före stängning?</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1028"/>
+        <location filename="../manuskript/mainWindow.py" line="1034"/>
         <source>Your changes will be lost if you don&apos;t save them.</source>
         <translation>Dina ändringar kommer att försvinna om du inte sparar dem.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2018"/>
+        <location filename="../manuskript/mainWindow.py" line="2024"/>
         <source>PyQt / Qt versions 5.11 and 5.12 are known to cause a crash which might result in a loss of data.</source>
         <translation>PyQt / Qt versionerna 5.11 och 5.12 gör att programmet kan krascha och du kan förlora dina ändringar.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2019"/>
+        <location filename="../manuskript/mainWindow.py" line="2025"/>
         <source>PyQt {} and Qt {} are in use.</source>
         <translation>PyQt {} och Qt {} används.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="2025"/>
+        <location filename="../manuskript/mainWindow.py" line="2031"/>
         <source>Proceed with import at your own risk</source>
         <translation>Fortsätt importen på egen risk</translation>
     </message>
@@ -1034,37 +1034,37 @@
         <translation>Hitta loggfilen för denna session.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1557"/>
+        <location filename="../manuskript/mainWindow.py" line="1563"/>
         <source>Sorry!</source>
         <translation>Ursäkta!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1557"/>
+        <location filename="../manuskript/mainWindow.py" line="1563"/>
         <source>This session is not being logged.</source>
         <translation>Denna session loggas inte.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>A log file is a Work in Progress!</source>
         <translation>En loggfil är aldrig färdig!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>The log file &quot;{}&quot; will continue to be written to until Manuskript is closed.</source>
         <translation>Loggfilen &quot;{}&quot; kommer att fortsätta skrivas till Manuskript stängs.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1566"/>
+        <location filename="../manuskript/mainWindow.py" line="1572"/>
         <source>It will now be displayed in your file manager, but is of limited use until you close Manuskript.</source>
         <translation>Den kommer nu att synas i din filhanterare, men är av begränsad nytta tills du avslutar Manuskript.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1582"/>
+        <location filename="../manuskript/mainWindow.py" line="1588"/>
         <source>Error!</source>
         <translation>Fel!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1582"/>
+        <location filename="../manuskript/mainWindow.py" line="1588"/>
         <source>An error was encountered while trying to show the log file below in your file manager.</source>
         <translation>Ett fel inträffade under försöket att visa loggfilen i din filhanterare.</translation>
     </message>
@@ -1099,42 +1099,42 @@
         <translation>Sessions- och utkastmål för antal ord</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="385"/>
+        <location filename="../manuskript/mainWindow.py" line="391"/>
         <source>Value</source>
         <translation>Värde</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="393"/>
+        <location filename="../manuskript/mainWindow.py" line="399"/>
         <source>Bulk Info Manager</source>
         <translation>Massändring</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="438"/>
+        <location filename="../manuskript/mainWindow.py" line="444"/>
         <source>No Entries!</source>
         <translation>Inga ändringar!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="438"/>
+        <location filename="../manuskript/mainWindow.py" line="444"/>
         <source>Please add entries to apply to the selected characters.</source>
         <translation>Ange informationen som skall läggas till personerna.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="449"/>
+        <location filename="../manuskript/mainWindow.py" line="455"/>
         <source>Bulk Info Applied</source>
         <translation>Ändringarna genomförda</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="449"/>
+        <location filename="../manuskript/mainWindow.py" line="455"/>
         <source>The bulk info has been applied to the selected characters.</source>
         <translation>Informationen har lagts till de utvalda personerna.</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="521"/>
+        <location filename="../manuskript/mainWindow.py" line="527"/>
         <source>Un-applied data!</source>
         <translation>Osparade ändringar!</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="521"/>
+        <location filename="../manuskript/mainWindow.py" line="527"/>
         <source>There are un-applied entries in this tab. Discard them?</source>
         <translation>Det finns osparade ändringar. Vill du radera dem?</translation>
     </message>
@@ -1154,7 +1154,7 @@
         <translation>Gå &amp;framåt</translation>
     </message>
     <message>
-        <location filename="../manuskript/mainWindow.py" line="1251"/>
+        <location filename="../manuskript/mainWindow.py" line="1257"/>
         <source>Loading project {} failed.</source>
         <translation>Laddning av projektet {} misslyckades.</translation>
     </message>
@@ -2388,7 +2388,7 @@
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="545"/>
         <source>Replace single quotes (&apos;) with:</source>
-        <translation>Ersätt enkla citattecken (&apos;) med:</translation>
+        <translation>Ersätt enkla citattecken (') med:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="546"/>
@@ -3506,7 +3506,7 @@
     <message>
         <location filename="../manuskript/ui/tools/splitDialog.py" line="47"/>
         <source>Split &apos;{}&apos;</source>
-        <translation>Dela &apos;{}&apos;</translation>
+        <translation>Dela '{}'</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/splitDialog.py" line="51"/>
