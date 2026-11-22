@@ -6,37 +6,37 @@
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="69"/>
         <source>Form</source>
-        <translation type="unfinished">Obrazac</translation>
+        <translation>Obrazac</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="70"/>
         <source>Affected Characters:</source>
-        <translation type="unfinished"></translation>
+        <translation>Pogođeni likovi:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="71"/>
         <source>NONE</source>
-        <translation type="unfinished"></translation>
+        <translation>NIJEDAN</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="72"/>
         <source>Add entry to the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaj unos u popis.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="73"/>
         <source>Remove entry from the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukloni unos iz popisa.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="74"/>
         <source>Adds all items to the selected characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaje sve stavke odabranim likovima.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="75"/>
         <source>Apply Changes</source>
-        <translation type="unfinished"></translation>
+        <translation>Primijeni promjene</translation>
     </message>
 </context>
 <context>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1500"/>
         <source>What if...?</source>
-        <translation>Što bi bilo, ako …?</translation>
+        <translation>Što ako …?</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/searchMenu.py" line="24"/>
@@ -442,7 +442,7 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1561"/>
         <source>Persos</source>
-        <translation>Persos</translation>
+        <translation>Likovi</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1565"/>
@@ -452,7 +452,7 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1567"/>
         <source>&amp;File</source>
-        <translation>&amp;Dokument</translation>
+        <translation>&amp;Datoteka</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1568"/>
@@ -582,7 +582,7 @@
     <message>
         <location filename="../manuskript/ui/mainWindow.py" line="1599"/>
         <source>About Manuskript</source>
-        <translation>O programu Manuskript</translation>
+        <translation>O aplikaciji Manuskript</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1085"/>
@@ -1031,7 +1031,7 @@
     <message>
         <location filename="../manuskript/mainWindow.py" line="1566"/>
         <source>A log file is a Work in Progress!</source>
-        <translation>Log datoteka se koristi!</translation>
+        <translation>Log datoteka je rad u tijeku!</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1566"/>
@@ -1874,12 +1874,12 @@ pored broja riječi</translation>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2095"/>
         <source>Tooltips</source>
-        <translation type="unfinished"></translation>
+        <translation>Opisi alata</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2096"/>
         <source>Use system defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Koristi standardne postavke sustava</translation>
     </message>
 </context>
 <context>
@@ -1930,7 +1930,7 @@ pored broja riječi</translation>
     <message>
         <location filename="../manuskript/ui/about_ui.py" line="54"/>
         <source>About Manuskript</source>
-        <translation>O programu Manuskript</translation>
+        <translation>O aplikaciji Manuskript</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/about_ui.py" line="55"/>
@@ -2027,17 +2027,17 @@ pored broja riječi</translation>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="94"/>
         <source>Add Character Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaj informacije o liku</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="95"/>
         <source>Value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vrijednost:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="96"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ime:</translation>
     </message>
 </context>
 <context>
@@ -2389,7 +2389,7 @@ pored broja riječi</translation>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="545"/>
         <source>Replace single quotes (&apos;) with:</source>
-        <translation>Zamijeni jednostruke navodnike (') sa:</translation>
+        <translation>Zamijeni jednostruke navodnike (&apos;) sa:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="546"/>
@@ -2680,7 +2680,7 @@ pored broja riječi</translation>
     <message>
         <location filename="../manuskript/ui/views/lineEditView.py" line="114"/>
         <source>Various</source>
-        <translation>Razni</translation>
+        <translation>Razno</translation>
     </message>
 </context>
 <context>
@@ -3571,7 +3571,7 @@ pored broja riječi</translation>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="132"/>
         <source>Draft Target</source>
-        <translation>Ciljevi skice</translation>
+        <translation>Cilj skice</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/targets_ui.py" line="139"/>
@@ -3614,7 +3614,7 @@ pored broja riječi</translation>
     <message>
         <location filename="../manuskript/ui/views/textEditView.py" line="334"/>
         <source>Various</source>
-        <translation>Razni</translation>
+        <translation>Razno</translation>
     </message>
 </context>
 <context>

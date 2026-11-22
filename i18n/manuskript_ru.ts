@@ -6,37 +6,37 @@
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="69"/>
         <source>Form</source>
-        <translation type="unfinished">Форма</translation>
+        <translation>Форма</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="70"/>
         <source>Affected Characters:</source>
-        <translation type="unfinished"></translation>
+        <translation>Измененные персонажи:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="71"/>
         <source>NONE</source>
-        <translation type="unfinished"></translation>
+        <translation>НЕТ</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="72"/>
         <source>Add entry to the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Добавить пункт списка.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="73"/>
         <source>Remove entry from the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить пункт списка.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="74"/>
         <source>Adds all items to the selected characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Добавляет все пункты к выбранным символам.</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/bulkInfoManager.py" line="75"/>
         <source>Apply Changes</source>
-        <translation type="unfinished"></translation>
+        <translation>Применить изменения</translation>
     </message>
 </context>
 <context>
@@ -653,15 +653,15 @@
         <location filename="../manuskript/mainWindow.py" line="1704"/>
         <source>The basic situation, in the form of a &apos;What if...?&apos; question. Ex: &apos;What if the most dangerous
                      evil wizard wasn&apos;t able to kill a baby?&apos; (Harry Potter)</source>
-        <translation>Основная ситуация, в виде вопроса 'Что, если?..'. Например: «Что, если самый опасный
-                      злой волшебник не смог бы убить ребенка? (Гарри Поттер)</translation>
+        <translation>Основная ситуация, в виде вопроса &apos;Что, если?..&apos;. Например: «Что, если самый опасный
+&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0; злой волшебник не смог бы убить ребенка? (Гарри Поттер)</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1709"/>
         <source>Take time to think about a one sentence (~50 words) summary of your book. Then expand it to
                      a paragraph, then to a page, then to a full summary.</source>
         <translation>Потратьте время, чтобы придумать одно предложение (~50 слов) о вашей книге. Затем дополните его до
-                      абзаца, затем до страницы, а затем — до полного описания.</translation>
+&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0;&#xa0; абзаца, затем до страницы, а затем — до полного описания.</translation>
     </message>
     <message>
         <location filename="../manuskript/mainWindow.py" line="1714"/>
@@ -1874,12 +1874,12 @@
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2095"/>
         <source>Tooltips</source>
-        <translation type="unfinished"></translation>
+        <translation>Подсказки</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/settings_ui.py" line="2096"/>
         <source>Use system defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Использовать системные настройки</translation>
     </message>
 </context>
 <context>
@@ -2027,17 +2027,17 @@
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="94"/>
         <source>Add Character Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Добавить данные персонажа</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="95"/>
         <source>Value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Значение:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/characterInfoDialog.py" line="96"/>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Имя:</translation>
     </message>
 </context>
 <context>
@@ -2389,7 +2389,7 @@
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="545"/>
         <source>Replace single quotes (&apos;) with:</source>
-        <translation>Заменить одинарные кавычки (') на:</translation>
+        <translation>Заменить одинарные кавычки (&apos;) на:</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/exporters/manuskript/plainTextSettings_ui.py" line="546"/>
@@ -3443,7 +3443,7 @@
     <message>
         <location filename="../manuskript/settingsWindow.py" line="548"/>
         <source>Image files</source>
-        <translation type="unfinished"></translation>
+        <translation>Файлы изображений</translation>
     </message>
 </context>
 <context>
@@ -3512,7 +3512,7 @@
     <message>
         <location filename="../manuskript/ui/tools/splitDialog.py" line="47"/>
         <source>Split &apos;{}&apos;</source>
-        <translation>Разделить '{}'</translation>
+        <translation>Разделить &apos;{}&apos;</translation>
     </message>
     <message>
         <location filename="../manuskript/ui/tools/splitDialog.py" line="51"/>
