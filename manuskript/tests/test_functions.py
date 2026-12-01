@@ -10,6 +10,14 @@ def test_wordCount():
     assert F.wordCount("In the beginning was the word.") == 6
     assert F.wordCount("") == 0
 
+    # an em dash separates words, with or without spaces around it, and is
+    # not a word itself
+    assert F.wordCount("The train—which was full—would leave.") == 7
+    assert F.wordCount("The train — which was full — would leave.") == 7
+    assert F.wordCount("—") == 0
+    # a hyphen still joins words
+    assert F.wordCount("A well-known word.") == 3
+
 def test_convert():
 
     # toInt

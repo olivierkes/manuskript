@@ -41,7 +41,9 @@ def safeTranslate(qApp, group, text):
 
 
 def wordCount(text):
-    return len(re.findall(r"\S+", re.sub(r"(<!--).+?(-->)", "", text, flags=re.DOTALL)))
+    # Words are separated by whitespace, and by em dashes, which are often
+    # written without spaces: "The train—which was full—would leave."
+    return len(re.findall(r"[^\s\u2014]+", re.sub(r"(<!--).+?(-->)", "", text, flags=re.DOTALL)))
 
 
 def charCount(text, use_spaces = True):
