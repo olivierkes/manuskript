@@ -17,12 +17,45 @@ except ImportError:
     pyspellchecker = None
 
 SYMSPELLPY_MIN_VERSION = "6.3.8"
+
+
+def versionTuple(version):
+    """
+    Returns the leading numbers of a version string as a tuple of integers,
+    for comparison: "6.7.7" -> (6, 7, 7), "6.3.8rc1" -> (6, 3, 8).
+    """
+    match = re.match(r"\d+(\.\d+)*", version or "")
+    if not match:
+        return ()
+    return tuple(int(part) for part in match.group(0).split("."))
+
+
+def installedVersion(module, distribution):
+    """
+    Returns the version of an installed package, or None if it is unknown.
+
+    Recent releases of some packages, such as symspellpy 6.9.0, have no
+    __version__ attribute, so ask the package metadata first.
+    """
+    try:
+        from importlib.metadata import version, PackageNotFoundError
+        try:
+            return version(distribution)
+        except PackageNotFoundError:
+            pass
+    except ImportError:
+        pass
+    return getattr(module, "__version__", None)
+
+
 try:
     import symspellpy
-    import distutils.version
 
-    if ((not hasattr(symspellpy, '__version__')) or
-        (distutils.version.LooseVersion(symspellpy.__version__) < SYMSPELLPY_MIN_VERSION)):
+    # distutils is not used to compare the versions: it is deprecated, and
+    # Python 3.12 removed it, so importing it disabled symspellpy.
+    _symspellpyVersion = installedVersion(symspellpy, "symspellpy")
+    if ((_symspellpyVersion is None) or
+        (versionTuple(_symspellpyVersion) < versionTuple(SYMSPELLPY_MIN_VERSION))):
         symspellpy = None
 
 except ImportError:
