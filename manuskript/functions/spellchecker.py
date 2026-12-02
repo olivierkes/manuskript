@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # --!-- coding: utf8 --!--
 
-import os, gzip, json, glob, re, string
+import os, gzip, json, glob, re
 from PyQt5.QtCore import QLocale
 from collections import OrderedDict
 from manuskript.functions import writablePath
@@ -199,33 +199,22 @@ class BasicDictionary:
 
         for word_object in re.finditer(WORDS, text):
             word = word_object.group(1)
-            mispelled = self.isMisspelled(word)
-            if mispelled == False:
+            start, end = word_object.start(1), word_object.end(1)
+            if not self.isMisspelled(word):
                 continue
-            punctuation = string.punctuation.replace('-', '')
 
-            FALSE_POSITIVE = r'^[^\w]|([^{}])$'.format(punctuation)
+            # A word at the start or end of a phrase in single quotes, like
+            # 'cursed woman', comes with the quote: check it without, and
+            # underline only the word. Apostrophes inside a word (don't) stay.
+            stripped = word.strip("'")
+            if stripped != word:
+                if not stripped or not self.isMisspelled(stripped):
+                    continue
+                start += len(word) - len(word.lstrip("'"))
+                end = start + len(stripped)
 
-            #inorder to prevent apostrophes causing false positives and keep the same functionality otherwise,
-            #check that the word doesn't have any additional punctuation on it.
-            if re.match(FALSE_POSITIVE, word):
-                # ^[^\w] checks that it doesn't start with a word character
-                # ([\p{P}'])$ checks it doesn't end with punctuation characters
-
-                apostrophe_WORDS = r'(?iu)\b(?<=[\s\'"(])((?:[a-zA-Z]|\')+)(?=\b)'
-
-                # \b(?<=[\s\'"(]) looks for nonword characters and starts grouping after
-                # (?=\b) looks for the word boundary
-                # ((?:[a-zA-Z]|\')+) greedily matches for letters and apostrophes
-                
-                temp = re.match(apostrophe_WORDS, word)
-                mispelled = self.isMisspelled(temp.group(1)) if temp else False
-
-            if (mispelled and not self.isCustomWord(word)):
-
-                matches.append(BasicMatch(
-                    word_object.start(1), word_object.end(1)
-                ))
+            if not (self.isCustomWord(word) or self.isCustomWord(stripped)):
+                matches.append(BasicMatch(start, end))
 
         return matches
 
