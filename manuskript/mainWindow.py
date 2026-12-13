@@ -276,6 +276,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if characterSelectionIsEmpty:
                 self.pushHistory(("character", None))
                 self._previousSelectionEmpty = True
+            elif len(selectedCharacters) > 1:
+                self.pushHistory(("main", tabIndex))
+                self._previousSelectionEmpty = False
             else:
                 character = selectedCharacters[0]
                 self.pushHistory(("character", character.ID()))
@@ -512,12 +515,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         character = cList[0]
         self.changeCurrentCharacter(character)
 
-        self.pushHistory(("character", character.ID()))
-        self._previousSelectionEmpty = False
-
         if len(selectedCharacters) > 1:
+            # Navigating to one character would clear the rest of the selection.
             self.setPersoBulkMode(True)
         else:
+            self.pushHistory(("character", character.ID()))
+            self._previousSelectionEmpty = False
             if self.BulkManageUi is not None:
                 self.refreshBulkAffectedCharacters()
                 self.BulkManageUi.lblCharactersDynamic.setText( self.createCharacterSelectionString() )
