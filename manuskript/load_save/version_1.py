@@ -58,6 +58,9 @@ characterMap = OrderedDict([
 ])
 
 
+cstTmpFileSuf = ".tmp"
+cstSavingProgressFileName = ".savingProgress.txt"
+
 def formatMetaData(name, value, tabLength=10):
 
     # Multiline formatting
@@ -318,12 +321,7 @@ def saveProject(zip=None):
         #     "_" + os.path.basename(project)
         # )
 
-        zf = zipfile.ZipFile(project, mode="w")
-
-        for filename, content in files:
-            zf.writestr(filename, content, compress_type=compression)
-
-        zf.close()
+        atomicWriteBytes(project, files, bZip = True, compression = compression, fsynchFile = True, fsynchDir = True)
         return True
 
     ####################################################################################################################
@@ -371,32 +369,43 @@ def saveProject(zip=None):
                 cache2[f2] = cache[f]
             cache = cache2
 
-        # Writing files
+        #Writing files:
+        
+        #The entirety of this 'for' must be replaced with a single call to atomicWriteMultiple().
+        #First a saving progress file has to be opened:
+        #savingProgressFile = open(os.path.join(dir, folder, cstSavingProgressFileName), "wt")
+        #atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWithPermissionErrors, fsynchFile = True, fsynchDir = True)
+        #savingProgressFile.close()
+        
         for path, content in files:
             filename = os.path.join(dir, folder, path)
             os.makedirs(os.path.dirname(filename), exist_ok=True)
-
+            
             # Check if content is in cache, and write if necessary
             if path not in cache or cache[path] != content:
                 LOGGER.debug("* Writing file {} ({})".format(path, "not in cache" if path not in cache else "different"))
                 # mode = "w" + ("b" if type(content) == bytes else "")
                 if type(content) == bytes:
                     try:
-                        with open(filename, "wb") as f:
-                            f.write(content)
+                        atomicWriteBytes(filename, content)
+                        #with open(filename, "wb") as f:
+                            #f.write(content)
                     except PermissionError as e:
                         LOGGER.error("Cannot open file " + filename + " for writing: " + e.strerror)
                         filesWithPermissionErrors.append(filename)
                 else:
                     try:
-                        with open(filename, "wt", encoding="utf8", newline="\n") as f:
-                            f.write(content)
+                        atomicWriteText(filename, content, encoding = "utf-8", errors = "strict", newline = "\n", fsynchFile = True, fsynchDir = True)
+                        #with open(filename, "wt", encoding="utf8", newline="\n") as f:
+                            #f.write(content)
                     except PermissionError as e:
                         LOGGER.error("Cannot open file " + filename + " for writing: " + e.strerror)
                         filesWithPermissionErrors.append(filename)
-
+                        
                 cache[path] = content
-
+                
+        #end of for
+        
         # Removing phantoms
         for path in [p for p in cache if p not in [p for p, c in files]]:
             filename = os.path.join(dir, folder, path)
@@ -424,8 +433,9 @@ def saveProject(zip=None):
 
         # Write the project file's content
         try:
-            with open(project, "wt", encoding="utf8", newline="\n") as f:
-                f.write("1")  # Format number
+            atomicWriteText(project, "1")
+            #with open(project, "wt", encoding="utf8", newline="\n") as f:
+                #f.write("1")  # Format number
         except PermissionError as e:
             LOGGER.error("Cannot open file " + project + " for writing: " + e.strerror)
             filesWithPermissionErrors.append(project)
@@ -443,6 +453,424 @@ def saveProject(zip=None):
             return False
         return True
 
+
+def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWithPermissionErrors, fsynchFile = True, fsynchDir = True):
+    """
+    Takes:
+    dir is the dir, in which the .msk file resides.
+    folder is the name of the folder in dir, to which the project is saved.
+    files is an array of pairs (path, content).
+        Each path is a relative string path (to folder).
+        Each content is the content of the file at path.
+    cache maps each path to each content for caching purposes.
+    savingProgressFile is an object received from 'open()'ing the file needed to save saving progress, which is supposed to help with recovering partially saved projects.
+    filesWithPermissionErrors is a list of filenames with permission error.
+    Does:
+    Writes content to files atomically, like atomicWriteBytes(), but operates on multiple files.
+    To survive crashes, content of all files is first saved in temp. files.
+    Once it is, it is atomically moved into actual files.
+    That way a copy of the poject remains untouched, before another copy is made.
+    """
+    
+    #For each path in files:
+    #Construct filename (the full path).
+    #Create dirs in the full path lazily.
+    #If cached, do nothing with this file.
+    #If not cached:
+    #Check, if the full path exists.
+    #If exists, try to get mode of the full path (for setting rights).
+    #Construct temp. path.
+    #Set rights to the temp. file BEFORE replacing, allowing readers to see correct perms.
+    #Write to temp. file (AND MAYBE CACHE).
+    #
+    #Once contents have been saved to temp. files:
+    #
+    #For each path in files (again):
+    #Construct filename (the full path).
+    #Construct temp. path.
+    #Now replace target file's data with actual data from the temp. file.
+    #Maybe synchronise dir..
+    #Cache saved content.
+    #
+    #Try removing temp. files, if exist.
+    
+    LOGGER.debug("ATOMIC WRITE MULTIPLE: beginning.")
+    
+    badTmpFiles = list()
+    filesNeedingSaving = []
+    
+    #For each path in files:
+    
+    for path, content in files:
+        
+        #We do not want to process the saving progress file accidentally!
+        if path == cstSavingProgressFileName:
+            continue
+            #
+            
+        #Construct filename (the full path):
+        filename = os.path.join(dir, folder, path)
+        
+        #Create dirs in the full path lazily:
+        os.makedirs(os.path.dirname(filename), exist_ok=True)
+        
+        # Check if content is in cache, and write if necessary
+        if path not in cache or cache[path] != content:
+            LOGGER.debug("* Writing file {} ({})".format(path, "not in cache" if path not in cache else "different"))
+            
+            filesNeedingSaving.append((path, content))
+            #savingProgressFile.writelines([path, "\n", "PENDING", "\n"])
+            #savingProgressFile.flush()
+            
+            try:
+                #Check, if exists:
+                bTargetExists = os.path.exists(filename)
+                
+                #If exists, try to get mode of the full path (for setting rights).
+                if bTargetExists:
+                    try:
+                        targetMode = os.stat(filename).st_mode & 0o777
+                    except OSError:
+                        targetMode = None
+                        #
+                    #
+                else:
+                    targetMode = None
+                    #
+                #
+                
+                #Construct temp. path:
+                
+                tmpFilename = filename + cstTmpFileSuf
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: temp. path is '%s'.", tmpFilename)
+                
+                try:
+                    #Set rights BEFORE replacing, allowing readers to see correct perms:
+                    #Maybe, should create the file first before changing mode?
+                    #But we open it later!
+                    
+                    if targetMode is not None:
+                        if os.path.exists(tmpFilename):
+                            LOGGER.debug("ATOMIC WRITE MULTIPLE: changing mode of temp. path '%s'.", tmpFilename)
+                            os.chmod(tmpFilename, targetMode)
+                            LOGGER.debug("ATOMIC WRITE MULTIPLE: changed mode of temp. path '%s'.", tmpFilename)
+                            #
+                        else:
+                            LOGGER.debug("ATOMIC WRITE MULTIPLE: temp. path '%s' does not exist, won't change mode.", tmpFilename)
+                            #
+                        #
+                    
+                    #Write to temp. file (AND MAYBE CACHE???):
+                    
+                    LOGGER.debug("ATOMIC WRITE MULTIPLE: opening temp. path '%s' for writing.", tmpFilename)
+                    
+                    if type(content) == bytes:
+                        openingMode = "wb"
+                        encoding = None
+                    else:
+                        openingMode = "wt"
+                        encoding="utf8"
+                        
+                    with open(tmpFilename, openingMode, encoding=encoding, newline="\n") as f:
+                        #savingProgressFile.writelines([path, "\n", "OPENED_TMP", "\n"])
+                        #savingProgressFile.flush()
+                        LOGGER.debug("ATOMIC WRITE MULTIPLE: writing data to temp. path '%s'.", tmpFilename)
+                        f.write(content)
+                        LOGGER.debug("ATOMIC WRITE MULTIPLE: flushing temp. path '%s'.", tmpFilename)
+                        #savingProgressFile.writelines([path, "\n", "WRITTEN_TMP", "\n"])
+                        #savingProgressFile.flush()
+                        f.flush()
+                        #savingProgressFile.writelines([path, "\n", "FLUSHED_TMP", "\n"])
+                        #savingProgressFile.flush()
+                        if fsynchFile:
+                            LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronising temp. path '%s'.", tmpFilename)
+                            os.fsync(f.fileno())
+                            #
+                        #
+                    
+                    #Maybe cache?
+                    #cache[path] = content
+                    #
+                    LOGGER.debug("ATOMIC WRITE MULTIPLE: saved actual data at temp. path '%s'.", tmpFilename)
+                    #savingProgressFile.writelines([path, "\n", "SAVED_TMP", "\n"])
+                    #savingProgressFile.flush()
+                    #Proceed to the next file!
+                    #end of try.
+                except PermissionError as er:
+                    LOGGER.error("Cannot open file " + tmpFilename + " for writing: " + er.strerror)
+                    filesWithPermissionErrors.append(tmpFilename)
+                    #
+                finally:
+                    #DO THIS LATER!
+                    pass
+                    #
+                
+                #end of try/except/finally.
+            except PermissionError as e:
+                pass
+                #
+            
+            #Maybe, not cache yet?
+            #cache[path] = content
+            #end of if not in cache.
+        #end of for file in files.
+        
+    #Saved everything in temp. files, time to replace data at actual path with actual data atomically.
+    
+    for path, content in filesNeedingSaving:
+        bSavedSuccessfully = False
+        #Construct filename (the full path).
+        filename = os.path.join(dir, folder, path)
+        #Construct temp. path.
+        tmpFilename = filename + cstTmpFileSuf
+        
+        #Before trying to replace:
+        if tmpFilename in filesWithPermissionErrors:
+            #Treat it as a failure to save contents to the actual filename:
+            filesWithPermissionErrors.append(filename)
+            #
+        
+        else:
+            #Now replace target file's data with actual data from the temp. file.
+            try:
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: replacing data at actual path '%s' with actual data atomically.", filename)
+                os.replace(tmpFilename, filename)
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: successfully replaced.")
+                #savingProgressFile.writelines([path, "\n", "SAVED", "\n"])
+                #savingProgressFile.flush()
+                bSavedSuccessfully = True
+                #
+            except:
+                badTmpFile.append(tmpFilename)
+                filesWithPermissionErrors.append(filename)
+                #
+            finally:
+                pass
+                
+            #end of else replace.
+            
+        #Maybe synchronise dir.:
+        
+        if fsynchDir:
+            #Heighten chances to survive crashes:
+            try:
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: opening dir. '%s'.", os.path.dirname(filename))
+                #I must be doing this incorrectly, but my Python has no os.O_DIRECTORY???
+                #dirFd = os.open(os.path.dirname(path), os.O_DIRECTORY)
+                dirFd = os.open(os.path.dirname(filename), os.O_RDONLY)
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: opened dir. '%s'.", os.path.dirname(filename))
+                
+                try:
+                    LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronising dir. '%s'.", os.path.dirname(filename))
+                    os.fsync(dirFd)
+                    LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronised dir. '%s'.", os.path.dirname(filename))
+                    #
+                except:
+                    LOGGER.debug("ATOMIC WRITE MULTIPLE: failed to synchronise dir. '%s'!", os.path.dirname(filename))
+                    #
+                finally:
+                    LOGGER.debug("ATOMIC WRITE MULTIPLE: closing dir. '%s'.", os.path.dirname(filename))
+                    os.close(dirFd)
+                    LOGGER.debug("ATOMIC WRITE MULTIPLE: closed dir. '%s'.", os.path.dirname(filename))
+                    #
+                #
+            
+            except:
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: cannot open dir. '%s' for some reason.", os.path.dirname(filename))
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: will not synchronise the dir..")
+                #
+            #
+            
+        #Cache saved content.
+        if bSavedSuccessfully:
+            cache[path] = content
+            #
+        #end of for.
+        
+    #In case exceptions occur before os.replace():
+    #Try removing temp. file, if exists:
+    for tmpFilename in badTmpFiles:
+        try:
+            if os.path.exists(tmpFilename):
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: deleting temp. file '%s'.", tmpFilename)
+                os.unlink(tmpFilename)
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: deleted temp. file '%s'.", tmpFilename)
+                #
+            else:
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: already deleted temp. file '%s'.", tmpFilename)
+                #
+        except OSError:
+            pass
+        #
+    LOGGER.debug("ATOMIC WRITE MULTIPLE: ending.")
+    #
+
+def atomicWriteBytes(path, data, bZip = False, compression = None, fsynchFile = True, fsynchDir = True):
+    """
+    Takes:
+    path is a string path to the file.
+    data is either bytes content (if bZip == False), or a list of pairs (filename, content) (if bZip == True).
+        If bZip == True, each filename is a string filename, and each content is string or bytes content.
+    bZip is a boolean, indicating, whether to use zipping. It changes the semantics of 'data' argument.
+    compression is the ZIP compression method to use when writing the archive (if bZip == True). Refer to zipfile.ZipFile's 'compression' parameter.
+    fsynchFile is a boolean for whether to use os.fsync() on the temp. file.
+    fsynchDir is a boolean for whether to try to use os.fsync() on the directory, to which the file is saved.
+    Does:
+    Writes bytes to path atomically.
+    This is a better strategy, than using 'with open(path, "w")', as without atomicity data may be lost.
+    Believe me, I've had my machine crash mid-save.
+    The file in question was zeroed instead of saved!
+    """
+    
+    #Check, if path exists.
+    #If exists, try to get mode.
+    #Construct temp. path.
+    #Set rights to the temp. file BEFORE replacing, allowing readers to see correct perms.
+    #Write to temp. file.
+    #Now replace target file's data with actual data from the temp. file.
+    #Maybe synchronise dir..
+    #In case exceptions occur before os.replace():
+    #Try removing temp. file, if exists.
+    
+    LOGGER.debug("ATOMIC WRITE: beginning.")
+    
+    #Check, if exists:
+    bTargetExists = os.path.exists(path)
+    
+    #If exists, try to get mode:
+    if bTargetExists:
+        try:
+            targetMode = os.stat(path).st_mode & 0o777
+        except OSError:
+            targetMode = None
+            #
+        #
+    else:
+        targetMode = None
+        #
+    #
+    
+    #Construct temp. path:
+    tmpPath = path + cstTmpFileSuf
+    LOGGER.debug("ATOMIC WRITE: temp. path is '%s'.", tmpPath)
+    
+    try:
+        #Set rights BEFORE replacing, allowing readers to see correct perms:
+        #os.fchmod(fd, mode)
+        #Or something.
+        if targetMode is not None:
+            if os.path.exists(tmpPath):
+                LOGGER.debug("ATOMIC WRITE: changing mode of temp. path '%s'.", tmpPath)
+                os.chmod(tmpPath, targetMode)
+                LOGGER.debug("ATOMIC WRITE: changed mode of temp. path '%s'.", tmpPath)
+                #
+            else:
+                LOGGER.debug("ATOMIC WRITE: temp. path '%s' does not exist, won't change mode.", tmpPath)
+                #
+            #
+        
+        #Write to temp. file:
+        
+        LOGGER.debug("ATOMIC WRITE: opening temp. path '%s' for writing.", tmpPath)
+        
+        if bZip:
+            zf = zipfile.ZipFile(tmpPath, mode="w")
+            
+            LOGGER.debug("ATOMIC WRITE: opened zip file '%s' for writing.", tmpPath)
+            
+            for filename, content in data:
+                zf.writestr(filename, content, compress_type=compression)
+                
+            LOGGER.debug("ATOMIC WRITE: written to zip file '%s'.", tmpPath)
+            zf.close()
+            LOGGER.debug("ATOMIC WRITE: closed zip file '%s'.", tmpPath)
+            #end of if bZip.
+        else:
+            with open(tmpPath, "wb") as f:
+                LOGGER.debug("ATOMIC WRITE: writing data to temp. path '%s'.", tmpPath)
+                f.write(data)
+                LOGGER.debug("ATOMIC WRITE: flushing temp. path '%s'.", tmpPath)
+                f.flush()
+                if fsynchFile:
+                    LOGGER.debug("ATOMIC WRITE: synchronising temp. path '%s'.", tmpPath)
+                    os.fsync(f.fileno())
+                    #
+                #
+            #end of else not bZip.
+            
+        LOGGER.debug("ATOMIC WRITE: saved actual data at temp. path '%s'.", tmpPath)
+        
+        #Now replace target file's data with actual data from the temp. file:
+        
+        LOGGER.debug("ATOMIC WRITE: replacing data at actual path '%s' with actual data atomically.", path)
+        os.replace(tmpPath, path)
+        LOGGER.debug("ATOMIC WRITE: successfully replaced.")
+        
+        #Maybe syncronise dir.:
+        
+        if fsynchDir:
+            #Heighten chances to survive crashes:
+            try:
+                LOGGER.debug("ATOMIC WRITE: opening dir. '%s'.", os.path.dirname(path))
+                #dirFd = os.open(os.path.dirname(path), os.O_DIRECTORY)
+                dirFd = os.open(os.path.dirname(path), os.O_RDONLY)
+                LOGGER.debug("ATOMIC WRITE: opened dir. '%s'.", os.path.dirname(path))
+                
+                try:
+                    LOGGER.debug("ATOMIC WRITE: synchronising dir. '%s'.", os.path.dirname(path))
+                    os.fsync(dirFd)
+                    LOGGER.debug("ATOMIC WRITE: synchronised dir. '%s'.", os.path.dirname(path))
+                    #
+                except:
+                    LOGGER.debug("ATOMIC WRITE: failed to synchronise dir. '%s'!", os.path.dirname(path))
+                    #
+                finally:
+                    LOGGER.debug("ATOMIC WRITE: closing dir. '%s'.", os.path.dirname(path))
+                    os.close(dirFd)
+                    LOGGER.debug("ATOMIC WRITE: closed dir. '%s'.", os.path.dirname(path))
+                    #
+            
+            except:
+                LOGGER.debug("ATOMIC WRITE: cannot open dir. '%s' for some reason.", os.path.dirname(path))
+                LOGGER.debug("ATOMIC WRITE: will not synchronise the dir..")
+                
+                #end of try/except/finally.
+            #end of if fsynchDir.
+        #end of try.
+    except PermissionError as er:
+        raise er
+        #
+    finally:
+        #In case exceptions occur before os.replace():
+        #Try removing temp. file, if exists:
+        try:
+            if os.path.exists(tmpPath):
+                LOGGER.debug("ATOMIC WRITE: deleting temp. file '%s'.", tmpPath)
+                os.unlink(tmpPath)
+                LOGGER.debug("ATOMIC WRITE: deleted temp. file '%s'.", tmpPath)
+                #
+            else:
+                LOGGER.debug("ATOMIC WRITE: already deleted temp. file '%s'.", tmpPath)
+                #
+        except OSError:
+            pass
+    LOGGER.debug("ATOMIC WRITE: ending.")
+    #
+
+def atomicWriteText(path, text, encoding = "utf-8", errors = "strict", newline = "\n", fsynchFile = True, fsynchDir = True):
+    """
+    Writes text to path atomically.
+    See atomicWriteBytes().
+    This function will never write zipfiles!
+    """
+    
+    if newline != "\n":
+        text = text.replace("\n", newline)
+        #
+    
+    data = text.encode(encoding, errors=errors)
+    atomicWriteBytes(path, data, fsynchFile=fsynchFile, fsynchDir=fsynchDir)
+    #
 
 def addWorldItem(root, mdl, parent=QModelIndex()):
     """
