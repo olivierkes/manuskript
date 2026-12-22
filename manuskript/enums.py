@@ -3,6 +3,16 @@
 
 
 from enum import IntEnum
+from enum import StrEnum
+
+class SavingProgress(StrEnum):
+    PENDING = "PENDING"
+    OPENED_TMP = "OPENED_TMP"
+    WRITTEN_TMP = "WRITTEN_TMP"
+    FLUSHED_TMP = "FLUSHED_TMP"
+    SAVED_TMP = "SAVED_TMP"
+    SAVED = "SAVED"
+    #
 
 class Character(IntEnum):
     name = 0

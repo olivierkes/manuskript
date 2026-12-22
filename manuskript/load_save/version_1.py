@@ -19,7 +19,9 @@ from PyQt5.QtWidgets import QListWidgetItem
 
 from manuskript import settings
 from manuskript.enums import Character, World, Plot, PlotStep, Outline
+from manuskript.enums import SavingProgress
 from manuskript.functions import mainWindow, iconColor, iconFromColorString
+from manuskript.functions import statusMessage #Needed for testing.
 from manuskript.converters import HTML2PlainText
 from lxml import etree as ET
 
@@ -370,41 +372,26 @@ def saveProject(zip=None):
             cache = cache2
 
         #Writing files:
+        LOGGER.debug("We are writing files to a folder!")
         
-        #The entirety of this 'for' must be replaced with a single call to atomicWriteMultiple().
+        import io
         #First a saving progress file has to be opened:
-        #savingProgressFile = open(os.path.join(dir, folder, cstSavingProgressFileName), "wt")
-        #atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWithPermissionErrors, fsynchFile = True, fsynchDir = True)
-        #savingProgressFile.close()
-        
-        for path, content in files:
-            filename = os.path.join(dir, folder, path)
-            os.makedirs(os.path.dirname(filename), exist_ok=True)
-            
-            # Check if content is in cache, and write if necessary
-            if path not in cache or cache[path] != content:
-                LOGGER.debug("* Writing file {} ({})".format(path, "not in cache" if path not in cache else "different"))
-                # mode = "w" + ("b" if type(content) == bytes else "")
-                if type(content) == bytes:
-                    try:
-                        atomicWriteBytes(filename, content)
-                        #with open(filename, "wb") as f:
-                            #f.write(content)
-                    except PermissionError as e:
-                        LOGGER.error("Cannot open file " + filename + " for writing: " + e.strerror)
-                        filesWithPermissionErrors.append(filename)
-                else:
-                    try:
-                        atomicWriteText(filename, content, encoding = "utf-8", errors = "strict", newline = "\n", fsynchFile = True, fsynchDir = True)
-                        #with open(filename, "wt", encoding="utf8", newline="\n") as f:
-                            #f.write(content)
-                    except PermissionError as e:
-                        LOGGER.error("Cannot open file " + filename + " for writing: " + e.strerror)
-                        filesWithPermissionErrors.append(filename)
-                        
-                cache[path] = content
-                
-        #end of for
+        try:
+            #It turns out, the code above removes 'folder', if there is no cache!
+            #If it is removed, we can't open cstSavingProgressFileName EVEN FOR WRITING!
+            #The folder has to exist by now! But it doesn't!
+            os.makedirs(os.path.join(dir, folder), exist_ok=True)
+            savingProgressFile = open(os.path.join(dir, folder, cstSavingProgressFileName), "wt")
+            #
+        except:
+            LOGGER.warning("Cannot open '%s'!  ", cstSavingProgressFileName)
+            LOGGER.warning("Will have to save without reporting progress!")
+            LOGGER.warning("If you crash mid-save, recovery is not guaranteed!")
+            #Create a back-up writable stream:
+            savingProgressFile = io.StringIO()
+            #
+        atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWithPermissionErrors, fsynchFile = True, fsynchDir = True)
+        savingProgressFile.close()
         
         # Removing phantoms
         for path in [p for p in cache if p not in [p for p, c in files]]:
@@ -453,6 +440,8 @@ def saveProject(zip=None):
             return False
         return True
 
+
+import time
 
 def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWithPermissionErrors, fsynchFile = True, fsynchDir = True):
     """
@@ -519,8 +508,11 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
             LOGGER.debug("* Writing file {} ({})".format(path, "not in cache" if path not in cache else "different"))
             
             filesNeedingSaving.append((path, content))
-            #savingProgressFile.writelines([path, "\n", "PENDING", "\n"])
-            #savingProgressFile.flush()
+            savingProgressFile.writelines([path, "\n", "PENDING", "\n"])
+            savingProgressFile.flush()
+            os.fsync(savingProgressFile.fileno())
+            
+            LOGGER.debug(f"ATOMIC WRITE MULTIPLE: size of content: {len(content)}.")
             
             try:
                 #Check, if exists:
@@ -564,36 +556,68 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                     
                     LOGGER.debug("ATOMIC WRITE MULTIPLE: opening temp. path '%s' for writing.", tmpFilename)
                     
+                    #Handle 'newline' for open()...
                     if type(content) == bytes:
                         openingMode = "wb"
                         encoding = None
+                        newline = None
                     else:
                         openingMode = "wt"
                         encoding="utf8"
+                        newline = "\n"
                         
-                    with open(tmpFilename, openingMode, encoding=encoding, newline="\n") as f:
-                        #savingProgressFile.writelines([path, "\n", "OPENED_TMP", "\n"])
-                        #savingProgressFile.flush()
+                    #May want to open with os.open() and add os.O_SYNC in case there is write-caching enabled!
+                    #But os.O_SYNC is not available on Windows!
+                    
+                    with open(tmpFilename, openingMode, encoding=encoding, newline=newline) as f:
+                        savingProgressFile.writelines([path, "\n", "OPENED_TMP", "\n"])
+                        savingProgressFile.flush()
+                        os.fsync(savingProgressFile.fileno())
+                        contentModTimeNsBefore = os.stat(tmpFilename).st_mtime_ns #Remember content mod. time before modifying it.
                         LOGGER.debug("ATOMIC WRITE MULTIPLE: writing data to temp. path '%s'.", tmpFilename)
-                        f.write(content)
+                        f.write(content) #Content may be empty!
                         LOGGER.debug("ATOMIC WRITE MULTIPLE: flushing temp. path '%s'.", tmpFilename)
-                        #savingProgressFile.writelines([path, "\n", "WRITTEN_TMP", "\n"])
-                        #savingProgressFile.flush()
+                        savingProgressFile.writelines([path, "\n", "WRITTEN_TMP", "\n"])
+                        savingProgressFile.flush()
+                        os.fsync(savingProgressFile.fileno())
                         f.flush()
-                        #savingProgressFile.writelines([path, "\n", "FLUSHED_TMP", "\n"])
-                        #savingProgressFile.flush()
+                        savingProgressFile.writelines([path, "\n", "FLUSHED_TMP", "\n"])
+                        savingProgressFile.flush()
+                        os.fsync(savingProgressFile.fileno())
                         if fsynchFile:
                             LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronising temp. path '%s'.", tmpFilename)
-                            os.fsync(f.fileno())
+                            os.fsync(f.fileno()) #This causes to initiate actual writing to disk, but apparently does not guarantee the write finishes???
                             #
                         #
                     
-                    #Maybe cache?
-                    #cache[path] = content
-                    #
-                    LOGGER.debug("ATOMIC WRITE MULTIPLE: saved actual data at temp. path '%s'.", tmpFilename)
-                    #savingProgressFile.writelines([path, "\n", "SAVED_TMP", "\n"])
-                    #savingProgressFile.flush()
+                    #During testing I've noticed, that, even though open() must've closed the file, it may be still being written, so there is no guarantee it is saved!
+                    #HOWEVER!
+                    #If 'content' is empty, there will be no changes in content mod. time, since a newly truncated file is already empty!
+                    
+                    contentModTimeNsAfter = os.stat(tmpFilename).st_mtime_ns
+                    timeLoopStarted = time.time_ns()
+                    timeoutMs = 2000
+                    timeoutNs = 2000000000
+                    statusMessage(f"Waiting for writing '{tmpFilename}'...", duration = timeoutMs, importance = 2)
+                    
+                    while len(content) > 0 and contentModTimeNsAfter <= contentModTimeNsBefore and (time.time_ns() - timeLoopStarted < timeoutNs or len(content) == 0):
+                        #Check for when the file is committed to disk:
+                        contentModTimeNsAfter = os.stat(tmpFilename).st_mtime_ns
+                        #
+                    if time.time_ns() - timeLoopStarted < timeoutNs or len(content) == 0:
+                        #Detected content mod. time change in under timeoutNs nanoseconds or written nothing to file.
+                        statusMessage(f"Saved '{tmpFilename}'.", duration = 1000, importance = 2)
+                        LOGGER.debug("ATOMIC WRITE MULTIPLE: saved actual data at temp. path '%s'.", tmpFilename)
+                        savingProgressFile.writelines([path, "\n", "SAVED_TMP", "\n"])
+                        savingProgressFile.flush()
+                        os.fsync(savingProgressFile.fileno())
+                        #
+                    else:
+                        #File hasn't changed in timeoutNs nanoseconds, we may have missed the update (or file is taking too long to be written).
+                        statusMessage(f"Maybe unsaved '{tmpFilename}'???", duration = 1000, importance = 2)
+                        LOGGER.warning("ATOMIC WRITE MULTIPLE: cannot be sure, whether the file is saved!")
+                        LOGGER.warning("ATOMIC WRITE MULTIPLE: dare we replace it???")
+                        #
                     #Proceed to the next file!
                     #end of try.
                 except PermissionError as er:
@@ -636,12 +660,13 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                 LOGGER.debug("ATOMIC WRITE MULTIPLE: replacing data at actual path '%s' with actual data atomically.", filename)
                 os.replace(tmpFilename, filename)
                 LOGGER.debug("ATOMIC WRITE MULTIPLE: successfully replaced.")
-                #savingProgressFile.writelines([path, "\n", "SAVED", "\n"])
-                #savingProgressFile.flush()
+                savingProgressFile.writelines([path, "\n", "SAVED", "\n"])
+                savingProgressFile.flush()
+                os.fsync(savingProgressFile.fileno())
                 bSavedSuccessfully = True
                 #
             except:
-                badTmpFile.append(tmpFilename)
+                badTmpFiles.append(tmpFilename)
                 filesWithPermissionErrors.append(filename)
                 #
             finally:
@@ -1067,6 +1092,71 @@ def outlineToMMD(item):
 # LOAD
 ########################################################################################################################
 
+def getSavingProgress(linesCache, pathToSavingProgressFile):
+    statusForFile = dict()
+    entries = []
+    entry = []
+    if pathToSavingProgressFile in linesCache:
+        LOGGER.debug("Has cached statuses.")
+        return linesCache[pathToSavingProgressFile]
+        #
+    else:
+        LOGGER.debug("Has not cached statuses.")
+        
+        try:
+            LOGGER.debug("Will try to open file '%s'.", pathToSavingProgressFile)
+            with open(pathToSavingProgressFile, "rt") as spf:
+                LOGGER.debug("Opened file '%s'.", pathToSavingProgressFile)
+                allLines = spf.readlines()
+                nLines = 0
+                for line in allLines:
+                    LOGGER.debug("line = '%s'.", line)
+                    nLines += 1
+                    if line == line.removesuffix("\r\n"):
+                        #Failed to remove '\r\n', will try '\n'.
+                        line = line.removesuffix("\n")
+                        #
+                    else:
+                        line = line.removesuffix("\r\n")
+                    LOGGER.debug("line = '%s'.", line)
+                    if nLines % 2 == 1:
+                        entry = []
+                        entry.append(line)
+                        entry.append("")
+                    else:
+                        entry[1] = line
+                        entries.append(entry)
+                        #
+                    #end of for.
+                LOGGER.debug("nLines = '%s'.", nLines)
+                if nLines == 0:
+                    entry = ["", ""]
+                    entries.append(entry)
+                    #
+                elif nLines % 2 == 1:
+                    entries.append(entry)
+                    #
+                #end of with.
+            #end of try.
+        except Exception as er:
+            LOGGER.error(er)
+            entry = ["", ""]
+            entries.append(entry)
+            #end of except.
+        finally:
+            pass
+            #end of finally.
+        for entry in entries:
+            relpath = entry[0]
+            status = entry[1]
+            statusForFile[relpath] = status
+            LOGGER.debug("relpath = '%s', status = '%s'.", relpath, status)
+            #
+        linesCache[pathToSavingProgressFile] = statusForFile
+        return linesCache[pathToSavingProgressFile]
+        #end of else not in cache.
+    #
+
 def loadProject(project, zip=None):
     """
     Loads a project.
@@ -1078,6 +1168,8 @@ def loadProject(project, zip=None):
     mw = mainWindow()
     errors = list()
     filesWithPermissionErrors = list()
+    savingProgressCache = dict()
+    statusForFile = dict()
 
     ####################################################################################################################
     # Read and store everything in a dict
@@ -1092,55 +1184,130 @@ def loadProject(project, zip=None):
                 files[f] = files[f].decode("utf-8")
 
     else:
+        #Not zip.
+        
         # Project path
         dir = os.path.dirname(project)
-
+        
         # Folder containing file: name of the project file (without .msk extension)
         folder = os.path.splitext(os.path.basename(project))[0]
-
+        
         # The full path towards the folder containing files
         path = os.path.join(dir, folder, "")
-
+        
+        savingProgressKey = os.path.join(path, cstSavingProgressFileName)
+        
         files = {}
+        
+        LOGGER.debug("Will walk path '%s'.", path)
+        
         for dirpath, dirnames, filenames in os.walk(path):
+            LOGGER.debug("dirpath = '%s'.", dirpath)
+            #'p' is rel. to the project folder.
             p = dirpath.replace(path, "")
+            LOGGER.debug("p = '%s'.", p)
+            
             # Skip directories that begin with a period
             if p[:1] == ".":
                 continue
             #skip if the basedir of the file starts with an .
             if os.path.basename(p)[:1] == ".":
                 continue
+                
             for f in filenames:
+                LOGGER.debug("f in filenames = '%s'.", f)
+                
                 # Skip filenames that begin with a period
                 if f[:1] == ".":
                     continue
+                    
+                #In case there was a crash:
+                #attempt restoring files.
+                
+                fullPath = os.path.join(path, p, f)
+                relpath = os.path.join(p, f)
+                LOGGER.debug("relpath = '%s'.", relpath)
+                
+                #Ignore temp. files:
+                if os.path.splitext(fullPath)[1] == cstTmpFileSuf:
+                    continue
+                #If currently examined file has a corresponding temp. file, we may want to restore from it:
+                if os.path.exists(fullPath + cstTmpFileSuf):
+                    LOGGER.debug("Found a possible back-up for '%s'.", fullPath)
+                    #Check with cstSavingProgressFileName:
+                    LOGGER.debug("Retrieving statuses from '%s'.", savingProgressKey)
+                    statusForFile = getSavingProgress(savingProgressCache, savingProgressKey)
+                    LOGGER.debug("Retrieved statuses.")
+                    if relpath in statusForFile:
+                        status = statusForFile[relpath]
+                        LOGGER.debug("File '%s' has status '%s'.", relpath, status)
+                        
+                        if status == SavingProgress.SAVED:
+                            #The file was saved successfully, this temp. file is not needed.
+                            #Maybe, delete it?
+                            LOGGER.debug("Back-up obsolete.")
+                            #
+                        elif status == SavingProgress.SAVED_TMP:
+                            #The contents made it into temp. file, but not into the actual file.
+                            #Restore:
+                            try:
+                                LOGGER.debug("File '%s' was not saved properly, will restore from back-up.", relpath)
+                                os.replace(fullPath + cstTmpFileSuf, fullPath)
+                                LOGGER.debug("Successfully restored file '%s'.", relpath)
+                                #
+                            except:
+                                LOGGER.error("Cannot restore file '%s' from back-up!", relpath)
+                                #
+                            #
+                        else:
+                            #The contents didn't make it to a temp. file.
+                            #Unsaved changes have been lost...
+                            #Warn user about it?
+                            LOGGER.warning("Unsaved changes to file '%s' have been lost...", relpath)
+                            #
+                        #
+                    else:
+                        #The saving progress file has nothing to report.
+                        #This file is probably good, ignore the temp. file.
+                        LOGGER.debug("File '%s' is probably good in any case, will ignore the irrelevant back-up.", relpath)
+                        #
+                    #end of if temp. file exists.
                 # mode = "r" + ("b" if f[-4:] in [".xml", "opml"] else "")
                 if f[-4:] in [".xml", "opml"]:
-                    with open(os.path.join(dirpath, f), "rb") as fo:
-                        files[os.path.join(p, f)] = fo.read()
+                    with open(fullPath, "rb") as fo:
+                        LOGGER.debug("Joining of p and f is '%s'.", relpath)
+                        LOGGER.debug("Will use it as a key.")
+                        
+                        files[relpath] = fo.read()
                 else:
                     try:
-                        filename = os.path.join(dirpath, f)
-                        with open(filename, 'rt', encoding="utf8") as fo:
-                            files[os.path.join(p, f)] = fo.read()
-
+                        #filename = os.path.join(dirpath, f)
+                        with open(fullPath, 'rt', encoding="utf8") as fo:
+                            LOGGER.debug("Joining of p and f is '%s'.", relpath)
+                            LOGGER.debug("Will use it as a key.")
+                            files[relpath] = fo.read()
+                            
                     except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError) as e:
-                         LOGGER.error("Ignore file " + filename + " because of the error: " + e.reason)
+                         LOGGER.error("Ignore file " + fullPath + " because of the error: " + e.reason)
                          
                     except PermissionError as e:
-                        LOGGER.error("Cannot open file " + filename + ": " + e.strerror)
+                        LOGGER.error("Cannot open file " + fullPath + ": " + e.strerror)
                         errors.append(fo)
-                        filesWithPermissionErrors.append(filename)
-
+                        filesWithPermissionErrors.append(fullPath)
+                        
+        #end of for.
+        
+        LOGGER.debug("Have walked path '%s'.", path)
+        
         # Saves to cache (only if we loaded from disk and not zip)
         global cache
         cache = files
-
+        
         # FIXME: watch directory for changes
-
+        
     # Sort files by keys
     files = OrderedDict(sorted(files.items()))
-
+    
     ####################################################################################################################
     # Settings
 
