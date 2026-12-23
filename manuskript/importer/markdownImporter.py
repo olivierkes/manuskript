@@ -23,8 +23,7 @@ class markdownImporter(abstractImporter):
 
     def startImport(self, filePath, parentItem, settingsWidget, fromString=None):
         """
-        Very simple import from markdown. We just look at ATX headers (we
-        ignore setext for the sake of simplicity, for now.)
+        Import ATX and setext headings outside fenced code blocks.
 
         **A difficulty:** in the following example, we can do things with
         markdown headers (like go from level 1 to level 4 and back to level 2)
@@ -98,6 +97,7 @@ class markdownImporter(abstractImporter):
 
         txt = txt.split("\n")
         skipNextLine = False
+        fence = None
         for i in range(len(txt)):
 
             l = txt[i]
@@ -108,6 +108,20 @@ class markdownImporter(abstractImporter):
             if skipNextLine:
                 # Last line was a setext-style header.
                 skipNextLine = False
+                continue
+
+            # Headings inside fenced code are part of the chapter text.
+            if fence is not None:
+                content += l + "\n"
+                if fence.fullmatch(l):
+                    fence = None
+                continue
+
+            opening = re.match(r"^ {0,3}(`{3,})[^`]*$|^ {0,3}(~{3,})", l)
+            if opening:
+                marker = opening.group(1) or opening.group(2)
+                fence = re.compile(r" {0,3}" + marker + marker[0] + r"*[ \t]*")
+                content += l + "\n"
                 continue
 
             # Check ATX Header
