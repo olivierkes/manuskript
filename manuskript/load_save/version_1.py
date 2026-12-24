@@ -389,6 +389,7 @@ def saveProject(zip=None):
             LOGGER.warning("If you crash mid-save, recovery is not guaranteed!")
             #Create a back-up writable stream:
             savingProgressFile = io.StringIO()
+            #Will os.fsync() work on savingProgressFile.fileno(), if it is an io.StringIO???
             #
         atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWithPermissionErrors, fsynchFile = True, fsynchDir = True)
         savingProgressFile.close()
@@ -483,7 +484,9 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
     #
     #Try removing temp. files, if exist.
     
-    LOGGER.debug("ATOMIC WRITE MULTIPLE: beginning.")
+    #They told me it was too much logging, so uncomment, if you need logging.
+    
+    #LOGGER.debug("ATOMIC WRITE MULTIPLE: beginning.")
     
     badTmpFiles = list()
     filesNeedingSaving = []
@@ -512,7 +515,7 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
             savingProgressFile.flush()
             os.fsync(savingProgressFile.fileno())
             
-            LOGGER.debug(f"ATOMIC WRITE MULTIPLE: size of content: {len(content)}.")
+            #LOGGER.debug(f"ATOMIC WRITE MULTIPLE: size of content: {len(content)}.")
             
             try:
                 #Check, if exists:
@@ -534,27 +537,31 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                 #Construct temp. path:
                 
                 tmpFilename = filename + cstTmpFileSuf
-                LOGGER.debug("ATOMIC WRITE MULTIPLE: temp. path is '%s'.", tmpFilename)
+                #LOGGER.debug("ATOMIC WRITE MULTIPLE: temp. path is '%s'.", tmpFilename)
                 
                 try:
                     #Set rights BEFORE replacing, allowing readers to see correct perms:
                     #Maybe, should create the file first before changing mode?
                     #But we open it later!
+                    #And it doesn't work on Windows in any case.
+                    #May want to use "pypi.org/project/oschmod/" in the future.
+                    #For now it does nothing useful, but just you wait!
                     
                     if targetMode is not None:
                         if os.path.exists(tmpFilename):
-                            LOGGER.debug("ATOMIC WRITE MULTIPLE: changing mode of temp. path '%s'.", tmpFilename)
+                            #LOGGER.debug("ATOMIC WRITE MULTIPLE: changing mode of temp. path '%s'.", tmpFilename)
                             os.chmod(tmpFilename, targetMode)
-                            LOGGER.debug("ATOMIC WRITE MULTIPLE: changed mode of temp. path '%s'.", tmpFilename)
+                            #LOGGER.debug("ATOMIC WRITE MULTIPLE: changed mode of temp. path '%s'.", tmpFilename)
                             #
                         else:
-                            LOGGER.debug("ATOMIC WRITE MULTIPLE: temp. path '%s' does not exist, won't change mode.", tmpFilename)
+                            #LOGGER.debug("ATOMIC WRITE MULTIPLE: temp. path '%s' does not exist, won't change mode.", tmpFilename)
+                            pass
                             #
                         #
                     
-                    #Write to temp. file (AND MAYBE CACHE???):
+                    #Write to temp. file (and maybe cache???):
                     
-                    LOGGER.debug("ATOMIC WRITE MULTIPLE: opening temp. path '%s' for writing.", tmpFilename)
+                    #LOGGER.debug("ATOMIC WRITE MULTIPLE: opening temp. path '%s' for writing.", tmpFilename)
                     
                     #Handle 'newline' for open()...
                     if type(content) == bytes:
@@ -574,9 +581,9 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                         savingProgressFile.flush()
                         os.fsync(savingProgressFile.fileno())
                         contentModTimeNsBefore = os.stat(tmpFilename).st_mtime_ns #Remember content mod. time before modifying it.
-                        LOGGER.debug("ATOMIC WRITE MULTIPLE: writing data to temp. path '%s'.", tmpFilename)
+                        #LOGGER.debug("ATOMIC WRITE MULTIPLE: writing data to temp. path '%s'.", tmpFilename)
                         f.write(content) #Content may be empty!
-                        LOGGER.debug("ATOMIC WRITE MULTIPLE: flushing temp. path '%s'.", tmpFilename)
+                        #LOGGER.debug("ATOMIC WRITE MULTIPLE: flushing temp. path '%s'.", tmpFilename)
                         savingProgressFile.writelines([path, "\n", "WRITTEN_TMP", "\n"])
                         savingProgressFile.flush()
                         os.fsync(savingProgressFile.fileno())
@@ -585,7 +592,7 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                         savingProgressFile.flush()
                         os.fsync(savingProgressFile.fileno())
                         if fsynchFile:
-                            LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronising temp. path '%s'.", tmpFilename)
+                            #LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronising temp. path '%s'.", tmpFilename)
                             os.fsync(f.fileno()) #This causes to initiate actual writing to disk, but apparently does not guarantee the write finishes???
                             #
                         #
@@ -593,6 +600,8 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                     #During testing I've noticed, that, even though open() must've closed the file, it may be still being written, so there is no guarantee it is saved!
                     #HOWEVER!
                     #If 'content' is empty, there will be no changes in content mod. time, since a newly truncated file is already empty!
+                    
+                    #This may be superfluous in any case...
                     
                     contentModTimeNsAfter = os.stat(tmpFilename).st_mtime_ns
                     timeLoopStarted = time.time_ns()
@@ -617,6 +626,8 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                         statusMessage(f"Maybe unsaved '{tmpFilename}'???", duration = 1000, importance = 2)
                         LOGGER.warning("ATOMIC WRITE MULTIPLE: cannot be sure, whether the file is saved!")
                         LOGGER.warning("ATOMIC WRITE MULTIPLE: dare we replace it???")
+                        #Nah, it should be closed, flushed and on disk by now, so replace should work.
+                        #But what about restoring from back-up? What, if replace does fail?
                         #
                     #Proceed to the next file!
                     #end of try.
@@ -630,8 +641,11 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                     #
                 
                 #end of try/except/finally.
-            except PermissionError as e:
-                pass
+            except Exception as er:
+                #I realise now I've added an extra 'try'...
+                #There should be no errors here...
+                #But we'll log things just in case:
+                LOGGER.error(er)
                 #
             
             #Maybe, not cache yet?
@@ -679,24 +693,24 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
         if fsynchDir:
             #Heighten chances to survive crashes:
             try:
-                LOGGER.debug("ATOMIC WRITE MULTIPLE: opening dir. '%s'.", os.path.dirname(filename))
+                #LOGGER.debug("ATOMIC WRITE MULTIPLE: opening dir. '%s'.", os.path.dirname(filename))
                 #I must be doing this incorrectly, but my Python has no os.O_DIRECTORY???
                 #dirFd = os.open(os.path.dirname(path), os.O_DIRECTORY)
                 dirFd = os.open(os.path.dirname(filename), os.O_RDONLY)
-                LOGGER.debug("ATOMIC WRITE MULTIPLE: opened dir. '%s'.", os.path.dirname(filename))
+                #LOGGER.debug("ATOMIC WRITE MULTIPLE: opened dir. '%s'.", os.path.dirname(filename))
                 
                 try:
-                    LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronising dir. '%s'.", os.path.dirname(filename))
+                    #LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronising dir. '%s'.", os.path.dirname(filename))
                     os.fsync(dirFd)
-                    LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronised dir. '%s'.", os.path.dirname(filename))
+                    #LOGGER.debug("ATOMIC WRITE MULTIPLE: synchronised dir. '%s'.", os.path.dirname(filename))
                     #
                 except:
-                    LOGGER.debug("ATOMIC WRITE MULTIPLE: failed to synchronise dir. '%s'!", os.path.dirname(filename))
+                    LOGGER.error("ATOMIC WRITE MULTIPLE: failed to synchronise dir. '%s'!", os.path.dirname(filename))
                     #
                 finally:
-                    LOGGER.debug("ATOMIC WRITE MULTIPLE: closing dir. '%s'.", os.path.dirname(filename))
+                    #LOGGER.debug("ATOMIC WRITE MULTIPLE: closing dir. '%s'.", os.path.dirname(filename))
                     os.close(dirFd)
-                    LOGGER.debug("ATOMIC WRITE MULTIPLE: closed dir. '%s'.", os.path.dirname(filename))
+                    #LOGGER.debug("ATOMIC WRITE MULTIPLE: closed dir. '%s'.", os.path.dirname(filename))
                     #
                 #
             
@@ -717,17 +731,18 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
     for tmpFilename in badTmpFiles:
         try:
             if os.path.exists(tmpFilename):
-                LOGGER.debug("ATOMIC WRITE MULTIPLE: deleting temp. file '%s'.", tmpFilename)
+                #LOGGER.debug("ATOMIC WRITE MULTIPLE: deleting temp. file '%s'.", tmpFilename)
                 os.unlink(tmpFilename)
-                LOGGER.debug("ATOMIC WRITE MULTIPLE: deleted temp. file '%s'.", tmpFilename)
+                #LOGGER.debug("ATOMIC WRITE MULTIPLE: deleted temp. file '%s'.", tmpFilename)
                 #
             else:
-                LOGGER.debug("ATOMIC WRITE MULTIPLE: already deleted temp. file '%s'.", tmpFilename)
+                #LOGGER.debug("ATOMIC WRITE MULTIPLE: already deleted temp. file '%s'.", tmpFilename)
+                pass
                 #
         except OSError:
             pass
         #
-    LOGGER.debug("ATOMIC WRITE MULTIPLE: ending.")
+    #LOGGER.debug("ATOMIC WRITE MULTIPLE: ending.")
     #
 
 def atomicWriteBytes(path, data, bZip = False, compression = None, fsynchFile = True, fsynchDir = True):
@@ -757,7 +772,10 @@ def atomicWriteBytes(path, data, bZip = False, compression = None, fsynchFile = 
     #In case exceptions occur before os.replace():
     #Try removing temp. file, if exists.
     
-    LOGGER.debug("ATOMIC WRITE: beginning.")
+    #Apparently, there is a lot of logging going on.
+    #If anyone needs it, just uncomment.
+    
+    #LOGGER.debug("ATOMIC WRITE: beginning.")
     
     #Check, if exists:
     bTargetExists = os.path.exists(path)
@@ -777,7 +795,7 @@ def atomicWriteBytes(path, data, bZip = False, compression = None, fsynchFile = 
     
     #Construct temp. path:
     tmpPath = path + cstTmpFileSuf
-    LOGGER.debug("ATOMIC WRITE: temp. path is '%s'.", tmpPath)
+    #LOGGER.debug("ATOMIC WRITE: temp. path is '%s'.", tmpPath)
     
     try:
         #Set rights BEFORE replacing, allowing readers to see correct perms:
@@ -785,39 +803,40 @@ def atomicWriteBytes(path, data, bZip = False, compression = None, fsynchFile = 
         #Or something.
         if targetMode is not None:
             if os.path.exists(tmpPath):
-                LOGGER.debug("ATOMIC WRITE: changing mode of temp. path '%s'.", tmpPath)
+                #LOGGER.debug("ATOMIC WRITE: changing mode of temp. path '%s'.", tmpPath)
                 os.chmod(tmpPath, targetMode)
-                LOGGER.debug("ATOMIC WRITE: changed mode of temp. path '%s'.", tmpPath)
+                #LOGGER.debug("ATOMIC WRITE: changed mode of temp. path '%s'.", tmpPath)
                 #
             else:
-                LOGGER.debug("ATOMIC WRITE: temp. path '%s' does not exist, won't change mode.", tmpPath)
+                #LOGGER.debug("ATOMIC WRITE: temp. path '%s' does not exist, won't change mode.", tmpPath)
+                pass
                 #
             #
         
         #Write to temp. file:
         
-        LOGGER.debug("ATOMIC WRITE: opening temp. path '%s' for writing.", tmpPath)
+        #LOGGER.debug("ATOMIC WRITE: opening temp. path '%s' for writing.", tmpPath)
         
         if bZip:
             zf = zipfile.ZipFile(tmpPath, mode="w")
             
-            LOGGER.debug("ATOMIC WRITE: opened zip file '%s' for writing.", tmpPath)
+            #LOGGER.debug("ATOMIC WRITE: opened zip file '%s' for writing.", tmpPath)
             
             for filename, content in data:
                 zf.writestr(filename, content, compress_type=compression)
                 
-            LOGGER.debug("ATOMIC WRITE: written to zip file '%s'.", tmpPath)
+            #LOGGER.debug("ATOMIC WRITE: written to zip file '%s'.", tmpPath)
             zf.close()
-            LOGGER.debug("ATOMIC WRITE: closed zip file '%s'.", tmpPath)
+            #LOGGER.debug("ATOMIC WRITE: closed zip file '%s'.", tmpPath)
             #end of if bZip.
         else:
             with open(tmpPath, "wb") as f:
-                LOGGER.debug("ATOMIC WRITE: writing data to temp. path '%s'.", tmpPath)
+                #LOGGER.debug("ATOMIC WRITE: writing data to temp. path '%s'.", tmpPath)
                 f.write(data)
-                LOGGER.debug("ATOMIC WRITE: flushing temp. path '%s'.", tmpPath)
+                #LOGGER.debug("ATOMIC WRITE: flushing temp. path '%s'.", tmpPath)
                 f.flush()
                 if fsynchFile:
-                    LOGGER.debug("ATOMIC WRITE: synchronising temp. path '%s'.", tmpPath)
+                    #LOGGER.debug("ATOMIC WRITE: synchronising temp. path '%s'.", tmpPath)
                     os.fsync(f.fileno())
                     #
                 #
@@ -836,23 +855,23 @@ def atomicWriteBytes(path, data, bZip = False, compression = None, fsynchFile = 
         if fsynchDir:
             #Heighten chances to survive crashes:
             try:
-                LOGGER.debug("ATOMIC WRITE: opening dir. '%s'.", os.path.dirname(path))
+                #LOGGER.debug("ATOMIC WRITE: opening dir. '%s'.", os.path.dirname(path))
                 #dirFd = os.open(os.path.dirname(path), os.O_DIRECTORY)
                 dirFd = os.open(os.path.dirname(path), os.O_RDONLY)
-                LOGGER.debug("ATOMIC WRITE: opened dir. '%s'.", os.path.dirname(path))
+                #LOGGER.debug("ATOMIC WRITE: opened dir. '%s'.", os.path.dirname(path))
                 
                 try:
-                    LOGGER.debug("ATOMIC WRITE: synchronising dir. '%s'.", os.path.dirname(path))
+                    #LOGGER.debug("ATOMIC WRITE: synchronising dir. '%s'.", os.path.dirname(path))
                     os.fsync(dirFd)
-                    LOGGER.debug("ATOMIC WRITE: synchronised dir. '%s'.", os.path.dirname(path))
+                    #LOGGER.debug("ATOMIC WRITE: synchronised dir. '%s'.", os.path.dirname(path))
                     #
                 except:
-                    LOGGER.debug("ATOMIC WRITE: failed to synchronise dir. '%s'!", os.path.dirname(path))
+                    LOGGER.error("ATOMIC WRITE: failed to synchronise dir. '%s'!", os.path.dirname(path))
                     #
                 finally:
-                    LOGGER.debug("ATOMIC WRITE: closing dir. '%s'.", os.path.dirname(path))
+                    #LOGGER.debug("ATOMIC WRITE: closing dir. '%s'.", os.path.dirname(path))
                     os.close(dirFd)
-                    LOGGER.debug("ATOMIC WRITE: closed dir. '%s'.", os.path.dirname(path))
+                    #LOGGER.debug("ATOMIC WRITE: closed dir. '%s'.", os.path.dirname(path))
                     #
             
             except:
@@ -862,24 +881,41 @@ def atomicWriteBytes(path, data, bZip = False, compression = None, fsynchFile = 
                 #end of try/except/finally.
             #end of if fsynchDir.
         #end of try.
-    except PermissionError as er:
-        raise er
+    except OSError as er:
+        #Errors could happen during:
+        #os.chmod(tmpPath, targetMode) (unable to modify permissions),
+        #opening/writing to regular or zip files,
+        #os.replace(tmpPath, path)
+        #
+        #It was suggested to set correct perms to temp. files BEFORE writing to them, so readers could see the corect perms.
+        #However:
+        #I must be doing it wrong, because at the time of changing perms the files do not exist in any case...
+        #...and on Windows os.chmod() has little to no effect!
+        #It is suggested to use "pypi.org/project/oschmod/" that should work on major platforms.
+        #But later.
+        #For now the perms are not touched in any case.
+        #
+        #If we cannot work with temp. files (or cannot atomically move from them to the actual files), we cannot save, report it back to user.
+        LOGGER.error(er)
         #
     finally:
         #In case exceptions occur before os.replace():
         #Try removing temp. file, if exists:
         try:
             if os.path.exists(tmpPath):
-                LOGGER.debug("ATOMIC WRITE: deleting temp. file '%s'.", tmpPath)
+                #LOGGER.debug("ATOMIC WRITE: deleting temp. file '%s'.", tmpPath)
                 os.unlink(tmpPath)
-                LOGGER.debug("ATOMIC WRITE: deleted temp. file '%s'.", tmpPath)
+                #LOGGER.debug("ATOMIC WRITE: deleted temp. file '%s'.", tmpPath)
                 #
             else:
-                LOGGER.debug("ATOMIC WRITE: already deleted temp. file '%s'.", tmpPath)
+                #LOGGER.debug("ATOMIC WRITE: already deleted temp. file '%s'.", tmpPath)
+                pass
                 #
         except OSError:
             pass
-    LOGGER.debug("ATOMIC WRITE: ending.")
+            #
+        #
+    #LOGGER.debug("ATOMIC WRITE: ending.")
     #
 
 def atomicWriteText(path, text, encoding = "utf-8", errors = "strict", newline = "\n", fsynchFile = True, fsynchDir = True):
