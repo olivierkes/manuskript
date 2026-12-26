@@ -216,6 +216,13 @@ class plotModel(QStandardItemModel, searchableModel):
         else:
             return QStandardItemModel.flags(self, index)
 
+    def dropMimeData(self, data, action, row, column, parent):
+        # Resolution steps move as whole rows. Starting at Meta would shift
+        # every field to the right and create extra columns.
+        if action == Qt.MoveAction and parent.column() == Plot.steps and column > 0:
+            column = PlotStep.name
+        return QStandardItemModel.dropMimeData(self, data, action, row, column, parent)
+
     ###############################################################################
     # PLOT PERSOS
     ###############################################################################
