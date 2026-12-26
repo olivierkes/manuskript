@@ -104,21 +104,7 @@ def slugify(name):
     return newName
 
 
-def saveProject(zip=None):
-    """
-    Saves the project. If zip is False, the project is saved as a multitude of plain-text files for the most parts
-    and some XML or zip? for settings and stuff.
-    If zip is True, everything is saved as a single zipped file. Easier to carry around, but does not allow
-    collaborative work, versioning, or third-party editing.
-    @param zip: if True, saves as a single file. If False, saves as plain-text. If None, tries to determine based on
-    settings.
-    @return: True if successful, False otherwise.
-    """
-    if zip == None:
-        zip = settings.saveToZip
-        
-    LOGGER.info("Saving to: %s", "zip" if zip else "folder")
-    
+def prepareToSave():
     # List of files to be written
     files = []
     # List of files to be removed
@@ -128,13 +114,7 @@ def saveProject(zip=None):
     
     # MainWindow interaction things.
     mw = mainWindow()
-    project = mw.currentProject
     
-    # Sanity check (see PR-583): make sure we actually have a current project.
-    if project == None:
-        LOGGER.error("Cannot save project because there is no current project in the UI.")
-        return False
-        
     # File format version
     files.append(("MANUSKRIPT", "1"))
     
@@ -310,12 +290,52 @@ def saveProject(zip=None):
     
     files.append(("settings.txt", settings.save(protocol=0)))
     
+    return (files, removes, moves)
+    #
+
+def saveProject(zip=None):
+    """
+    Saves the project. If zip is False, the project is saved as a multitude of plain-text files for the most parts
+    and some XML or zip? for settings and stuff.
+    If zip is True, everything is saved as a single zipped file. Easier to carry around, but does not allow
+    collaborative work, versioning, or third-party editing.
+    @param zip: if True, saves as a single file. If False, saves as plain-text. If None, tries to determine based on
+    settings.
+    @return: a pair of (bProjectSaved, errorReport). bProjectSaved is True, if successful, False otherwise. errorReport is an empty list, if successful, a list of (problematicFileName, errorInfo)\
+ otherwise.
+    """
+    
+    if zip == None:
+        zip = settings.saveToZip
+        
+    LOGGER.info("Saving to: %s", "zip" if zip else "folder")
+    
+    # List of files to be written
+    files = []
+    # List of files to be removed
+    removes = []
+    # List of files to be moved
+    moves = []
+    
+    # MainWindow interaction things.
+    mw = mainWindow()
+    project = mw.currentProject
+    
+    # Sanity check (see PR-583): make sure we actually have a current project.
+    if project == None:
+        LOGGER.error("Cannot save project because there is no current project in the UI.")
+        bProjectSaved = False
+        return (bProjectSaved, [])
+        
+    files, removes, moves = prepareToSave()
+    
     # We check if the file exist and we have write access. If the file does
     # not exist, we check the parent folder, because it might be a new project.
     if os.path.exists(project) and not os.access(project, os.W_OK) or \
        not os.path.exists(project) and not os.access(os.path.dirname(project), os.W_OK):
         LOGGER.error("You don't have write access to save this project there.")
-        return False
+        bProjectSaved = False
+        return (bProjectSaved, [(project, "NO WRITE ACCESS")])
         
     ####################################################################################################################
     # Save to zip
@@ -326,22 +346,25 @@ def saveProject(zip=None):
         #     "_" + os.path.basename(project)
         # )
         
+        #Save the entire project to a zip-file (atomically, of course):
         atomicWriteRslt = atomicWriteBytes(project, files, bZip = True, compression = compression, fsynchFile = True, fsynchDir = True)
         if atomicWriteRslt["unsuccessful"]:
-            #Handle it somehow...
-            #Maybe, report, what's wrong?
             #Save failed.
-            return False
+            
+            bProjectSaved = False
+            saveStatus = (bProjectSaved, [(atomicWriteRslt["failureWith"], atomicWriteRslt["info"])])
         else:
             #Successfully saved.
-            return True
+            bProjectSaved = True
+            saveStatus = (bProjectSaved, [])
+        return saveStatus
         
     ####################################################################################################################
     # Save to plain text
     
     else:
         global cache
-        filesWithPermissionErrors = list()
+        errorReport = list()
         
         # Project path
         dir = os.path.dirname(project)
@@ -382,10 +405,10 @@ def saveProject(zip=None):
                 #Also check for PermissionError!
                 #Maybe parent folder has been renamed.
                 LOGGER.error("File '%s' does not exist!", oldPath)
-                filesWithPermissionErrors.append(newPath)
+                errorReport.append((newPath, "IS NOT RENAMED"))
                 #
-            except PermissionError:
-                filesWithPermissionErrors.append(newPath)
+            except PermissionError as er:
+                errorReport.append((newPath, er.strerror))
                 #
                 
             #Update cache, but only if move succeeded!
@@ -427,10 +450,10 @@ def saveProject(zip=None):
             #But writeLinesAsap() handles that for us.
             #
             
-        #By now filesWithPermissionErrors is not necessarily an empty list.
+        #By now errorReport is not necessarily an empty list.
         #If atomicWriteMultiple() populate it, we'll know there were failures.
         
-        atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWithPermissionErrors, fsynchFile = True, fsynchDir = True)
+        atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, errorReport, fsynchFile = True, fsynchDir = True)
         savingProgressFile.close()
         
         #Removing phantoms:
@@ -467,8 +490,15 @@ def saveProject(zip=None):
             #end of for path in phantoms.
             
         #Removing empty directories:
+        LOGGER.debug("Removing empty directories in 'outline':")
+        #This os.walk() is called incorrectly!
+        #It first visits top-level, then walks down!
+        #To delete successfully, we must walk dirs from bottom up!
+        #But later.
         for root, dirs, files in os.walk(os.path.join(dir, folder, "outline")):
+            LOGGER.debug(f"root == {root}, dirs == {dirs}, files == {files}.")
             for dir in dirs:
+                LOGGER.debug(f"dir == {dir}.")
                 newDir = os.path.join(root, dir)
                 try:
                     LOGGER.debug("* Removing empty directory: '%s'.", newDir)
@@ -489,8 +519,7 @@ def saveProject(zip=None):
             atomicWriteRslt = atomicWriteText(project, "1") #Write format number (whatever purpose it serves).
             if atomicWriteRslt["unsuccessful"]:
                 #We are supposed to write the error report to display it to user.
-                #For now it's the only thing we report.
-                filesWithPermissionErrors.append(atomicWriteRslt["failureWith"])
+                errorReport.append((atomicWriteRslt["failureWith"], atomicWriteRslt["info"]))
                 bProjectSaved = False
                 #
             else:
@@ -504,19 +533,14 @@ def saveProject(zip=None):
             LOGGER.error(e)
             bProjectSaved = False
             #end of except.
-        if len(filesWithPermissionErrors) > 0:
-            dlg = ListDialog(mw)
-            dlg.setModal(True)
-            dlg.setWindowTitle(dlg.tr("Files not saved"))
-            dlg.label.setText(dlg.tr("The following files were not saved and appear to be open in another program"))
-            for f in filesWithPermissionErrors:
-                QListWidgetItem(f, dlg.listWidget)
-            dlg.open()
+        if len(errorReport) > 0:
             bProjectSaved = False
             #
-        if project in filesWithPermissionErrors:
+        #Retrieve list of filenames matching 'project' (should be one item):
+        filenames = [filename for filename, info in errorReport if filename == project]
+        if project in filenames:
             bProjectSaved = False
-        return bProjectSaved
+        return (bProjectSaved, errorReport)
 
 
 import time
@@ -545,7 +569,7 @@ def writeLinesAsap(openedFile, lines):
         #end of except.
     #
 
-def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWithPermissionErrors, fsynchFile = True, fsynchDir = True):
+def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, errorReport, fsynchFile = True, fsynchDir = True):
     """
     Takes:
     dir is the dir, in which the .msk file resides.
@@ -555,7 +579,7 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
         Each content is the content of the file at path.
     cache maps each path to each content for caching purposes.
     savingProgressFile is an object received from 'open()'ing the file needed to save saving progress, which is supposed to help with recovering partially saved projects.
-    filesWithPermissionErrors is a list of filenames with permission error, which is populated by this function.
+    errorReport is a list of pairs (filename, errorInfo), which is populated by this function.
     Does:
     Writes content to files atomically, like atomicWriteBytes(), but operates on multiple files.
     To survive crashes, content of all files is first saved in temp. files.
@@ -699,9 +723,9 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                     #HOWEVER!
                     #If 'content' is empty, there will be no changes in content mod. time, since a newly truncated file is already empty!
                     
+                    writeLinesAsap(savingProgressFile, [path, "\n", SavingProgress.SAVED_TMP, "\n"])
                     statusMessage(f"Saved '{tmpFilename}'.", duration = 1000, importance = 2)
                     LOGGER.debug("ATOMIC WRITE MULTIPLE: saved actual data at temp. path '%s'.", tmpFilename)
-                    writeLinesAsap(savingProgressFile, [path, "\n", SavingProgress.SAVED_TMP, "\n"])
                     
                     #This may be superfluous in any case...
                     #But I'll leave it here just in case.
@@ -743,12 +767,12 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
                     #end of try.
                 except PermissionError as er:
                     LOGGER.error("Cannot open file " + tmpFilename + " for writing: " + er.strerror)
-                    filesWithPermissionErrors.append(tmpFilename)
+                    errorReport.append((tmpFilename, er.strerror))
                     #
                 except OSError as er:
                     #This may need extended handling.
                     LOGGER.error(er)
-                    filesWithPermissionErrors.append(tmpFilename)
+                    errorReport.append((tmpFilename, er.strerror))
                     #
                 finally:
                     #DO THIS LATER!
@@ -778,9 +802,10 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
         tmpFilename = filename + cstTmpFileSuf
         
         #Before trying to replace:
-        if tmpFilename in filesWithPermissionErrors:
+        PROBLEMATICFILES = [FILENAME for FILENAME, ERRORSTR in errorReport]
+        if tmpFilename in PROBLEMATICFILES:
             #Treat it as a failure to save contents to the actual filename:
-            filesWithPermissionErrors.append(filename)
+            errorReport.append((filename, "NOT SAVED"))
             #
         
         else:
@@ -788,15 +813,17 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, filesWith
             try:
                 LOGGER.debug("ATOMIC WRITE MULTIPLE: replacing data at actual path '%s' with actual data atomically.", filename)
                 os.replace(tmpFilename, filename)
-                LOGGER.debug("ATOMIC WRITE MULTIPLE: successfully replaced.")
                 writeLinesAsap(savingProgressFile, [path, "\n", SavingProgress.SAVED, "\n"])
                 bSavedSuccessfully = True
+                LOGGER.debug("ATOMIC WRITE MULTIPLE: successfully replaced.")
                 #
-            except:
+            except FileNotFoundError as er:
                 #Should check for FileNotFoundError and PermissionError!
                 badTmpFiles.append(tmpFilename)
-                filesWithPermissionErrors.append(filename)
+                errorReport.append((filename, "NOT SAVED"))
                 #
+            except PermissionError as er:
+                errorReport.append((filename, er.strerror))
             finally:
                 pass
                 

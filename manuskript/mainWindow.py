@@ -38,6 +38,7 @@ from manuskript.ui.views.plotDelegate import plotDelegate
 from manuskript.ui.views.MDEditView import MDEditView
 from manuskript.ui.statusLabel import statusLabel
 from manuskript.ui.bulkInfoManager import Ui_BulkInfoManager
+from manuskript.ui.listDialog import ListDialog #For reporting errors.
 
 # Spellcheck support
 from manuskript.ui.views.textEditView import textEditView
@@ -1193,33 +1194,43 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def saveDatas(self, projectName=None):
         """Saves the current project (in self.currentProject).
-
+        
         If ``projectName`` is given, currentProject becomes projectName.
         In other words, it "saves as...".
         """
-
+        
         if projectName:
             self.currentProject = projectName
             QSettings().setValue("lastProject", projectName)
-
+            
         # Stop the timer before saving: if auto-saving fails (bugs out?) we don't want it
         # to keep trying and continuously hitting the failure condition. Nor do we want to
         # risk a scenario where the timer somehow triggers a new save while saving.
         self.saveTimerNoChanges.stop()
-
+        
         if self.currentProject is None:
             # No UI feedback here as this code path indicates a race condition that happens
             # after the user has already closed the project through some way. But in that
             # scenario, this code should not be reachable to begin with.
             LOGGER.error("There is no current project to save.")
             return
-
+            
         r = loadSave.saveProject()  # version=0
-
+        
         projectName = os.path.basename(self.currentProject)
-        if r:
+        if isinstance(r, bool):
+            bProjectSaved = r
+            errorReport = []
+            #
+        elif isinstance(r, tuple):
+            bProjectSaved, errorReport = r
+            #
+        else:
+            raise TypeError(f"loadSave.saveProject() returns incorrect type '{type(r)}'!")
+            #
+        if bProjectSaved:
             self.projectDirty = False  # successful save, clear dirty flag
-
+            
             feedback = self.tr("Project {} saved.").format(projectName)
             F.statusMessage(feedback, importance=0)
             LOGGER.info("Project {} saved.".format(projectName))
@@ -1227,7 +1238,27 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             feedback = self.tr("WARNING: Project {} not saved.").format(projectName)
             F.statusMessage(feedback, importance=3)
             LOGGER.warning("Project {} not saved.".format(projectName))
-
+            
+            if errorReport is not None and len(errorReport) > 0:
+                self.reportSaveErrors(errorReport)
+                #end of if has error report.
+            #end of else not saved.
+        #
+        
+    def reportSaveErrors(self, errorReport):
+        mw = F.mainWindow()
+        dlg = ListDialog(mw)
+        dlg.setModal(True)
+        dlg.setWindowTitle(dlg.tr("Files not saved"))
+        dlg.label.setText(dlg.tr("The following files were not saved and appear to be open in another program"))
+        for f, info in errorReport:
+            #I don't know, how to do this.
+            #Maybe, we need to concatenate?
+            #Or use a different widget, like a table?
+            listItemText = f"'{f}': {info}"
+            QListWidgetItem(listItemText, dlg.listWidget)
+        dlg.open()
+        #
     def loadEmptyDatas(self):
         self.mdlFlatData = QStandardItemModel(self)
         self.mdlCharacter = characterModel(self)
