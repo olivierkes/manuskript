@@ -51,6 +51,7 @@ class abstractModel(QAbstractItemModel):
 
         # Stores removed item, in order to remove them on disk when saving, depending on the file format.
         self.removed = []
+        self._insertingRows = False
         self._removingRows = False
 
     def requestNewID(self):
@@ -493,11 +494,15 @@ class abstractModel(QAbstractItemModel):
 
         # Insert only if parent is folder
         if parentItem.isFolder():
+            self._insertingRows = True
+            # Views that are updating can easily know
+            # if this is due to row insertion.
             self.beginInsertRows(parent, row, row + len(items) - 1) # Create space.
 
             for i in items:
                 parentItem.insertChild(row + items.index(i), i)
 
+            self._insertingRows = False
             self.endInsertRows()
 
             return True

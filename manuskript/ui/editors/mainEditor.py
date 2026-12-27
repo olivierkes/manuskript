@@ -145,6 +145,16 @@ class mainEditor(QWidget, Ui_mainEditor):
         if not index.isValid():
             return
 
+        # This might be called during a drag n drop operation, which inserts the
+        # items at the new place, and then removes the ones that are selected.
+        # So we must not change the selection. (See #719)
+        if self.mw.mdlOutline._insertingRows:
+            return
+
+        # `index` might still have the row from before other items were inserted
+        # or removed. Another item is in that row now, so we ask for the actual one.
+        index = index.internalPointer().index()
+
         self._updating = True
         self.mw.treeRedacOutline.setCurrentIndex(index)
         self._updating = False
