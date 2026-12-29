@@ -375,6 +375,13 @@ def saveProject(zip=None):
         # Debug
         LOGGER.debug("Saving to folder %s", folder)
         
+        LOGGER.debug("'files' == '%s'.", str([filename for filename, content in files]))
+        LOGGER.debug("'moves' == '%s'.", str(moves))
+        if not cache:
+            LOGGER.debug("'cache' keys == '[]'.")
+        else:
+            LOGGER.debug("'cache' keys == '%s'.", str(list(cache)))
+        
         # If cache is empty (meaning we haven't loaded from disk), we wipe folder, just to be sure.
         if not cache and os.path.exists(os.path.join(dir, folder)):
             try:
@@ -386,20 +393,55 @@ def saveProject(zip=None):
             #end of if.
             
         #Moving files that have been renamed:
+        LOGGER.debug("Moving files that have been renamed:")
+        import operator as oper #For its itemgetter().
+        moves.sort(key = oper.itemgetter(0), reverse = True) #Sort in place by 0-th item of every tuple in 'moves'.
+        
         for old, new in moves:
             
-            # Get full path
+            #Every 'old' shall come in order, as tuples in 'moves' are sorted by 'old'-s.
+            #
+            #If they are sorted in ascending order,
+            #then renaming a/b/c to a/d/e shall rename dir. a/b to a/d, and a/b/c shall reference an inexistent file, so c shall not be renamed to e.
+            #That could be fixed by updating every upcoming 'old', but that would make this unnecessarily complicated...
+            #
+            #If they are sorted in descending order,
+            #then renaming a/b/c to a/d/e shall move c to a/d and rename it to e (in one go), then attempt to rename a/b to a/d (which may already exist and be not empty).
+            #That is less complicated, however we shall beware 'new'-s being existent non-empty dirs.
+            #
+            #If we could detect, that a simple dir.-renaming would be sufficient, we could go with ascending order,
+            #but renaming a tree leaves us with potential renames of subdirs, so we do need descending order.
+            #If there is a smarter way, feel free to implement.
+            
+            #Get full path:
             oldPath = os.path.join(dir, folder, old)
             newPath = os.path.join(dir, folder, new)
+            
+            #Windows file system is case-insensitive, so renaming things only by changing case will not lead to renaming actual files and folders!
+            bRenamingToSame = (oldPath.casefold() == newPath.casefold())
             
             bMoved = False
             
             #Move the old file to the new place:
             try:
-                LOGGER.debug("* Renaming/moving {} to {}".format(old, new))
-                os.replace(oldPath, newPath)
-                bMoved = True
-                LOGGER.debug("* Renamed/moved {} to {}".format(old, new))
+                if not bRenamingToSame:
+                    LOGGER.debug("Making dirs: '{}'.".format(os.path.dirname(newPath)))
+                    os.makedirs(os.path.dirname(newPath), exist_ok=True) #Ensure the dir. to move to exists just in case.
+                    LOGGER.debug("Made dirs: '{}'.".format(os.path.dirname(newPath)))
+                    
+                if bRenamingToSame:
+                    bMoved = True #We still pretend we've moved, because we want to update cache!
+                    LOGGER.debug("'%s' matches case-insensitively '%s', should not rename.", newPath, oldPath)
+                elif not os.path.isdir(newPath) or not (len(os.listdir(newPath)) > 0):
+                    LOGGER.debug("* Renaming/moving {} to {}".format(old, new))
+                    os.replace(oldPath, newPath)
+                    bMoved = True
+                    LOGGER.debug("* Renamed/moved {} to {}".format(old, new))
+                    #
+                else:
+                    bMoved = True #We pretend we've moved it.
+                    LOGGER.debug(f"'{newPath}' exists and is not empty, will not replace already moved files.")
+                    #
                 #
             except FileNotFoundError:
                 #Also check for PermissionError!
@@ -411,13 +453,42 @@ def saveProject(zip=None):
                 errorReport.append((newPath, er.strerror))
                 #
                 
+            except OSError as er: #Just in case.
+                errorReport.append((newPath, er.strerror))
+                LOGGER.error(er)
+                #
+                
             #Update cache, but only if move succeeded!
+            LOGGER.debug("Update cache, but only if move succeeded!")
             cache2 = {}
+            
             for f in cache:
-                f2 = f.replace(old, new)
+                LOGGER.debug("f in cache is '%s'.", f)
+                
+                #There could be keys like 'a', 'a/a', and 'a/a/a', and if 'old' is 'a', then all 'a'-s are replaced by 'new', whatever it may be!
+                #Moreover: suppose after a save 'cache' has keys 'a', 'a/b' and 'a/b/c'.
+                #'a' is renamed to 'ab'.
+                #First 'a/b/c' shall be replaced with 'ab/b/c'.
+                #Then 'a/b' shall be -- with 'ab/b'.
+                #Then 'a' shall be replaced with 'ab' for each key containing 'a'.
+                #Now we have in cache: 'ab', 'abb/b' and 'abb/b/c'.
+                #But what actually is on disk is: 'ab', 'ab/b' and 'ab/b/c'.
+                #Solution: we must match 'a', but not 'ab'.
+                #In other words, we exclude what we've already renamed.
+                
+                if f.find(old) > -1 and f.find(new) == -1:
+                    LOGGER.debug("f2 = f.replace(old = '%s', new = '%s').", old, new)
+                    f2 = f.replace(old, new, count = 1) #If 'f' has multiple 'old'-s, we don't want to replace all of them!
+                    #
+                else:
+                    f2 = f
+                    #
+                    
+                LOGGER.debug("f2 is '%s'.", f2)
+                
                 if f2 != f:
                     LOGGER.debug("  * Updating cache: %s, %s", f, f2)
-                cache2[f2] = cache[f]
+                cache2[f2] = cache[f] #Move content between caches regardless.
             if bMoved:
                 cache = cache2
             else:
@@ -485,7 +556,7 @@ def saveProject(zip=None):
                 cache.pop(path, 0)
                 #end of try.
             except:
-                LOGGER.warning("Cannot remove '{path}', cache has ghost entry.")
+                LOGGER.warning(f"Cannot remove '{path}', cache has ghost entry.")
                 #end of except.
             #end of for path in phantoms.
             
@@ -495,23 +566,52 @@ def saveProject(zip=None):
         #It first visits top-level, then walks down!
         #To delete successfully, we must walk dirs from bottom up!
         #But later.
-        for root, dirs, files in os.walk(os.path.join(dir, folder, "outline")):
+        
+        emptyDirs = []
+        
+        for root, dirs, files in os.walk(os.path.join(dir, folder, "outline"), topdown = False):
             LOGGER.debug(f"root == {root}, dirs == {dirs}, files == {files}.")
-            for dir in dirs:
-                LOGGER.debug(f"dir == {dir}.")
-                newDir = os.path.join(root, dir)
-                try:
-                    LOGGER.debug("* Removing empty directory: '%s'.", newDir)
-                    os.removedirs(newDir)
-                    LOGGER.debug("* Removed empty directory: '%s'.", newDir)
-                    #
-                except:
-                    # Directory not empty, we don't remove.
-                    LOGGER.debug("Directory '%s' not empty, won't remove.", newDir)
-                    #
-                #end of for dir in dirs.
+            nSubdirs = len(dirs)
+            
+            if nSubdirs == 0:
+                #Cur. 'root' is leaf of dir. tree.
+                if len(files) == 0:
+                    #It is also empty.
+                    emptyDirs.append(root)
+                    #end of if empty.
+                #end of if leaf.
+            else:
+                #Cur. 'root' is not leaf of dir. tree.
+                #Delete empty dirs in 'root':
+                
+                nDeletions = 0
+                
+                for dir in dirs:
+                    LOGGER.debug(f"dir == {dir}.")
+                    newDir = os.path.join(root, dir)
+                    if newDir in emptyDirs:
+                        try:
+                            LOGGER.debug("* Removing empty directory: '%s'.", newDir)
+                            #LOGGER.debug("(no actual removal)")
+                            if os.path.isdir(newDir):
+                                os.removedirs(newDir)
+                            nDeletions += 1 #Count it as a deletion is any case.
+                            LOGGER.debug("* Removed empty directory: '%s'.", newDir)
+                            #
+                        except Exception as er:
+                            # Directory not empty, we don't remove.
+                            LOGGER.debug("Directory '%s' not empty, won't remove: %s.", newDir, str(er))
+                            #end of except.
+                        #end of if newDir empty.
+                    #end of for dir in dirs.
+                #If deleted all subdirs, 'root' may have become empty:
+                if nDeletions == nSubdirs and len(files) == 0:
+                    emptyDirs.append(root)
+                #end of else not leaf.
             #end of for in os.walk().
             
+        #The "outline" folder should not be deleted, even if it's empty!
+        
         bProjectSaved = False
         
         # Write the project file's content
