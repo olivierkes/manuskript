@@ -5,11 +5,11 @@ from typing import Optional
 
 from gi.repository import Gtk
 
-from manuskript.data import OutlineItem, Project
+from manuskript.data import Character, OutlineItem, Project
 from manuskript.ui.util import pixbufFromColor
 from manuskript.ui.views.editorView import EditorView
 from manuskript.ui.views.reloadOutlineView import ReloadOutlineView
-from manuskript.util import validString, validVariantValue
+from manuskript.util import validInt, validString, validVariantValue
 
 
 class MetadataView(ReloadOutlineView):
@@ -17,6 +17,7 @@ class MetadataView(ReloadOutlineView):
         ReloadOutlineView.__init__(self, editorView.reloadOulineViews)
 
         self.project: Project = project
+        self.outlineItem: Optional[OutlineItem] = None
 
         builder = Gtk.Builder()
         builder.add_from_file("ui/metadata.glade")
@@ -32,8 +33,15 @@ class MetadataView(ReloadOutlineView):
         self.charactersStore = builder.get_object("characters_store")
         self.refreshCharactersStore()
 
+        self.filteredCharactersStore = builder.get_object("filtered_characters_store")
+        self.filteredCharactersStore.set_visible_func(self._filterCharactersPOV)
+        self.filteredCharactersStore.refilter()
+
         self.titleLabel: Gtk.Label = builder.get_object("title_label")
+
         self.povCombo: Gtk.ComboBox = builder.get_object("pov_combo")
+        self.povCombo.connect("changed", self._povChanged)
+
         self.statusCombo: Gtk.ComboBox = builder.get_object("status_combo")
         self.labelCombo: Gtk.ComboBox = builder.get_object("label_combo")
         self.compileCheck: Gtk.CheckButton = builder.get_object("compile_check")
@@ -93,15 +101,71 @@ class MetadataView(ReloadOutlineView):
             self.charactersStore.set_value(tree_iter, 2, pixbufFromColor(character.color))
 
     def reloadOutlineData(self, outlineItem: Optional[OutlineItem]) -> None:
+        self.outlineItem = None
+
         if outlineItem is None:
             self.widget.set_sensitive(False)
             return
 
         self.titleLabel.set_text(validString(outlineItem.title))
+        self.povCombo.set_active
         self.goalBuffer.set_text(validString(outlineItem.goalCount()), -1)
 
         self.oneLineEntry.set_text(validString(outlineItem.summarySentence))
         self.summaryBuffer.set_text(validString(outlineItem.summaryFull))
         self.notesBuffer.set_text(validString(outlineItem.notes))
 
+        if (outlineItem.POV) and (outlineItem.POV.UID is not None):
+            self.setPovComboById(validVariantValue(outlineItem.POV.UID))
+
         self.widget.set_sensitive(True)
+        self.outlineItem = outlineItem
+
+    def _filterCharactersPOV(
+        self, model: Gtk.TreeModel, iterator: Gtk.TreeIter, userdata: Any
+    ) -> bool:
+        povId: int = model[iterator][0]
+
+        if povId < 0:
+            return False
+
+        character: Optional[Character] = self.project.outline.characters.getPOVByID(
+          validInt(povId)
+        )
+
+        if character is None:
+            return False
+
+        if character.POV != True:
+            return False
+        else:
+            return True
+
+    def setPovComboById(self, character_id: int) -> None:
+        store = self.filteredCharactersStore
+
+        it: Gtk.TreeIter = store.get_iter_first()
+        while it:
+            if store[it][0] == character_id:
+                self.povCombo.set_active_iter(it)
+                return
+            it = store.iter_next(it)
+
+        self.povCombo.set_active(-1)
+
+    def _povChanged(self, combo: Gtk.ComboBox) -> None:
+        if self.outlineItem is None:
+            return
+
+        model = combo.get_model()
+        tree_iter = combo.get_active_iter()
+
+        if tree_iter is None:
+            self.current_character = None
+            return
+
+        povId = model[tree_iter][0]
+        if povId != -1:
+            self.outlineItem.POV = self.project.outline.characters.getPOVByID(validInt(povId))
+        else:
+            self.outlineItem.POV = None
