@@ -6,7 +6,7 @@ from typing import Any, Optional
 
 from manuskript.ui.views.abstractView import AbstractView
 
-from manuskript.data import Outline, OutlineFolder, OutlineText, OutlineItem, OutlineState, Plots, PlotLine, Characters, Character, Importance, Goal, Color, UniqueID
+from manuskript.data import Outline, OutlineFolder, OutlineText, OutlineItem, OutlineState, Plots, PlotLine, Characters, Character, Importance, Goal, Color, UniqueID, LinkAction
 from manuskript.ui.util import rgbaFromColor, pixbufFromColor
 from manuskript.util import validString, invalidString, validInt, invalidInt, CounterKind, countText, validVariantValue
 from manuskript.ui.picker import LabelPicker, CharacterPicker, AbstractGridPicker
@@ -325,20 +325,31 @@ class OutlineView(AbstractView):
         else:
             self.outlineItem.POV = None
 
+        self.outlineItem.forceUpdate()
         self.__updateOutlineItemInStore(self.outlineItem)
 
     def loadOutlineData(self, outlineItem: OutlineItem) -> None:
+        if self.outlineItem is not None:
+            self.outlineItem.links.remove(self.__linkActionOutline)
+
         self.outlineItem = None
 
         self.goalBuffer.set_text(validString(outlineItem.goal), -1)
         self.oneLineSummaryBuffer.set_text(validString(outlineItem.summarySentence), -1)
         self.fewSentencesSummaryBuffer.set_text(validString(outlineItem.summaryFull), -1)
+
         if (outlineItem.POV) and (outlineItem.POV.UID is not None):
             self.setPovComboById(validVariantValue(outlineItem.POV.UID))
 
         self.outlineItem = outlineItem
 
+        if self.outlineItem is not None:
+            self.outlineItem.links.add(self.__linkActionOutline)
+
     def unloadOutlineData(self) -> None:
+        if self.outlineItem is not None:
+            self.outlineItem.links.remove(self.__linkActionOutline)
+
         self.outlineItem = None
 
         self.goalBuffer.set_text("", -1)
@@ -572,5 +583,11 @@ class OutlineView(AbstractView):
 
         if tree_iter:
             self.__updateOutlineItem(tree_iter, outlineItem)
+
+        self.loadOutlineData(outlineItem)
+
+    def __linkActionOutline(self, action: LinkAction, UID: UniqueID, outlineItem: OutlineItem) -> None:
+        if action == LinkAction.DELETE:
+            return
 
         self.loadOutlineData(outlineItem)
