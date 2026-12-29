@@ -89,7 +89,7 @@ class Character(AbstractData):
         for key, value in metadata.items():
             self.details[key] = value
 
-        if self.UID is None:
+        if self.UID is not None:
             self.links.call(LinkAction.RELOAD, self.UID, self)
 
         self.complete()

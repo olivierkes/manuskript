@@ -10,6 +10,7 @@ from typing import Iterator, Optional
 from manuskript.data.abstractData import AbstractData, DataStatus
 from manuskript.data.goal import Goal
 from manuskript.data.labels import LabelHost, Label
+from manuskript.data.links import Links, LinkAction
 from manuskript.data.plots import Plots
 from manuskript.data.status import StatusHost, Status
 from manuskript.data.template import Template, TemplateLevel
@@ -32,6 +33,7 @@ class OutlineItem(AbstractData):
         self.file: MmdFile = MmdFile(self.dataPath)
         self.outline: Outline = outline
         self.state: OutlineState = OutlineState.UNDEFINED
+        self.links: Links = Links()
 
         self.UID: Optional[UniqueID] = None
         self.title: str = ""
@@ -135,10 +137,26 @@ class OutlineItem(AbstractData):
 
     def delete(self) -> None:
         AbstractData.delete(self)
+        self._delete()
 
         parent: Optional[OutlineItem] = self.parentItem()
         if (parent is not None) and (type(parent) is OutlineFolder):
             parent.removeItem(self)
+
+    def _reload(self) -> None:
+        if self.UID is not None:
+            self.links.call(LinkAction.RELOAD, self.UID, self)
+
+    def _update(self) -> None:
+        if self.UID is not None:
+            self.links.call(LinkAction.UPDATE, self.UID, self)
+
+    def _delete(self) -> None:
+        if self.UID is not None:
+            self.links.call(LinkAction.DELETE, self.UID, self)
+
+    def forceUpdate(self) -> None:
+        self._update()
 
 
 class OutlineText(OutlineItem):
@@ -151,6 +169,10 @@ class OutlineText(OutlineItem):
         self.text: str = ""
         self.cache: dict = dict()
         self.type: str = "md"
+
+    def changePath(self, path: str) -> None:
+        OutlineItem.changePath(self, path)
+        OutlineItem._update(self)
 
     def textCount(self, counterKind: CounterKind | None = None) -> int:
         if counterKind is None:
@@ -179,6 +201,7 @@ class OutlineText(OutlineItem):
             self.text = body
             optimized = False
 
+        OutlineItem._reload(self)
         self.complete(optimized=optimized)
 
     def save(self) -> None:
@@ -226,6 +249,8 @@ class OutlineFolder(OutlineItem):
             item.changePath(path_)
             index += 1
 
+        OutlineItem._update(self)
+
     def addFolder(self, name: str) -> OutlineFolder:
         filename = safeFilename("%d-%s" % (len(self.items), name))
 
@@ -234,6 +259,7 @@ class OutlineFolder(OutlineItem):
         item.title = name
 
         self.items.append(item)
+        OutlineItem._update(self)
         return item
 
     def addText(self, name: str) -> OutlineText:
@@ -244,6 +270,7 @@ class OutlineFolder(OutlineItem):
         item.title = name
 
         self.items.append(item)
+        OutlineItem._update(self)
         return item
 
     def removeItem(self, item: OutlineItem) -> None:
@@ -258,6 +285,8 @@ class OutlineFolder(OutlineItem):
 
         if type(item) is OutlineFolder:
             OutlineFolder.deleteItems(item)
+
+        OutlineItem._update(self)
 
     def initTemplate(self, levels: list, goal: Goal) -> None:
         level = levels[0]
@@ -334,6 +363,7 @@ class OutlineFolder(OutlineItem):
         if not optimized:
             optimized = any(item.state != OutlineState.COMPLETE for item in self.items)
 
+        OutlineItem._reload(self)
         self.complete(optimized=optimized)
 
     @classmethod

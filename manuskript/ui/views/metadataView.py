@@ -5,7 +5,7 @@ from typing import Optional
 
 from gi.repository import Gtk
 
-from manuskript.data import Character, OutlineItem, Project
+from manuskript.data import Character, LinkAction, Links, OutlineItem, Project, UniqueID
 from manuskript.ui.util import pixbufFromColor
 from manuskript.ui.views.editorView import EditorView
 from manuskript.ui.views.reloadOutlineView import ReloadOutlineView
@@ -101,6 +101,9 @@ class MetadataView(ReloadOutlineView):
             self.charactersStore.set_value(tree_iter, 2, pixbufFromColor(character.color))
 
     def reloadOutlineData(self, outlineItem: Optional[OutlineItem]) -> None:
+        if self.outlineItem is not None:
+            self.outlineItem.links.remove(self.__linkActionOutline)
+
         self.outlineItem = None
 
         if outlineItem is None:
@@ -108,7 +111,6 @@ class MetadataView(ReloadOutlineView):
             return
 
         self.titleLabel.set_text(validString(outlineItem.title))
-        self.povCombo.set_active
         self.goalBuffer.set_text(validString(outlineItem.goalCount()), -1)
 
         self.oneLineEntry.set_text(validString(outlineItem.summarySentence))
@@ -120,6 +122,9 @@ class MetadataView(ReloadOutlineView):
 
         self.widget.set_sensitive(True)
         self.outlineItem = outlineItem
+
+        if self.outlineItem is not None:
+            self.outlineItem.links.add(self.__linkActionOutline)
 
     def _filterCharactersPOV(
         self, model: Gtk.TreeModel, iterator: Gtk.TreeIter, userdata: Any
@@ -161,7 +166,6 @@ class MetadataView(ReloadOutlineView):
         tree_iter = combo.get_active_iter()
 
         if tree_iter is None:
-            self.current_character = None
             return
 
         povId = model[tree_iter][0]
@@ -169,3 +173,11 @@ class MetadataView(ReloadOutlineView):
             self.outlineItem.POV = self.project.outline.characters.getPOVByID(validInt(povId))
         else:
             self.outlineItem.POV = None
+
+        self.outlineItem.forceUpdate()
+
+    def __linkActionOutline(self, action: LinkAction, UID: UniqueID, outlineItem: OutlineItem) -> None:
+        if action == LinkAction.DELETE:
+            return
+
+        self.reloadOutlineData(outlineItem)
