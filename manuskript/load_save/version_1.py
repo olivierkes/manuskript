@@ -293,105 +293,8 @@ def prepareToSave():
     return (files, removes, moves)
     #
 
-def saveProject(zip=None):
-    """
-    Saves the project. If zip is False, the project is saved as a multitude of plain-text files for the most parts
-    and some XML or zip? for settings and stuff.
-    If zip is True, everything is saved as a single zipped file. Easier to carry around, but does not allow
-    collaborative work, versioning, or third-party editing.
-    @param zip: if True, saves as a single file. If False, saves as plain-text. If None, tries to determine based on
-    settings.
-    @return: a pair of (bProjectSaved, errorReport). bProjectSaved is True, if successful, False otherwise. errorReport is an empty list, if successful, a list of (problematicFileName, errorInfo)\
- otherwise.
-    """
-    
-    if zip == None:
-        zip = settings.saveToZip
-        
-    LOGGER.info("Saving to: %s", "zip" if zip else "folder")
-    
-    # List of files to be written
-    files = []
-    # List of files to be removed
-    removes = []
-    # List of files to be moved
-    moves = []
-    
-    # MainWindow interaction things.
-    mw = mainWindow()
-    project = mw.currentProject
-    
-    # Sanity check (see PR-583): make sure we actually have a current project.
-    if project == None:
-        LOGGER.error("Cannot save project because there is no current project in the UI.")
-        bProjectSaved = False
-        return (bProjectSaved, [])
-        
-    files, removes, moves = prepareToSave()
-    
-    # We check if the file exist and we have write access. If the file does
-    # not exist, we check the parent folder, because it might be a new project.
-    if os.path.exists(project) and not os.access(project, os.W_OK) or \
-       not os.path.exists(project) and not os.access(os.path.dirname(project), os.W_OK):
-        LOGGER.error("You don't have write access to save this project there.")
-        bProjectSaved = False
-        return (bProjectSaved, [(project, "NO WRITE ACCESS")])
-        
-    ####################################################################################################################
-    # Save to zip
-    
-    if zip:
-        # project = os.path.join(
-        #     os.path.dirname(project),
-        #     "_" + os.path.basename(project)
-        # )
-        
-        #Save the entire project to a zip-file (atomically, of course):
-        atomicWriteRslt = atomicWriteBytes(project, files, bZip = True, compression = compression, fsynchFile = True, fsynchDir = True)
-        if atomicWriteRslt["unsuccessful"]:
-            #Save failed.
-            
-            bProjectSaved = False
-            saveStatus = (bProjectSaved, [(atomicWriteRslt["failureWith"], atomicWriteRslt["info"])])
-        else:
-            #Successfully saved.
-            bProjectSaved = True
-            saveStatus = (bProjectSaved, [])
-        return saveStatus
-        
-    ####################################################################################################################
-    # Save to plain text
-    
-    else:
+def moveFiles(dir, folder, moves):
         global cache
-        errorReport = list()
-        
-        # Project path
-        dir = os.path.dirname(project)
-        
-        # Folder containing file: name of the project file (without .msk extension)
-        folder = os.path.splitext(os.path.basename(project))[0]
-        
-        # Debug
-        LOGGER.debug("Saving to folder %s", folder)
-        
-        LOGGER.debug("'files' == '%s'.", str([filename for filename, content in files]))
-        LOGGER.debug("'moves' == '%s'.", str(moves))
-        if not cache:
-            LOGGER.debug("'cache' keys == '[]'.")
-        else:
-            LOGGER.debug("'cache' keys == '%s'.", str(list(cache)))
-        
-        # If cache is empty (meaning we haven't loaded from disk), we wipe folder, just to be sure.
-        if not cache and os.path.exists(os.path.join(dir, folder)):
-            try:
-                shutil.rmtree(os.path.join(dir, folder))
-                #
-            except:
-                pass
-                #end of except.
-            #end of if.
-            
         #Moving files that have been renamed:
         LOGGER.debug("Moving files that have been renamed:")
         import operator as oper #For its itemgetter().
@@ -496,6 +399,109 @@ def saveProject(zip=None):
                 #
             #end of for in moves.
             
+        #
+
+def saveProject(zip=None):
+    """
+    Saves the project. If zip is False, the project is saved as a multitude of plain-text files for the most parts
+    and some XML or zip? for settings and stuff.
+    If zip is True, everything is saved as a single zipped file. Easier to carry around, but does not allow
+    collaborative work, versioning, or third-party editing.
+    @param zip: if True, saves as a single file. If False, saves as plain-text. If None, tries to determine based on
+    settings.
+    @return: a pair of (bProjectSaved, errorReport). bProjectSaved is True, if successful, False otherwise. errorReport is an empty list, if successful, a list of (problematicFileName, errorInfo)\
+ otherwise.
+    """
+    
+    if zip == None:
+        zip = settings.saveToZip
+        
+    LOGGER.info("Saving to: %s", "zip" if zip else "folder")
+    
+    # List of files to be written
+    files = []
+    # List of files to be removed
+    removes = []
+    # List of files to be moved
+    moves = []
+    
+    # MainWindow interaction things.
+    mw = mainWindow()
+    project = mw.currentProject
+    
+    # Sanity check (see PR-583): make sure we actually have a current project.
+    if project == None:
+        LOGGER.error("Cannot save project because there is no current project in the UI.")
+        bProjectSaved = False
+        return (bProjectSaved, [])
+        
+    files, removes, moves = prepareToSave()
+    
+    # We check if the file exist and we have write access. If the file does
+    # not exist, we check the parent folder, because it might be a new project.
+    if os.path.exists(project) and not os.access(project, os.W_OK) or \
+       not os.path.exists(project) and not os.access(os.path.dirname(project), os.W_OK):
+        LOGGER.error("You don't have write access to save this project there.")
+        bProjectSaved = False
+        return (bProjectSaved, [(project, "NO WRITE ACCESS")])
+        
+    ####################################################################################################################
+    # Save to zip
+    
+    if zip:
+        # project = os.path.join(
+        #     os.path.dirname(project),
+        #     "_" + os.path.basename(project)
+        # )
+        
+        #Save the entire project to a zip-file (atomically, of course):
+        atomicWriteRslt = atomicWriteBytes(project, files, bZip = True, compression = compression, fsynchFile = True, fsynchDir = True)
+        if atomicWriteRslt["unsuccessful"]:
+            #Save failed.
+            
+            bProjectSaved = False
+            saveStatus = (bProjectSaved, [(atomicWriteRslt["failureWith"], atomicWriteRslt["info"])])
+        else:
+            #Successfully saved.
+            bProjectSaved = True
+            saveStatus = (bProjectSaved, [])
+        return saveStatus
+        
+    ####################################################################################################################
+    # Save to plain text
+    
+    else:
+        global cache
+        errorReport = list()
+        
+        # Project path
+        dir = os.path.dirname(project)
+        
+        # Folder containing file: name of the project file (without .msk extension)
+        folder = os.path.splitext(os.path.basename(project))[0]
+        
+        # Debug
+        LOGGER.debug("Saving to folder %s", folder)
+        
+        LOGGER.debug("'files' == '%s'.", str([filename for filename, content in files]))
+        LOGGER.debug("'moves' == '%s'.", str(moves))
+        if not cache:
+            LOGGER.debug("'cache' keys == '[]'.")
+        else:
+            LOGGER.debug("'cache' keys == '%s'.", str(list(cache)))
+        
+        # If cache is empty (meaning we haven't loaded from disk), we wipe folder, just to be sure.
+        if not cache and os.path.exists(os.path.join(dir, folder)):
+            try:
+                shutil.rmtree(os.path.join(dir, folder))
+                #
+            except:
+                pass
+                #end of except.
+            #end of if.
+            
+        #moveFiles(dir, folder, moves)
+        
         #Writing files:
         LOGGER.debug("We are writing files to a folder!")
         
@@ -529,43 +535,180 @@ def saveProject(zip=None):
         
         #Removing phantoms:
         #(this could be dangerous, if atomicWriteMultiple fails!)
+        #(heck, this CAN be dangerous on case-insensitive systems (Windows), if 'file' is renamed to 'FILE'!)
+        #(on case-sensitive systems such renaming shall cause 'FILE' to appear (due to writing it with atomicWriteMultiple()) alongside 'file')
+        #(then 'file' is detected as missing from the project and deleted from 'cache' and off disk)
+        #(it's just like a rename)
+        #(however on case-insensitive systems (Windows) such renaming shall write to 'file' without creating a new entry)
+        #(then 'file' is STILL detected as missing from the project and DELETED from 'cache' and off disk!)
+        #(it's like just removing!)
+        #(a case-insensitive cache fixes this problem for case-insensitive systems,
+        # but leaves old files, polluting the project and leading to ambiguity during project-load, on case-sensitive systems)
+        #(a case-sensitive cache (like it's been) must beware!)
         
-        phantoms = [p for p in cache if p not in [p for p, c in files]] #What is this wicked syntax???
+        #And so, if ANYTHING has failed to be written (be it a completely new file, an updated file or a move/rename),
+        #we'd better not touch already existing files!
+        #Yes, between saves we may have created, changed, moved, renamed or deleted items in the project,
+        #and if we fail to write newest information, we'll not actually delete things off disk,
+        #so after a close-without-saving, a crash or a power outage there will be ghost files
+        #(which will result in deleted items being restored).
+        #But that's better, than buggily deleting things!
         
-        #'cache' is a dict mapping path to content.
-        #'files' is a list of tuples '(path, content)'
-        #So, if a path in 'cache' is not in a list of paths obtained from 'files', it is appended to 'phantoms'.
-        #Thus 'phantoms' contains paths in 'cache', but not in 'files'.
-        #These paths should not be in 'cache' or on disk.
-        
-        LOGGER.debug("Removing phantoms:")
-        LOGGER.debug(f"phantoms == '{str(phantoms)}'.")
-        
-        for path in phantoms:
-            filename = os.path.join(dir, folder, path)
-            LOGGER.debug("* Removing %s", path)
+        if len(errorReport) < 1:
+            #We've definitely written every file from 'files'.
+            #'cache' is up to date, but may contain expired entries.
             
-            try:
-                if os.path.isdir(filename):
-                    shutil.rmtree(filename)
-                
-                else:  # elif os.path.exists(filename)
-                    os.remove(filename)
-                
-                #Clear cache:
-                cache.pop(path, 0)
-                #end of try.
-            except:
-                LOGGER.warning(f"Cannot remove '{path}', cache has ghost entry.")
-                #end of except.
-            #end of for path in phantoms.
+            newFileNames = [p for p, c in files]
+            newNameFor = dict(moves) #List of tuples is easily converted to a dict.
+            expiredCacheEntries = []
             
+            LOGGER.debug("Removing phantoms:")
+            
+            for cachedPath in cache:
+                if cachedPath not in newFileNames:
+                    #Expired. It must have been deleted or moved/renamed.
+                    #If it's been deleted, atomicWriteMultiple() can't have possibly failed on it (it doesn't write removed items).
+                    #But, if it's been moved/renamed, we should check for a successful move/rename.
+                    #(We've already checked for success, though.)
+                    
+                    #if cachedPath in newNameFor and os.path.join(dir, folder, newNameFor[cachedPath]) in problematicFileNames:
+                        #Move/rename failed.
+                        #No deletion.
+                        
+                    #Since writing has succeeded, we may get rid of cachedPath.
+                    #But we check for renaming to itself!
+                    
+                    LOGGER.debug("Found phantom: '%s'.", cachedPath)
+                    
+                    bMustDeleteOld = False
+                    
+                    #cachedPath always leads to files, but newNameFor may specify dir-renaming!
+                    #Thus any folder.txt would be treated as deleted (since path to it is not in newNameFor!)
+                    #So we have to take a substring of cachedPath and check IT to be in newNameFor!
+                    
+                    trueCachedPath = cachedPath #Remember cachePath before modifications!
+                    
+                    #If already in newNameFor, 'while' will be skipped.
+                    #If not, try variations of cachedPath, until match found.
+                    #If it's never found, exit, when cachedPath is a "".
+                    
+                    while cachedPath not in newNameFor and cachedPath != "":
+                        LOGGER.debug("'%s' not mentioned in moves/renames.", cachedPath)
+                        cachedPathComps = cachedPath.split(os.sep)
+                        cachedPathComps.pop()
+                        cachedPath = os.sep.join(cachedPathComps) #Yes, that's how a list is joined.
+                        #
+                    if cachedPath in newNameFor and newNameFor[cachedPath].casefold() == cachedPath.casefold():
+                        #Must not delete off disk yet!
+                        #Names match case-insensitively!
+                        #Further checks are required!
+                        
+                        LOGGER.debug("Case-insensitive match found: '%s' == '%s'.", cachedPath, newNameFor[cachedPath])
+                        
+                        #Let's do this right this time.
+                        #Find where cachedPath and newNameFor[cachedPath] diverge:
+                        
+                        i = 0
+                        allowedIndices = range(len(cachedPath))
+                        while i in allowedIndices and cachedPath[i] == newNameFor[cachedPath][i]:
+                            i += 1
+                            #
+                        #We bet on cache's case-sensitivity, so cachedPath and newNameFor[cachedPath] HAVE to be different, so a match HAS to be found!
+                        #But what, if there was a rename to itself?
+                        #Then cachedPath SHOULD already be in newFileNames!
+                        #If it's not, the names HAVE to differ!
+                        #But I'm better off paranoid!
+                        
+                        if i not in allowedIndices:
+                            i = len(cachedPath)
+                            #
+                        sharedPathComp = cachedPath[0:i] #Could be empty, have no slashes, have trailing slashes or nontrailing ones!
+                        sharedPath = os.path.join(dir, folder, sharedPathComp)
+                        #sharedPath could point to 'folder' with a trailing slash, to a prefix (with potential trailing slash) inside 'folder', or it could go even deeper.
+                        
+                        #If there are paths 'a/b/c' and 'a/b/cc', and 'cc' is renamed to 'cC',
+                        #sharedPath becomes 'a/b/c' -- an existing dir. that has NOTHING to do with the rename!
+                        #So we shall always look in its dirname!
+                        
+                        try:
+                            entries = os.listdir(os.path.dirname(sharedPath)) #Entries in 'folder' or deeper.
+                            #
+                        except Exception as er:
+                            #Maybe, os.listdir() failed?
+                            LOGGER.warning("Can't read dir. '%s': %s.", os.path.dirname(sharedPath), str(er))
+                            entries = [] #This should prevent deletion.
+                            #
+                        necessaryPrefix = os.path.basename(sharedPath) #Could be empty or a prefix inside 'folder' or inside 'folder''s subtrees.
+                        oldSepI = cachedPath.find(os.sep, i)
+                        if oldSepI == -1:
+                            oldSepI = len(cachedPath)
+                        oldName = necessaryPrefix + cachedPath[i:oldSepI]
+                        newSepI = newNameFor[cachedPath].find(os.sep, i)
+                        if newSepI == -1:
+                            newSepI = len(newNameFor[cachedPath])
+                        newName = necessaryPrefix + newNameFor[cachedPath][i:newSepI]
+                        
+                        #If an entry in 'entries' has both oldName and newName,
+                        #then we are on a case-sensitive file system, must delete.
+                        #Otherwise it's a case-insensitive FS, must not delete.
+                        
+                        bMustDeleteOld = (oldName in entries and newName in entries)
+                        #end of cachedPath and newNameFor[cachedPath] match case-insensitively.
+                    else:
+                        #They don't match case-insensitively, or there was no move/rename, just a deletion.
+                        #It's safe to delete on any file system.
+                        bMustDeleteOld = True
+                        LOGGER.debug("Safe move/rename or deletion.")
+                        #
+                    LOGGER.debug(f"cachedPath is now '{cachedPath}', trueCachedPath is now '{trueCachedPath}'.")
+                    
+                    bDeletedOld = False
+                    
+                    LOGGER.debug(f"Must delete '{trueCachedPath}'?.")
+                    LOGGER.debug(str(bMustDeleteOld))
+                    
+                    if bMustDeleteOld:
+                        fullCachedPath = os.path.join(dir, folder, trueCachedPath)
+                        try:
+                            LOGGER.debug("* Removing '%s'.", trueCachedPath)
+                            os.remove(fullCachedPath) #Only files are cached, so no need to use os.rmdir().
+                            bDeletedOld = True
+                            LOGGER.debug("* Removed '%s'.", trueCachedPath)
+                            #
+                        except FileNotFoundError as er:
+                            #Already deleted, must notify cache:
+                            bDeletedOld = True
+                            LOGGER.debug("Already doesn't exist: '%s'.", trueCachedPath)
+                            #
+                        except OSError as er:
+                            LOGGER.debug("Can't remove '%s': %s.", trueCachedPath, er.strerror)
+                            #
+                        #
+                    #If no need to delete, remove expired entry from 'cache' in any case;
+                    #however, if must delete, only remove it if a deletion has taken place:
+                    
+                    if not bMustDeleteOld or bDeletedOld:
+                        expiredCacheEntries.append(trueCachedPath)
+                        #
+                    #end if cachedPath expired.
+                #end of for cachedPath in cache.
+                
+            #Done iterating 'cache', so it should be safe to remove keys:
+            for cachedPath in expiredCacheEntries:
+                cache.pop(cachedPath)
+                #
+            #end of if len(errorReport) < 1.
+        else:
+            #There were some errors during writing, so, maybe, a rename failed?
+            LOGGER.warning("Some changes unsaved, won't remove anything!")
+            #
+        #
+        
         #Removing empty directories:
         LOGGER.debug("Removing empty directories in 'outline':")
-        #This os.walk() is called incorrectly!
-        #It first visits top-level, then walks down!
+        #Prev. os.walk() was called incorrectly!
+        #It first visited top-level, then walked down!
         #To delete successfully, we must walk dirs from bottom up!
-        #But later.
         
         emptyDirs = []
         
@@ -594,7 +737,7 @@ def saveProject(zip=None):
                             LOGGER.debug("* Removing empty directory: '%s'.", newDir)
                             #LOGGER.debug("(no actual removal)")
                             if os.path.isdir(newDir):
-                                os.removedirs(newDir)
+                                os.rmdir(newDir) #I don't trust os.removedirs(): it tries to remove every path component in its argument, and I'm better off controlling the process.
                             nDeletions += 1 #Count it as a deletion is any case.
                             LOGGER.debug("* Removed empty directory: '%s'.", newDir)
                             #
@@ -604,9 +747,11 @@ def saveProject(zip=None):
                             #end of except.
                         #end of if newDir empty.
                     #end of for dir in dirs.
+                    
                 #If deleted all subdirs, 'root' may have become empty:
                 if nDeletions == nSubdirs and len(files) == 0:
                     emptyDirs.append(root)
+                    #
                 #end of else not leaf.
             #end of for in os.walk().
             
@@ -731,7 +876,7 @@ def atomicWriteMultiple(dir, folder, files, cache, savingProgressFile, errorRepo
         #Create dirs in the full path lazily:
         os.makedirs(os.path.dirname(filename), exist_ok=True)
         
-        # Check if content is in cache, and write if necessary
+        #Check, if content is in cache, and write, if necessary:
         if path not in cache or cache[path] != content:
             LOGGER.debug("* Writing file {} ({})".format(path, "not in cache" if path not in cache else "different"))
             
